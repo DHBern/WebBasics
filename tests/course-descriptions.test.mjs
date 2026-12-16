@@ -55,8 +55,7 @@ test('MCQ descriptions retain ordered paragraphs and code blocks inside the ques
 		'```html\n<p>Visible text</p><!-- internal note -->\n```',
 		'Which statement is correct?'
 	];
-	const exercise = normalizeQuestion({
-		slug: 'example',
+	const exercise = normalizeQuestion('example', {
 		type: 'multiple-choice',
 		title: 'Title',
 		question: blocks,
@@ -77,8 +76,7 @@ test('MCQ descriptions retain ordered paragraphs and code blocks inside the ques
 		renderMarkdown('One paragraph.\n\n```html\n<p>Code</p>\n```\n\nAnother paragraph.'),
 		/<pre\b[^>]*><code class="language-html">/
 	);
-	const withoutDescription = normalizeQuestion({
-		slug: 'example-2',
+	const withoutDescription = normalizeQuestion('example-2', {
 		type: 'multiple-choice',
 		title: 'Title',
 		options: [{ id: 'a', text: 'A', correct: true }],
@@ -91,15 +89,13 @@ test('all exercise definitions normalize their runtime fields', () => {
 	const items = [{ id: 'item', text: 'Item' }];
 	const targets = [{ id: 'target', label: 'Target' }];
 	const answerKey = { item: 'target' };
-	const mcq = normalizeQuestion({
-		slug: 'm',
+	const mcq = normalizeQuestion('m', {
 		type: 'multiple-choice',
 		title: 'Title',
 		options: []
 	});
-	const input = normalizeQuestion({ slug: 'i', type: 'input', title: 'Title' });
-	const sort = normalizeQuestion({
-		slug: 's',
+	const input = normalizeQuestion('i', { type: 'input', title: 'Title' });
+	const sort = normalizeQuestion('s', {
 		type: 'sort',
 		title: 'Title',
 		question: 'Instructions',
@@ -107,8 +103,7 @@ test('all exercise definitions normalize their runtime fields', () => {
 		targets,
 		answerKey
 	});
-	const dragAndDrop = normalizeQuestion({
-		slug: 'd',
+	const dragAndDrop = normalizeQuestion('d', {
 		type: 'drag-n-drop',
 		title: 'Title',
 		question: 'Instructions',
@@ -187,8 +182,7 @@ test('comment visibility links to a standalone input with the edited Markdown bo
 	);
 	assert.ok(bonusQuestionIds.has(bonus.id));
 	assert.ok(!requiredQuestionList.some((item) => item.id === bonus.id));
-	const ordinary = normalizeQuestion({
-		slug: 'other',
+	const ordinary = normalizeQuestion('other', {
 		type: 'multiple-choice',
 		title: 'Title',
 		options: [{ id: 'a', text: 'A', correct: true }]
@@ -203,23 +197,20 @@ test('all exercise types preserve Markdown bodies, feedback and linked bonuses',
 	const key = { item: 'target' };
 	for (const body of [blocks, blocks.join('\n\n')]) {
 		const exercises = [
-			normalizeQuestion({
-				slug: 'm',
+			normalizeQuestion('m', {
 				type: 'multiple-choice',
 				title: 'Title',
 				question: body,
 				options: [{ id: 'a', text: 'A', correct: true }],
 				feedback: feedback
 			}),
-			normalizeQuestion({
-				slug: 'i',
+			normalizeQuestion('i', {
 				type: 'input',
 				title: 'Title',
 				question: body,
 				feedback: feedback
 			}),
-			normalizeQuestion({
-				slug: 'd',
+			normalizeQuestion('d', {
 				type: 'drag-n-drop',
 				title: 'Title',
 				question: body,
@@ -228,8 +219,7 @@ test('all exercise types preserve Markdown bodies, feedback and linked bonuses',
 				answerKey: key,
 				feedback: feedback
 			}),
-			normalizeQuestion({
-				slug: 's',
+			normalizeQuestion('s', {
 				type: 'sort',
 				title: 'Title',
 				question: body,
@@ -262,8 +252,7 @@ test('all exercise types preserve Markdown arrays in the title field', () => {
 	const targets = [{ id: 'target', label: 'Target' }];
 	const key = { item: 'target' };
 	const questions = [
-		normalizeQuestion({
-			slug: 'd',
+		normalizeQuestion('d', {
 			type: 'drag-n-drop',
 			title: prompt,
 			question: 'Instructions',
@@ -271,8 +260,7 @@ test('all exercise types preserve Markdown arrays in the title field', () => {
 			targets: targets,
 			answerKey: key
 		}),
-		normalizeQuestion({
-			slug: 's',
+		normalizeQuestion('s', {
 			type: 'sort',
 			title: prompt,
 			question: 'Instructions',
@@ -280,13 +268,11 @@ test('all exercise types preserve Markdown arrays in the title field', () => {
 			targets: targets,
 			answerKey: key
 		}),
-		normalizeQuestion({
-			slug: 'i',
+		normalizeQuestion('i', {
 			type: 'input',
 			title: prompt
 		}),
-		normalizeQuestion({
-			slug: 'm',
+		normalizeQuestion('m', {
 			type: 'multiple-choice',
 			title: prompt,
 			options: [{ id: 'a', text: 'A', correct: true }]
