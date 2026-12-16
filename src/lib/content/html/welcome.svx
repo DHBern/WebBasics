@@ -37,4 +37,4 @@ Use the round **!** button at the bottom right of any exercise, or the comment f
 	<ExerciseReport demo />
 </div>
 
-<a href={`${resolve('/courses/html/[section]', { section: 'url-structure' })}/`}>Begin HTML Questions</a>
+<a href={`${resolve('/courses/[course]/[section]', { course: 'html', section: 'url-structure' })}/`}>Begin HTML Questions</a>

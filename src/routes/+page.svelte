@@ -40,11 +40,15 @@
 					<h2 class="mt-3 text-xl font-bold">{strand.title}</h2>
 					<p class="mt-3 text-sm leading-relaxed text-slate-600">{strand.description}</p>
 					{#if strand.id === 'html'}
-						<a class="button-primary mt-6 inline-flex" href={resolve('courses/html/welcome/')}
+						<a
+							class="button-primary mt-6 inline-flex"
+							href={`${resolve('/courses/[course]/welcome', { course: strand.id })}/`}
 							>Open course</a
 						>
 					{:else if strand.id === 'css'}
-						<a class="button-primary mt-6 inline-flex" href={resolve('courses/css/welcome/')}
+						<a
+							class="button-primary mt-6 inline-flex"
+							href={`${resolve('/courses/[course]/welcome', { course: strand.id })}/`}
 							>Open course</a
 						>
 					{:else}

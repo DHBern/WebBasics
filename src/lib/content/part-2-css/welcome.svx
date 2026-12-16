@@ -37,4 +37,4 @@ Use the round **!** button at the bottom right of any exercise, or the comment f
 	<ExerciseReport demo />
 </div>
 
-<a href={`${resolve('/courses/css/[section]', { section: 'basic-syntax-and-placement' })}/`}>Begin CSS Questions</a>
+<a href={`${resolve('/courses/[course]/[section]', { course: 'css', section: 'basic-syntax-and-placement' })}/`}>Begin CSS Questions</a>

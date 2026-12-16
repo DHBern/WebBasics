@@ -14,7 +14,7 @@
 	let courseSections = $derived(activeCourse === 'css' ? cssSections : htmlSections);
 	let courseTitle = $derived(activeCourse === 'css' ? 'CSS Questions' : 'HTML Questions');
 	let courseWelcome = $derived(
-		activeCourse === 'css' ? resolve('courses/css/welcome/') : resolve('courses/html/welcome/')
+		`${resolve('/courses/[course]/welcome', { course: activeCourse })}/`
 	);
 	let courseQuestionList = $derived(
 		courseSections
@@ -80,10 +80,10 @@
 				<a
 					class="section-link"
 					class:section-link-active={activeSection === section.id}
-					href={`${resolve(
-						activeCourse === 'css' ? '/courses/css/[section]' : '/courses/html/[section]',
-						{ section: section.id }
-					)}/${debug.query}`}
+					href={`${resolve('/courses/[course]/[section]', {
+						course: activeCourse,
+						section: section.id
+					})}/${debug.query}`}
 					aria-current={activeSection === section.id ? 'page' : undefined}
 				>
 					<span class="min-w-0 flex-1">
