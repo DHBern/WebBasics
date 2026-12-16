@@ -22,8 +22,6 @@ No image files need to be located or added. The original embeds were diagram-sha
 
 - **Comments → “Visibility of Comments”**: the source marks “Comments in HTML are invisible to the user” as false, then explains they remain visible in source. The distinction is clarified: comments do not appear in the rendered page, but can be read in its source.
 - **Basic Syntax → “Closing Tags and Self-closing Elements”**: the source recommends `<img ... />` as the “correct” syntax. HTML `img` is a void element and has no end tag; the trailing slash is optional and does not close it. The feedback now says this explicitly.
-- **Webpage Structure → “Sort Elements inside body”** lists `<sidebar>`. That is not the standard semantic element; the exercise uses `<aside>`, and the dropzone places it as a sibling of `<main>`.
-- **Formatting Text → “Block elements and inline elements”** lists `<quote>`, which is not an HTML element. The exercise uses `<q>` and notes the correction.
 - **Forms and Buttons → “Sort Elements inside body”**: the second label example has an extra `</label>` and uses `for="pwd"` without an input with `id="pwd"`. Its original answer says both examples work. The app corrects the key to “Only the first snippet works as written” and explains the label association issue.
 - **Forms and Buttons → “Submitting a form 2”**: buttons inside forms default to submit buttons unless another type is specified; an explicit `type="submit"` is not required for every submit button.
 - **Embeddings (iframe) → “Information exchange (CSS and trackers)”**: iframe documents have separate styles, but an iframe is not “completely sandboxed” by default. The `sandbox` attribute adds restrictions; third-party embeds can track visitors.
