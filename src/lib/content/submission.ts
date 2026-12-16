@@ -1,21 +1,31 @@
 import { get } from 'svelte/store';
 import {
-	htmlStrand,
 	isPlacementCorrect,
-	questionList,
 	questionRevision,
 	questionSection,
-	requiredQuestionList
+	strands,
+	bonusQuestionIds
 } from './course.js';
 import { progress } from '#lib/progress.js';
 import type { SubmissionFile, SubmissionPayload } from './types.js';
 
-export function allQuestionsAnswered(): boolean {
+export function allQuestionsAnswered(strandId = 'html'): boolean {
+	const strand = strands.find((item) => item.id === strandId);
+	if (!strand) throw new Error(`Unknown course strand "${strandId}".`);
+	const requiredQuestionList = strand.sections
+		.flatMap((section) => section.questions)
+		.filter((question) => !bonusQuestionIds.has(question.id));
 	const answers = get(progress).answers;
 	return requiredQuestionList.every((question) => answers[question.id]);
 }
 
-export async function makeSubmission(): Promise<SubmissionFile> {
+export async function makeSubmission(strandId = 'html'): Promise<SubmissionFile> {
+	const strand = strands.find((item) => item.id === strandId);
+	if (!strand) throw new Error(`Unknown course strand "${strandId}".`);
+	const strandQuestions = strand.sections.flatMap((section) => section.questions);
+	const requiredQuestionList = strandQuestions.filter(
+		(question) => !bonusQuestionIds.has(question.id)
+	);
 	const saved = get(progress);
 	const answers = saved.answers;
 	if (!requiredQuestionList.every((question) => answers[question.id])) {
@@ -25,12 +35,12 @@ export async function makeSubmission(): Promise<SubmissionFile> {
 	const payload: SubmissionPayload = {
 		format: 'webbasics-submission',
 		formatVersion: 1,
-		strandId: htmlStrand.id,
-		strandTitle: htmlStrand.title,
+		strandId: strand.id,
+		strandTitle: strand.title,
 		createdAt: new Date().toISOString(),
 		exerciseComments: Object.values(saved.exerciseComments),
 		sectionComments: Object.values(saved.sectionComments),
-		answers: questionList
+		answers: strandQuestions
 			.filter((question) => answers[question.id])
 			.map((question) => {
 				const section = questionSection(question.id);
@@ -102,13 +112,13 @@ export async function makeSubmission(): Promise<SubmissionFile> {
 	return { payload, checksum: { algorithm: 'SHA-256', value: checksum } };
 }
 
-export async function downloadSubmission() {
-	const submission = await makeSubmission();
+export async function downloadSubmission(strandId = 'html') {
+	const submission = await makeSubmission(strandId);
 	const blob = new Blob([JSON.stringify(submission, null, 2)], { type: 'application/json' });
 	const url = URL.createObjectURL(blob);
 	const link = document.createElement('a');
 	link.href = url;
-	link.download = `html-questions-${new Date().toISOString().slice(0, 10)}.json`;
+	link.download = `${strandId}-questions-${new Date().toISOString().slice(0, 10)}.json`;
 	link.click();
 	URL.revokeObjectURL(url);
 }

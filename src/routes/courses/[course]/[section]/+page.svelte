@@ -72,7 +72,7 @@
 		downloading = true;
 		downloadError = '';
 		try {
-			await downloadSubmission();
+			await downloadSubmission(data.course.id);
 		} catch (error) {
 			downloadError =
 				error instanceof Error ? error.message : 'The submission could not be exported.';
