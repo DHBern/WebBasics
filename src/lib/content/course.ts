@@ -89,10 +89,17 @@ export const requiredQuestionList = questionList.filter(
 	(question) => !bonusQuestionIds.has(question.id)
 );
 
-export const getQuestion = (id: string) => questionList.find((question) => question.id === id);
-export const questionSection = (questionId: string) =>
-	strands
-		.flatMap((strand) => strand.sections)
-		.find((section) => section.questions.some((question) => question.id === questionId));
+export const questionById = new Map(questionList.map((question) => [question.id, question]));
+
+export const sectionByQuestionId = new Map(
+	strands.flatMap((strand) =>
+		strand.sections.flatMap((section) =>
+			section.questions.map((question) => [question.id, section] as const)
+		)
+	)
+);
+
+export const getQuestion = (id: string) => questionById.get(id);
+export const questionSection = (questionId: string) => sectionByQuestionId.get(questionId);
 
 export { legacyCommentVisibilityRevision, questionRevision } from './revisions.ts';
