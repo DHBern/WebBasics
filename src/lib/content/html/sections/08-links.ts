@@ -1,0 +1,113 @@
+import type { CourseSection } from '../../types.ts';
+import { dragAndDrop, input, mcq, option, sort } from '../../exercise-builders.ts';
+
+export const linksSection: CourseSection = {
+	id: 'links',
+	title: 'Links and Anchors',
+	questions: [
+		mcq({
+			slug: 'nesting-anchors',
+			title: 'Nesting anchor tags',
+			question: [
+				'There are many ways in which anchors can be nested with other elements. Which of the following code snippets are valid HTML?',
+				'**1:**\n```html\n<p>Here is a <a href="page.html">link</a> in text.</p>',
+				'**2:**\n```html\n<span class="inline"><a href="page.html">click here</a></span>',
+				'**3:**\n```html\n<a href="page.html"><span class="highlight">styled link</span></a>',
+				'**4:**\n```html\n<h1><a href="/home">Welcome to our page!</a></h1>',
+				'**5:**\n```html\n<a href="/index.html"><img src="pic.jpg" alt="image" /></a>'
+			],
+			options: [
+				option('anchor-paragraph', '1: Anchor tag inside a paragraph', true),
+				option('anchor-span', '2: Anchor tag inside a span', true),
+				option('span-anchor', '3: Anchor tag that contains a span', true),
+				option('heading-anchor', '4: Anchor tag around a heading', true),
+				option('image-anchor', '5: Anchor tag around an image', true)
+			],
+			feedback:
+				'All five examples are valid. Wrapping an image in a link is common for a [logo that links to the homepage](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links#image_links).'
+		}),
+		mcq({
+			slug: 'link-target-blank',
+			title: 'Link targets',
+			question: [
+				'Where will this link open?',
+				'```html\nPlease find the source material <a href="https://en.wikipedia.org/wiki/HTML" target="_blank">here</a>!'
+			],
+			options: [
+				option('same-tab', 'In the existing browser tab.', false),
+				option('new-tab', 'In a new browser tab.', true),
+				option(
+					'attribute-order',
+					'It will not open because the attributes are in the wrong order.',
+					false
+				),
+				option(
+					'title-required',
+					'It will not open because anchors require a `title` attribute.',
+					false
+				),
+				option(
+					'avoid-here',
+					'Hyperlink text such as “here” or “click here” should be avoided.',
+					true
+				)
+			],
+			feedback: [
+				'Attribute order does not matter, although consistent formatting helps readability.',
+				'&nbsp;',
+				'Oh, and since we are talking about readability...'
+			],
+			bonusId: 'meaningful-link-bonus'
+		}),
+		input({
+			slug: 'meaningful-link-bonus',
+			title: 'How would you rename the above link?',
+			question:
+				'As a preparation you may want to solve [three short exercises by MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Test_your_skills/Links#links_3).'
+		}),
+		mcq({
+			slug: 'link-title-accessibility',
+			title: 'Link titles',
+			question: 'Choose the correct statements.',
+			options: [
+				option('title-tooltip', 'The optional `title` attribute can provide a tooltip.', true),
+				option(
+					'title-accessibility',
+					'The `title` attribute automatically makes a link more accessible.',
+					false
+				)
+			],
+			feedback: [
+				"Do not confuse an anchor’s `title` with an image's `alt` attribute. While the latter indeed is intended to improve accessibility (it is read by screenreaders) a link title is only revealed as a tooltip on mouse hover.",
+				'This means "that people relying on keyboard controls or touchscreens to navigate web pages will have difficulty accessing title information. If a title\'s information is truly important to the usability of the page, then you should present it in a manner that will be accessible to all users, for example by putting it in the regular text."<br>&mdash;[Quote: MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links#adding_supporting_information_with_the_title_attribute)'
+			]
+		}),
+		mcq({
+			slug: 'buttons-vs-anchors',
+			title: 'Anchors vs. Buttons',
+			question: "Given what you've just read above, choose the correct statements.",
+			options: [
+				option(
+					'anchors-style',
+					'Anchor elements can be styled to look like fancy three-dimensional buttons.',
+					true
+				),
+				option(
+					'link-preview',
+					'A benefit of anchors for navigation is the small URL preview in the bottom left of your browser window when you hover a hyperlink.',
+					true
+				),
+				option(
+					'semantic-choice',
+					'Choose HTML elements for semantic meaning rather than their default appearance.',
+					true
+				)
+			],
+			feedback: [
+				'Use anchors for navigation, such as `<a href="/foo/bar">`, and buttons for actions. CSS can make anchors look like buttons without changing their meaning.',
+
+				'For accessibility limitations regarding buttons and anchors, check out the [challenges on a11yphant.com](https://a11yphant.com/challenges/buttons-vs-links).'
+			]
+		})
+	]
+};
