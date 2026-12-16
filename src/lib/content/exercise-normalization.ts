@@ -19,9 +19,11 @@ function descriptionBlocks(question: string | string[] | undefined): string[] | 
 	return typeof question === 'string' ? [question] : question;
 }
 
-export function normalizeQuestion(definition: QuestionDefinition): Question {
+export function normalizeQuestion(definition: QuestionDefinition, slug?: string): Question {
+	const id = slug ?? definition.slug;
+	if (!id) throw new Error('A question definition must have a slug.');
 	const base = {
-		id: definition.slug,
+		id,
 		prompt: titleText(definition.title),
 		feedback: definition.feedback,
 		bonusId: definition.bonusId
@@ -70,7 +72,9 @@ export function normalizeSection(definition: CourseSectionDefinition): CourseSec
 	return {
 		id: definition.id,
 		title: definition.title,
-		questions: definition.questions.map(normalizeQuestion),
+		questions: Object.entries(definition.questions).map(([slug, question]) =>
+			normalizeQuestion(question, slug)
+		),
 		lesson: definition.lesson
 	};
 }

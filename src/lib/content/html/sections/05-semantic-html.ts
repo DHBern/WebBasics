@@ -2,9 +2,8 @@ import type { CourseSectionDefinition } from '../../types.ts';
 export const semanticHtmlSection: CourseSectionDefinition = {
 	id: 'semantic-html',
 	title: 'Semantic HTML',
-	questions: [
-		{
-			slug: 'semantic-definition',
+	questions: {
+		'semantic-definition': {
 			type: 'input',
 			title: 'Recap: Define with examples',
 			question: [
@@ -12,8 +11,7 @@ export const semanticHtmlSection: CourseSectionDefinition = {
 				"It's important for your learning, that you answer in your own words."
 			]
 		},
-		{
-			slug: 'html-without-css',
+		'html-without-css': {
 			type: 'multiple-choice',
 			title: 'No CSS',
 			question: '"A website without CSS will appear completely unstyled."',
@@ -32,8 +30,7 @@ export const semanticHtmlSection: CourseSectionDefinition = {
 			feedback:
 				'The reason why this is wrong, is that **browsers apply default styles** to semantic HTML. Note, however, that the result will differ between browsers.'
 		},
-		{
-			slug: 'html-full-of-divs',
+		'html-full-of-divs': {
 			type: 'multiple-choice',
 			title: 'How about `<divs>`?',
 			question: [
@@ -64,5 +61,5 @@ export const semanticHtmlSection: CourseSectionDefinition = {
 				"Lastly, it's true that `<span>` has no semantic meaning either. However, there is an important difference between `<div>` and `<span>` which we will cover just in a bit. In short: `<div>` is a block-element, which means it behaves like a rectangular box, whereas `<span>` appears inline, able to wrap around corners. Therefore the given code snippet with just `<span>` would style very differently."
 			]
 		}
-	]
+	}
 };

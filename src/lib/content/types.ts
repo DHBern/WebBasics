@@ -56,7 +56,7 @@ export type PlacementQuestion = DragAndDropQuestion | SortQuestion;
 export type Question = MultipleChoiceQuestion | PlacementQuestion | InputQuestion;
 
 type QuestionDefinitionBase = {
-	slug: string;
+	slug?: string;
 	title: string | string[];
 	question?: string | string[];
 	feedback?: string | string[];
@@ -95,7 +95,7 @@ export type QuestionDefinition =
 export type CourseSectionDefinition = {
 	id: string;
 	title: string;
-	questions: QuestionDefinition[];
+	questions: Record<string, QuestionDefinition>;
 	lesson?: string;
 };
 

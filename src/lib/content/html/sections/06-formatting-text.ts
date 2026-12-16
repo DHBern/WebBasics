@@ -2,9 +2,8 @@ import type { CourseSectionDefinition } from '../../types.ts';
 export const formattingTextSection: CourseSectionDefinition = {
 	id: 'formatting-text',
 	title: 'Formatting Text (Headings, paragraphs, strong, emphasis)',
-	questions: [
-		{
-			slug: 'heading-order',
+	questions: {
+		'heading-order': {
 			type: 'sort',
 			title: 'Sort the headings from smallest to largest.',
 			question: 'Reorder the valid headings and move invalid elements into the discard area.',
@@ -42,8 +41,7 @@ export const formattingTextSection: CourseSectionDefinition = {
 			feedback:
 				'The valid heading elements are `<h1>` through `<h6>`. `<h1>` is the largest heading level and `<h6>` the smallest; `<h0>`, `<h7>` and `<h8>` do not exist.'
 		},
-		{
-			slug: 'text-elements',
+		'text-elements': {
 			type: 'drag-n-drop',
 			title: 'Elements for textual mark-up',
 			question: [
@@ -128,8 +126,7 @@ export const formattingTextSection: CourseSectionDefinition = {
 				'**Document changes.** `<del>` marks a deletion and `<ins>` an insertion. They can help communicate an editorial correction, often shown with a strike-through and an underline. For scholarly transcriptions, explain your editorial conventions: HTML alone does not distinguish every kind of correction or uncertainty.'
 			]
 		},
-		{
-			slug: 'block-inline-elements',
+		'block-inline-elements': {
 			type: 'drag-n-drop',
 			title: 'Block and inline Elements',
 			question: ['Place each element in its usual display category: block or inline.'],
@@ -174,5 +171,5 @@ export const formattingTextSection: CourseSectionDefinition = {
 				'For example, `<img style="display:block" />` makes the image behave like it was a block element, eventhough it natively would flow inline with the text.'
 			]
 		}
-	]
+	}
 };

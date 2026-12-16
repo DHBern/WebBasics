@@ -2,9 +2,8 @@ import type { CourseSectionDefinition } from '../../types.ts';
 export const urlStructureSection: CourseSectionDefinition = {
 	id: 'url-structure',
 	title: 'URLs',
-	questions: [
-		{
-			slug: 'url-parts',
+	questions: {
+		'url-parts': {
 			type: 'drag-n-drop',
 			title: 'Identify the parts of and URL.',
 			question:
@@ -62,8 +61,7 @@ export const urlStructureSection: CourseSectionDefinition = {
 				'Formally, `https` is the URL scheme, often called its protocol. The path is one URL component; its `wiki` and `Digital_humanities` segments can be described as a route and subroute. The `#` symbol starts the fragment, and `Digital_archives` is its value. A fragment can identify a location within a page.'
 			]
 		},
-		{
-			slug: 'url-query-params',
+		'url-query-params': {
 			type: 'drag-n-drop',
 			title: 'Query parameters',
 			question: [
@@ -103,8 +101,7 @@ export const urlStructureSection: CourseSectionDefinition = {
 			feedback:
 				'Each query parameter is a name/value pair. `q=Digital%20Humanities` uses the name `q` for the search term, whose value decodes to “Digital Humanities.” `df=d` uses `df` to request results from the past day. `ia=web` selects web results. The `?` starts the query string, `=` separates a name from its value, and `&` separates one parameter pair from the next. These are URL query parameters, not HTML attributes.'
 		},
-		{
-			slug: 'url-encoding',
+		'url-encoding': {
 			type: 'drag-n-drop',
 			title: 'URL Encodings.',
 			question: [
@@ -134,5 +131,5 @@ export const urlStructureSection: CourseSectionDefinition = {
 			feedback:
 				'In `Digital%20Humanities`, `%20` decodes to a space, producing “Digital Humanities.” Other useful examples are `%2F` for `/`, `%3F` for `?`, `%26` for `&`, and `%3D` for `=`. These percent-encoded forms represent a byte using `%` followed by two hexadecimal digits. Encoding reserved characters inside a value keeps them from being mistaken for URL separators: for example, `&` separates query parameters and `=` separates each name from its value.'
 		}
-	]
+	}
 };

@@ -2,9 +2,8 @@ import type { CourseSectionDefinition } from '../../types.ts';
 export const basicSyntaxSection: CourseSectionDefinition = {
 	id: 'basic-syntax',
 	title: 'Basic Syntax (Elements and Attributes)',
-	questions: [
-		{
-			slug: 'html-parts',
+	questions: {
+		'html-parts': {
 			type: 'drag-n-drop',
 			title: 'Parts of an HTML element',
 			question: 'Place each label at the matching bracket in the HTML example.',
@@ -86,8 +85,7 @@ export const basicSyntaxSection: CourseSectionDefinition = {
 			feedback:
 				'In this example, the **element** consists of the opening tag, the content (`Click me`), and the closing tag. Attributes belong in the opening tag and provide additional information or settings.\n\nThe **`class` attribute** assigns class names, which CSS can use to select elements. Here, its value contains two class names: `link--external` and `text_large`. A space separates them; hyphens (`-`) and underscores (`_`) can be part of a class name. The name `link--external` follows a naming convention called **BEM**, where `--` indicates a variant. This convention helps people organize their code; HTML does not require it. Despite its name, the class does not make this button a link.\n\nThe **`style` attribute** contains CSS declarations applied directly to this element. In `border: 2px solid black;`, `border` is the property, and `2px solid black` is its value.\n\n**`disabled` is a boolean attribute:** its presence disables the button; leaving it out leaves the button enabled. A useful trap to remember: even `disabled="false"` disables the button—its presence, not the text of its value, is what matters.'
 		},
-		{
-			slug: 'img-void-element',
+		'img-void-element': {
 			type: 'multiple-choice',
 			title: 'Debugging an image',
 			question:
@@ -124,8 +122,7 @@ export const basicSyntaxSection: CourseSectionDefinition = {
 				'Other common examples for void elements are `<br>` (for breaks), `<hr>` (for thematic breaks), and `<input>` (for text-inputs in forms).'
 			]
 		},
-		{
-			slug: 'overlapping-tags',
+		'overlapping-tags': {
 			type: 'multiple-choice',
 			title: 'Debugging Nested Elements',
 			question:
@@ -157,8 +154,7 @@ export const basicSyntaxSection: CourseSectionDefinition = {
 				"Browsers indeed may repair misnested formatting elements, but the source is invalid HTML. It is better to write correct markup in the first place. Tools like [Mozilla's HTML validator](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Debugging_HTML#html_validation) can help find errors."
 			]
 		},
-		{
-			slug: 'overlapping-marks',
+		'overlapping-marks': {
 			type: 'multiple-choice',
 			title: 'Multiple Comments',
 			question:
@@ -208,8 +204,7 @@ export const basicSyntaxSection: CourseSectionDefinition = {
 				"The syntax `data-comment`, by the way, is called a **data-attribute**. Data attributes allow you to invent almost any attribute name you like, just with the condition that it starts with `'data-'`"
 			]
 		},
-		{
-			slug: 'overlapping-marks-bonus',
+		'overlapping-marks-bonus': {
 			type: 'input',
 			title: 'Find a workaround for the overlapping marks',
 			question: [
@@ -217,8 +212,7 @@ export const basicSyntaxSection: CourseSectionDefinition = {
 				'**Hint 2:** Use multiple attribute-values or data-attributes per `<mark>`.'
 			]
 		},
-		{
-			slug: 'html-indentation',
+		'html-indentation': {
 			type: 'multiple-choice',
 			title: 'Code Indentation',
 			question:
@@ -253,5 +247,5 @@ export const basicSyntaxSection: CourseSectionDefinition = {
 			feedback:
 				'Consistent formatting makes code easier to read and collaborate on. Tools such as [Prettier](https://www.youtube.com/watch?v=RIFWADZzSjM) can format code on demand or on save. Standard formatting avoids noisy diffs caused by each contributor reformatting code to personal taste.'
 		}
-	]
+	}
 };

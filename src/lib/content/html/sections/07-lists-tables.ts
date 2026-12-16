@@ -2,9 +2,8 @@ import type { CourseSectionDefinition } from '../../types.ts';
 export const listsTablesSection: CourseSectionDefinition = {
 	id: 'lists-tables',
 	title: 'Lists and Tables',
-	questions: [
-		{
-			slug: 'list-table-elements',
+	questions: {
+		'list-table-elements': {
 			type: 'drag-n-drop',
 			title: 'Place the elements into table elements, list elements, both, or neither.',
 			question: 'Each element belongs in the category describing its HTML role.',
@@ -40,5 +39,5 @@ export const listsTablesSection: CourseSectionDefinition = {
 				'<h3>Table Elements</h3>\n<table>\n  <thead>\n    <tr>\n      <th scope="col">Tag</th>\n      <th scope="col">What it does</th>\n      <th scope="col">Example</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>table</td>\n      <td>Wraps the whole table</td>\n      <td>&lt;table&gt;...&lt;/table&gt;</td>\n    </tr>\n    <tr>\n      <td>caption</td>\n      <td>A title for the table</td>\n      <td>&lt;caption&gt;Prices&lt;/caption&gt;</td>\n    </tr>\n    <tr>\n      <td>thead / tbody / tfoot</td>\n      <td>Head, body, and footer groups</td>\n      <td>&lt;tbody&gt;...&lt;/tbody&gt;</td>\n    </tr>\n    <tr>\n      <td>tr</td>\n      <td>A table row</td>\n      <td>&lt;tr&gt;...&lt;/tr&gt;</td>\n    </tr>\n    <tr>\n      <td>th</td>\n      <td>A header cell with a scope</td>\n      <td>&lt;th scope="col"&gt;Name&lt;/th&gt;</td>\n    </tr>\n    <tr>\n      <td>td</td>\n      <td>A data cell; can span cells</td>\n      <td>&lt;td colspan="2" rowspan="2"&gt;X&lt;/td&gt;</td>\n    </tr>\n  </tbody>\n</table>'
 			]
 		}
-	]
+	}
 };

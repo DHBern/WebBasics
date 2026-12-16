@@ -2,9 +2,8 @@ import type { CourseSectionDefinition } from '../../types.ts';
 export const imagesSection: CourseSectionDefinition = {
 	id: 'images',
 	title: 'Images',
-	questions: [
-		{
-			slug: 'image-relative-absolute-paths',
+	questions: {
+		'image-relative-absolute-paths': {
 			type: 'multiple-choice',
 			title: 'Relative vs. absolute paths',
 			question:
@@ -31,8 +30,7 @@ export const imagesSection: CourseSectionDefinition = {
 				'Please note, that all of this also applies to linking stylesheets and other assets.'
 			]
 		},
-		{
-			slug: 'image-alt-title',
+		'image-alt-title': {
 			type: 'multiple-choice',
 			title: 'Image title and alt-text',
 			question: [
@@ -61,8 +59,7 @@ export const imagesSection: CourseSectionDefinition = {
 				'Useful alternative text belongs in `alt`. This is the text that a screenreader would use to describe the image. The alt-text furthermore gets displayed before the image is downloaded&mdash;or in your email inbox, when you block external content to automatically load.'
 			]
 		},
-		{
-			slug: 'image-dimensions',
+		'image-dimensions': {
 			type: 'multiple-choice',
 			title: 'Image Dimensions',
 			question: [
@@ -107,5 +104,5 @@ export const imagesSection: CourseSectionDefinition = {
 				'Besides image resolution, there are also different formats to be considered. A useful format for the web is `.webp`.'
 			]
 		}
-	]
+	}
 };

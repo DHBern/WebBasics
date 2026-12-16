@@ -2,9 +2,8 @@ import type { CourseSectionDefinition } from '../../types.ts';
 export const linksSection: CourseSectionDefinition = {
 	id: 'links',
 	title: 'Links and Anchors',
-	questions: [
-		{
-			slug: 'nesting-anchors',
+	questions: {
+		'nesting-anchors': {
 			type: 'multiple-choice',
 			title: 'Nesting anchor tags',
 			question: [
@@ -45,8 +44,7 @@ export const linksSection: CourseSectionDefinition = {
 			feedback:
 				'All five examples are valid. Wrapping an image in a link is common for a [logo that links to the homepage](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links#image_links).'
 		},
-		{
-			slug: 'link-target-blank',
+		'link-target-blank': {
 			type: 'multiple-choice',
 			title: 'Link targets',
 			question: [
@@ -87,15 +85,13 @@ export const linksSection: CourseSectionDefinition = {
 				'Oh, and since we are talking about readability...'
 			]
 		},
-		{
-			slug: 'meaningful-link-bonus',
+		'meaningful-link-bonus': {
 			type: 'input',
 			title: 'How would you rename the above link?',
 			question:
 				'As a preparation you may want to solve [three short exercises by MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Test_your_skills/Links#links_3).'
 		},
-		{
-			slug: 'link-title-accessibility',
+		'link-title-accessibility': {
 			type: 'multiple-choice',
 			title: 'Link titles',
 			question: 'Choose the correct statements.',
@@ -116,8 +112,7 @@ export const linksSection: CourseSectionDefinition = {
 				'This means "that people relying on keyboard controls or touchscreens to navigate web pages will have difficulty accessing title information. If a title\'s information is truly important to the usability of the page, then you should present it in a manner that will be accessible to all users, for example by putting it in the regular text."<br>&mdash;[Quote: MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links#adding_supporting_information_with_the_title_attribute)'
 			]
 		},
-		{
-			slug: 'buttons-vs-anchors',
+		'buttons-vs-anchors': {
 			type: 'multiple-choice',
 			title: 'Anchors vs. Buttons',
 			question: "Given what you've just read above, choose the correct statements.",
@@ -143,5 +138,5 @@ export const linksSection: CourseSectionDefinition = {
 				'For accessibility limitations regarding buttons and anchors, check out the [challenges on a11yphant.com](https://a11yphant.com/challenges/buttons-vs-links).'
 			]
 		}
-	]
+	}
 };

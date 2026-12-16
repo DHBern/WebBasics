@@ -2,9 +2,8 @@ import type { CourseSectionDefinition } from '../../types.ts';
 export const embeddingsSection: CourseSectionDefinition = {
 	id: 'embeddings',
 	title: 'Embeddings (iframe)',
-	questions: [
-		{
-			slug: 'iframe-css-and-tracking',
+	questions: {
+		'iframe-css-and-tracking': {
 			type: 'multiple-choice',
 			title: '`<iframe>`',
 			question: '“An `<iframe>` inherits the CSS of its parent page.”',
@@ -28,5 +27,5 @@ export const embeddingsSection: CourseSectionDefinition = {
 			feedback: ''
 			// 'An iframe is a separate document, so styles do not mix. An iframe is not automatically “completely sandboxed”: the `sandbox` attribute adds restrictions. Embedded third-party content may track visitors when it loads. [SRF article reference in source: TODO]'
 		}
-	]
+	}
 };

@@ -2,9 +2,8 @@ import type { CourseSectionDefinition } from '../../types.ts';
 export const webpageStructureSection: CourseSectionDefinition = {
 	id: 'webpage-structure',
 	title: 'Webpage Structure',
-	questions: [
-		{
-			slug: 'head-header-nav',
+	questions: {
+		'head-header-nav': {
 			type: 'multiple-choice',
 			title: 'The main navigation of a website lives inside…',
 			options: [
@@ -29,8 +28,7 @@ export const webpageStructureSection: CourseSectionDefinition = {
 				'A `<header>`, in turn, is rendered on the page and may contain a `<nav>` element. This is where you usually would place the main navigation.'
 			]
 		},
-		{
-			slug: 'body-element-tree',
+		'body-element-tree': {
 			type: 'drag-n-drop',
 			title: 'Basic Website Structure',
 			question: [
@@ -86,5 +84,5 @@ export const webpageStructureSection: CourseSectionDefinition = {
 				"**Try it yourself:** visit this [article by SRF Meteo](https://www.srf.ch/radio-srf-1/sieben-fakten-warum-nebel-hohe-toene-schluckt-und-gespenster-erscheinen-laesst) and toggle on the **Reading mode** of your browser. The ads, navigation, and asides disappear, leaving only the article — and that's thanks to `<main>`."
 			]
 		}
-	]
+	}
 };
