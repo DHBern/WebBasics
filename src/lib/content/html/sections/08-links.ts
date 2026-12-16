@@ -78,7 +78,6 @@ export const linksSection: CourseSectionDefinition = {
 					correct: true
 				}
 			],
-			bonusId: 'meaningful-link-bonus',
 			feedback: [
 				'Attribute order does not matter, although consistent formatting helps readability.',
 				'&nbsp;',

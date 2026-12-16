@@ -25,8 +25,7 @@ export function normalizeQuestion(definition: QuestionDefinition, slug?: string)
 	const base = {
 		id,
 		prompt: titleText(definition.title),
-		feedback: definition.feedback,
-		bonusId: definition.bonusId
+		feedback: definition.feedback
 	};
 
 	if (definition.type === 'multiple-choice') {

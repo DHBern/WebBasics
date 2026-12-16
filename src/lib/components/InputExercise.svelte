@@ -9,7 +9,7 @@
 	import ExerciseDebug from './ExerciseDebug.svelte';
 	import ExerciseChangeAlert from './ExerciseChangeAlert.svelte';
 
-	let { question }: { question: InputQuestion } = $props();
+	let { question, bonusId }: { question: InputQuestion; bonusId?: string } = $props();
 	let draft = $state('');
 	let editing = $state(false);
 	let submitError = $state('');
@@ -85,6 +85,6 @@
 	{#if submitError}<p class="mt-2 text-sm text-rose-800" role="alert">{submitError}</p>{/if}
 </section>
 
-{#if saved && (question.feedback || question.bonusId)}
-	<ExerciseFeedback feedback={question.feedback} id={question.id} bonusId={question.bonusId} />
+{#if saved && (question.feedback || bonusId)}
+	<ExerciseFeedback feedback={question.feedback} id={question.id} {bonusId} />
 {/if}

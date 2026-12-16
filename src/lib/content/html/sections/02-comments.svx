@@ -16,4 +16,4 @@ Explore how comments are written and who can still read them.
 
 <ExerciseCard question={getQuestion('valid-html-comments')} />
 
-<ExerciseCard question={getQuestion('comment-visibility')} />
+<ExerciseCard question={getQuestion('comment-visibility')} bonusId="comment-visibility-bonus" />

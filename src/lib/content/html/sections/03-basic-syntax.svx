@@ -17,18 +17,19 @@ Start by identifying the parts of an element, then explore how elements fit toge
 <ExerciseCard question={getQuestion('html-parts')} />
 
 <ExerciseBridge title="With these basics in mind...">
-	
-	Let's do some debugging!
+
+    Let's do some debugging!
 
 </ExerciseBridge>
 
 <ExerciseCard question={getQuestion('img-void-element')} />
 
 <ExerciseBridge title="Nesting elements">
-	
-	Elements can also contain other elements. But you have to be careful, since not every element can be a child or parent of any other element.
 
-	And there is another important trap, you should be aware of...
+    Elements can also contain other elements. But you have to be careful, since not every element can be a child or parent of any other element.
+
+    And there is another important trap, you should be aware of...
+
 </ExerciseBridge>
 
 <ExerciseCard question={getQuestion('overlapping-tags')} />
@@ -39,11 +40,11 @@ The next one is very similar. But this time we have **only one element-type**&md
 
 </ExerciseBridge>
 
-<ExerciseCard question={getQuestion('overlapping-marks')} />
+<ExerciseCard question={getQuestion('overlapping-marks')} bonusId="overlapping-marks-bonus" />
 
 <ExerciseBridge title="Readable code">
-	
-	Finally, consider how formatting helps people read HTML.
+
+    Finally, consider how formatting helps people read HTML.
 
 </ExerciseBridge>
 

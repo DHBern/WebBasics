@@ -196,7 +196,6 @@ export const basicSyntaxSection: CourseSectionDefinition = {
 					correct: false
 				}
 			],
-			bonusId: 'overlapping-marks-bonus',
 			feedback: [
 				'This time the HTML is valid. However, the code may not do what you expect it to do, and again, this is related to the inability of HTML tags to intersect.',
 				'Since `</ANY_ELEMENT>` always closes the last opened element of the same kind (in this case `<mark>`) comment 2 closes before "web development" making it part of only comment 1.',

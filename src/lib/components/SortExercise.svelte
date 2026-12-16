@@ -12,7 +12,7 @@
 	import ExerciseDebug from './ExerciseDebug.svelte';
 	import ExerciseChangeAlert from './ExerciseChangeAlert.svelte';
 
-	let { question }: { question: SortQuestion } = $props();
+	let { question, bonusId }: { question: SortQuestion; bonusId?: string } = $props();
 	let orderedItems = $state<SortItem[]>([]);
 	let invalidItems = $state<SortItem[]>([]);
 	let poolItems = $state<SortItem[]>([]);
@@ -274,6 +274,6 @@
 		<p class="mt-3 text-sm text-rose-800" role="alert">{submitError}</p>
 	{/if}
 </section>
-{#if saved && (question.feedback || question.bonusId)}
-	<ExerciseFeedback feedback={question.feedback} id={question.id} bonusId={question.bonusId} />
+{#if saved && (question.feedback || bonusId)}
+	<ExerciseFeedback feedback={question.feedback} id={question.id} {bonusId} />
 {/if}

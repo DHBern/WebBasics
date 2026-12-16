@@ -22,7 +22,6 @@ type QuestionBase = {
 	id: string;
 	prompt: string;
 	feedback?: string | string[];
-	bonusId?: string;
 };
 
 export type MultipleChoiceQuestion = QuestionBase & {
@@ -60,7 +59,6 @@ type QuestionDefinitionBase = {
 	title: string | string[];
 	question?: string | string[];
 	feedback?: string | string[];
-	bonusId?: string;
 };
 
 export type MultipleChoiceQuestionDefinition = QuestionDefinitionBase & {

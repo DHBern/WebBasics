@@ -8,7 +8,7 @@
 	import ExerciseChangeAlert from './ExerciseChangeAlert.svelte';
 	import ExerciseReport from './ExerciseReport.svelte';
 
-	let { question }: { question: MultipleChoiceQuestion } = $props();
+	let { question, bonusId }: { question: MultipleChoiceQuestion; bonusId?: string } = $props();
 	let draftSelectedIds = $state<string[]>([]);
 	let submitError = $state('');
 	let saved = $derived($progress.answers[question.id]);
@@ -108,6 +108,6 @@
 	{/if}
 </section>
 
-{#if saved && (question.feedback || question.bonusId)}
-	<ExerciseFeedback feedback={question.feedback} id={question.id} bonusId={question.bonusId} />
+{#if saved && (question.feedback || bonusId)}
+	<ExerciseFeedback feedback={question.feedback} id={question.id} {bonusId} />
 {/if}

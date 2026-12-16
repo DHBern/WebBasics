@@ -50,7 +50,6 @@ export const commentsSection: CourseSectionDefinition = {
 					correct: true
 				}
 			],
-			bonusId: 'comment-visibility-bonus',
 			feedback:
 				'Well, this was a tricky one: HTML comments are not displayed on the rendered page, but they remain visible in the HTML source. This means that anyone can inspect the source and read them. So NEVER put passwords or other secrets in comments.'
 		},

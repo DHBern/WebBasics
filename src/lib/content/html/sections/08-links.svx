@@ -16,7 +16,7 @@ Links connect sources and places within a page. The `<a>` element turns part of 
 
 The term **anchor** specifically refers to the `<a>` element's ability to mark a precise location in a webpage that can be jumped to, like bookmarking a spot within the same document. This is related with the `#`-fragment as part of the URL in an earlier exercise.
 
-Learn more about anchors and fragments in the [MDN Leraning Center](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links#document_fragments), since you will use this in the *Mini project*.
+Learn more about anchors and fragments in the [MDN Leraning Center](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links#document_fragments), since you will use this in the _Mini project_.
 
 </ExerciseBridge>
 
@@ -36,15 +36,16 @@ How was this again with this title attribute?
 
 </ExerciseBridge>
 
-
-
-<ExerciseCard question={getQuestion('link-title-accessibility')} />
+<ExerciseCard
+question={getQuestion('link-title-accessibility')}
+bonusId="meaningful-link-bonus"
+/>
 
 <ExerciseBridge title="Anchors vs. Buttons" size="wide">
 
-There is an important distinction to make between anchors (`<a>`) and buttons (`<button>`): Anchors should be used for *navigation* whereas buttons are intended for *actions*, like e.g. opening an accordion or submitting a form.
+There is an important distinction to make between anchors (`<a>`) and buttons (`<button>`): Anchors should be used for _navigation_ whereas buttons are intended for _actions_, like e.g. opening an accordion or submitting a form.
 
-Unfortunately, buttons are often misused as anchors, and it's important to know this distinction early. Later, when you will learn Svelte or javascript it's very tempting to use a button for navigation, like so: 
+Unfortunately, buttons are often misused as anchors, and it's important to know this distinction early. Later, when you will learn Svelte or javascript it's very tempting to use a button for navigation, like so:
 
 ```html
 <button onclick={goto("/foo/bar")}>

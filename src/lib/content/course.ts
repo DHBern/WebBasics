@@ -86,9 +86,11 @@ export const questionList: Question[] = strands.flatMap((strand) =>
 	strand.sections.flatMap((section) => section.questions)
 );
 
-export const bonusQuestionIds = new Set(
-	questionList.flatMap((question) => (question.bonusId ? [question.bonusId] : []))
-);
+export const bonusQuestionIds = new Set([
+	'comment-visibility-bonus',
+	'overlapping-marks-bonus',
+	'meaningful-link-bonus'
+]);
 export const requiredQuestionList = questionList.filter(
 	(question) => !bonusQuestionIds.has(question.id)
 );

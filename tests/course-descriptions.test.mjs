@@ -82,76 +82,45 @@ test('MCQ descriptions retain ordered paragraphs and code blocks inside the ques
 		type: 'multiple-choice',
 		title: 'Title',
 		options: [{ id: 'a', text: 'A', correct: true }],
-		bonusId: 'bonus',
 		feedback: exercise.feedback
 	});
 	assert.equal(withoutDescription.options[0].id, 'a');
 	assert.deepEqual(withoutDescription.feedback, exercise.feedback);
-	assert.equal(withoutDescription.bonusId, 'bonus');
 });
-test('all exercise definitions accept an optional named bonus exercise ID', () => {
+test('all exercise definitions normalize their runtime fields', () => {
 	const items = [{ id: 'item', text: 'Item' }];
 	const targets = [{ id: 'target', label: 'Target' }];
 	const answerKey = { item: 'target' };
-	assert.equal(
-		normalizeQuestion({
-			slug: 'm',
-			type: 'multiple-choice',
-			title: 'Title',
-			options: [],
-			bonusId: 'bonus'
-		}).bonusId,
-		'bonus'
-	);
-	assert.equal(
-		normalizeQuestion({
-			slug: 'i',
-			type: 'input',
-			title: 'Title',
-			bonusId: 'bonus'
-		}).bonusId,
-		'bonus'
-	);
-	assert.equal(
-		normalizeQuestion({
-			slug: 's',
-			type: 'sort',
-			title: 'Title',
-			question: 'Instructions',
-			items: items,
-			targets: targets,
-			answerKey: answerKey,
-			bonusId: 'bonus'
-		}).bonusId,
-		'bonus'
-	);
-	assert.equal(
-		normalizeQuestion({
-			slug: 'd',
-			type: 'drag-n-drop',
-			title: 'Title',
-			question: 'Instructions',
-			items: items,
-			targets: targets,
-			answerKey: answerKey,
-			bonusId: 'bonus'
-		}).bonusId,
-		'bonus'
-	);
-	assert.equal(
-		normalizeQuestion({
-			slug: 'url-parts',
-			type: 'drag-n-drop',
-			title: 'Title',
-			question: 'Instructions',
-			items: items,
-			targets: targets,
-			answerKey: answerKey,
-			bonusId: 'bonus',
-			feedback: 'Feedback'
-		}).bonusId,
-		'bonus'
-	);
+	const mcq = normalizeQuestion({
+		slug: 'm',
+		type: 'multiple-choice',
+		title: 'Title',
+		options: []
+	});
+	const input = normalizeQuestion({ slug: 'i', type: 'input', title: 'Title' });
+	const sort = normalizeQuestion({
+		slug: 's',
+		type: 'sort',
+		title: 'Title',
+		question: 'Instructions',
+		items,
+		targets,
+		answerKey
+	});
+	const dragAndDrop = normalizeQuestion({
+		slug: 'd',
+		type: 'drag-n-drop',
+		title: 'Title',
+		question: 'Instructions',
+		items,
+		targets,
+		answerKey,
+		feedback: 'Feedback'
+	});
+	assert.equal(mcq.type, 'multiple-choice');
+	assert.equal(input.type, 'input');
+	assert.equal(sort.type, 'sort');
+	assert.equal(dragAndDrop.type, 'drag-n-drop');
 });
 test('basic syntax examples use Markdown descriptions without becoming bonus IDs', () => {
 	for (const [id, codeBlocks] of [
@@ -160,7 +129,6 @@ test('basic syntax examples use Markdown descriptions without becoming bonus IDs
 		['html-indentation', 3]
 	]) {
 		const question = getQuestion(id);
-		assert.equal(question.bonusId, undefined);
 		const html = question.description.map(renderMarkdown).join('');
 		assert.equal((html.match(/<pre\b/g) ?? []).length, codeBlocks);
 		assert.match(html, /class="token tag"/);
@@ -210,8 +178,7 @@ test('analysis preserves the exported description for historical revisions', () 
 });
 test('comment visibility links to a standalone input with the edited Markdown body', () => {
 	const question = getQuestion('comment-visibility');
-	assert.equal(question.bonusId, 'comment-visibility-bonus');
-	const bonus = getQuestion(question.bonusId);
+	const bonus = getQuestion('comment-visibility-bonus');
 	assert.equal(bonus.type, 'input');
 	assert.ok(Array.isArray(bonus.description));
 	assert.match(
@@ -226,8 +193,7 @@ test('comment visibility links to a standalone input with the edited Markdown bo
 		title: 'Title',
 		options: [{ id: 'a', text: 'A', correct: true }]
 	});
-	assert.equal(ordinary.bonusId, undefined);
-	assert.equal(questionRevision({ ...question, bonusId: undefined }), questionRevision(question));
+	assert.equal(ordinary.id, 'other');
 });
 test('all exercise types preserve Markdown bodies, feedback and linked bonuses', () => {
 	const blocks = ['First paragraph.', '```html\n<p>Code</p>\n```', 'Last paragraph.'];
@@ -243,7 +209,6 @@ test('all exercise types preserve Markdown bodies, feedback and linked bonuses',
 				title: 'Title',
 				question: body,
 				options: [{ id: 'a', text: 'A', correct: true }],
-				bonusId: 'bonus',
 				feedback: feedback
 			}),
 			normalizeQuestion({
@@ -251,7 +216,6 @@ test('all exercise types preserve Markdown bodies, feedback and linked bonuses',
 				type: 'input',
 				title: 'Title',
 				question: body,
-				bonusId: 'bonus',
 				feedback: feedback
 			}),
 			normalizeQuestion({
@@ -262,7 +226,6 @@ test('all exercise types preserve Markdown bodies, feedback and linked bonuses',
 				items: items,
 				targets: targets,
 				answerKey: key,
-				bonusId: 'bonus',
 				feedback: feedback
 			}),
 			normalizeQuestion({
@@ -273,7 +236,6 @@ test('all exercise types preserve Markdown bodies, feedback and linked bonuses',
 				items: items,
 				targets: targets,
 				answerKey: key,
-				bonusId: 'bonus',
 				feedback: feedback
 			})
 		];
@@ -286,7 +248,6 @@ test('all exercise types preserve Markdown bodies, feedback and linked bonuses',
 			assert.match(codeText(html), /<p>Code<\/p>/);
 			assert.match(html, /<p>Last paragraph\.<\/p>/);
 			assert.deepEqual(exercise.feedback, feedback);
-			assert.equal(exercise.bonusId, 'bonus');
 			const changed =
 				exercise.type === 'multiple-choice' || exercise.type === 'input'
 					? { ...exercise, description: ['Changed'] }

@@ -5,16 +5,19 @@
 	import SortExercise from './SortExercise.svelte';
 	import InputExercise from './InputExercise.svelte';
 
-	let { question, targetWidth = 'full' }: { question?: Question; targetWidth?: 'short' | 'full' } =
-		$props();
+	let {
+		question,
+		targetWidth = 'full',
+		bonusId
+	}: { question?: Question; targetWidth?: 'short' | 'full'; bonusId?: string } = $props();
 </script>
 
 {#if question?.type === 'multiple-choice'}
-	<MultipleChoice {question} />
+	<MultipleChoice {question} {bonusId} />
 {:else if question?.type === 'drag-n-drop'}
-	<DragAndDropExercise {question} {targetWidth} />
+	<DragAndDropExercise {question} {targetWidth} {bonusId} />
 {:else if question?.type === 'sort'}
-	<SortExercise {question} />
+	<SortExercise {question} {bonusId} />
 {:else if question?.type === 'input'}
-	<InputExercise {question} />
+	<InputExercise {question} {bonusId} />
 {/if}
