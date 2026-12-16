@@ -4,17 +4,17 @@
 	import CourseNavigation from '#lib/components/CourseNavigation.svelte';
 	import ExercisePath from '#lib/components/ExercisePath.svelte';
 	import SectionReport from '#lib/components/SectionReport.svelte';
-	import BasicSyntaxAndPlacement from '#lib/content/part-2-css/sections/basic-syntax-and-placement.svx';
-	import SelectorsAndCombinators from '#lib/content/part-2-css/sections/selectors-and-combinators.svx';
-	import BoxModel from '#lib/content/part-2-css/sections/box-model.svx';
-	import SpecificityInheritanceCascade from '#lib/content/part-2-css/sections/specificity-inheritance-cascade.svx';
-	import ValuesAndUnits from '#lib/content/part-2-css/sections/values-and-units.svx';
-	import Images from '#lib/content/part-2-css/sections/images.svx';
-	import Text from '#lib/content/part-2-css/sections/text.svx';
-	import Classnames from '#lib/content/part-2-css/sections/classnames.svx';
-	import AdvancedFlow from '#lib/content/part-2-css/sections/advanced-flow.svx';
-	import AdvancedGridAndFlexbox from '#lib/content/part-2-css/sections/advanced-grid-and-flexbox.svx';
-	import AdvancedPseudoObjects from '#lib/content/part-2-css/sections/advanced-pseudo-objects.svx';
+	import BasicSyntaxAndPlacement from '#lib/content/part-2-css/sections/01-basic-syntax-and-placement.svx';
+	import SelectorsAndCombinators from '#lib/content/part-2-css/sections/02-selectors-and-combinators.svx';
+	import BoxModel from '#lib/content/part-2-css/sections/03-box-model.svx';
+	import SpecificityInheritanceCascade from '#lib/content/part-2-css/sections/04-specificity-inheritance-cascade.svx';
+	import ValuesAndUnits from '#lib/content/part-2-css/sections/05-values-and-units.svx';
+	import Images from '#lib/content/part-2-css/sections/06-images.svx';
+	import Text from '#lib/content/part-2-css/sections/07-text.svx';
+	import Classnames from '#lib/content/part-2-css/sections/08-classnames.svx';
+	import AdvancedFlow from '#lib/content/part-2-css/sections/09-advanced-flow.svx';
+	import AdvancedGridAndFlexbox from '#lib/content/part-2-css/sections/10-advanced-grid-and-flexbox.svx';
+	import AdvancedPseudoObjects from '#lib/content/part-2-css/sections/11-advanced-pseudo-objects.svx';
 	import { cssSections } from '#lib/content/course.js';
 	import type { PageData } from './$types';
 
