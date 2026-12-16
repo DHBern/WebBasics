@@ -2,10 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
 	getQuestion,
-	mcq,
-	input,
-	sort,
-	dragAndDrop,
+	normalizeQuestion,
 	questionRevision,
 	requiredQuestionList,
 	bonusQuestionIds
@@ -14,7 +11,6 @@ import { renderInline, renderMarkdown } from '../src/lib/content/markdown.ts';
 import { compile } from 'mdsvex';
 import markdownLinks from '../src/lib/content/markdown-links.js';
 import { analyzeSubmissions } from '../src/lib/content/analysis.ts';
-
 function codeText(html) {
 	const code = html.match(/<code\b[^>]*>([\s\S]*?)<\/code>/)?.[1];
 	assert.notEqual(code, undefined);
@@ -24,7 +20,6 @@ function codeText(html) {
 		.replaceAll('&gt;', '>')
 		.replaceAll('&amp;', '&');
 }
-
 test('Markdown links open a new tab in block and inline exercise text', () => {
 	for (const render of [renderMarkdown, renderInline]) {
 		for (const destination of ['https://example.com/', '/courses/html/comments/', '#details']) {
@@ -37,7 +32,6 @@ test('Markdown links open a new tab in block and inline exercise text', () => {
 		assert.doesNotMatch(render('`[Example](https://example.com/)`'), /<a /);
 	}
 });
-
 test('section Markdown links open new tabs without changing explicit navigation links', async () => {
 	const result = await compile(
 		'[Read more](https://example.com/)\n\n<a href="/courses/html/comments/">Next section</a>\n\n`[Example](https://example.com/)`',
@@ -52,7 +46,6 @@ test('section Markdown links open new tabs without changing explicit navigation 
 	assert.match(result.code, /<a href="\/courses\/html\/comments\/">Next section<\/a>/);
 	assert.equal((result.code.match(/target="_blank"/g) ?? []).length, 1);
 });
-
 test('MCQ descriptions retain ordered paragraphs and code blocks inside the question', () => {
 	const question = getQuestion('valid-html-comments');
 	assert.equal(question.type, 'multiple-choice');
@@ -62,8 +55,9 @@ test('MCQ descriptions retain ordered paragraphs and code blocks inside the ques
 		'```html\n<p>Visible text</p><!-- internal note -->\n```',
 		'Which statement is correct?'
 	];
-	const exercise = mcq({
+	const exercise = normalizeQuestion({
 		slug: 'example',
+		type: 'multiple-choice',
 		title: 'Title',
 		question: blocks,
 		options: [{ id: 'a', text: 'A', correct: true }],
@@ -83,25 +77,26 @@ test('MCQ descriptions retain ordered paragraphs and code blocks inside the ques
 		renderMarkdown('One paragraph.\n\n```html\n<p>Code</p>\n```\n\nAnother paragraph.'),
 		/<pre\b[^>]*><code class="language-html">/
 	);
-	const withoutDescription = mcq({
+	const withoutDescription = normalizeQuestion({
 		slug: 'example-2',
+		type: 'multiple-choice',
 		title: 'Title',
 		options: [{ id: 'a', text: 'A', correct: true }],
-		feedback: exercise.feedback,
-		bonusId: 'bonus'
+		bonusId: 'bonus',
+		feedback: exercise.feedback
 	});
 	assert.equal(withoutDescription.options[0].id, 'a');
 	assert.deepEqual(withoutDescription.feedback, exercise.feedback);
 	assert.equal(withoutDescription.bonusId, 'bonus');
 });
-
-test('all exercise constructors accept an optional named bonus exercise ID', () => {
+test('all exercise definitions accept an optional named bonus exercise ID', () => {
 	const items = [{ id: 'item', text: 'Item' }];
 	const targets = [{ id: 'target', label: 'Target' }];
 	const answerKey = { item: 'target' };
 	assert.equal(
-		mcq({
+		normalizeQuestion({
 			slug: 'm',
+			type: 'multiple-choice',
 			title: 'Title',
 			options: [],
 			bonusId: 'bonus'
@@ -109,16 +104,18 @@ test('all exercise constructors accept an optional named bonus exercise ID', () 
 		'bonus'
 	);
 	assert.equal(
-		input({
+		normalizeQuestion({
 			slug: 'i',
+			type: 'input',
 			title: 'Title',
 			bonusId: 'bonus'
 		}).bonusId,
 		'bonus'
 	);
 	assert.equal(
-		sort({
+		normalizeQuestion({
 			slug: 's',
+			type: 'sort',
 			title: 'Title',
 			question: 'Instructions',
 			items: items,
@@ -129,8 +126,9 @@ test('all exercise constructors accept an optional named bonus exercise ID', () 
 		'bonus'
 	);
 	assert.equal(
-		dragAndDrop({
+		normalizeQuestion({
 			slug: 'd',
+			type: 'drag-n-drop',
 			title: 'Title',
 			question: 'Instructions',
 			items: items,
@@ -141,20 +139,20 @@ test('all exercise constructors accept an optional named bonus exercise ID', () 
 		'bonus'
 	);
 	assert.equal(
-		dragAndDrop({
+		normalizeQuestion({
 			slug: 'url-parts',
+			type: 'drag-n-drop',
 			title: 'Title',
 			question: 'Instructions',
 			items: items,
 			targets: targets,
 			answerKey: answerKey,
-			feedback: 'Feedback',
-			bonusId: 'bonus'
+			bonusId: 'bonus',
+			feedback: 'Feedback'
 		}).bonusId,
 		'bonus'
 	);
 });
-
 test('basic syntax examples use Markdown descriptions without becoming bonus IDs', () => {
 	for (const [id, codeBlocks] of [
 		['img-void-element', 1],
@@ -172,7 +170,6 @@ test('basic syntax examples use Markdown descriptions without becoming bonus IDs
 		);
 	}
 });
-
 test('description edits invalidate only questions with changed descriptions', () => {
 	const question = getQuestion('valid-html-comments');
 	const revision = questionRevision(question);
@@ -183,7 +180,6 @@ test('description edits invalidate only questions with changed descriptions', ()
 		questionRevision(legacyQuestion)
 	);
 });
-
 test('analysis preserves the exported description for historical revisions', () => {
 	const description = ['A question', '```html\n<p>Example</p>\n```'];
 	const [metric] = analyzeSubmissions([
@@ -212,7 +208,6 @@ test('analysis preserves the exported description for historical revisions', () 
 	]);
 	assert.deepEqual(metric.versions[0].description, description);
 });
-
 test('comment visibility links to a standalone input with the edited Markdown body', () => {
 	const question = getQuestion('comment-visibility');
 	assert.equal(question.bonusId, 'comment-visibility-bonus');
@@ -225,15 +220,15 @@ test('comment visibility links to a standalone input with the edited Markdown bo
 	);
 	assert.ok(bonusQuestionIds.has(bonus.id));
 	assert.ok(!requiredQuestionList.some((item) => item.id === bonus.id));
-	const ordinary = mcq({
+	const ordinary = normalizeQuestion({
 		slug: 'other',
+		type: 'multiple-choice',
 		title: 'Title',
 		options: [{ id: 'a', text: 'A', correct: true }]
 	});
 	assert.equal(ordinary.bonusId, undefined);
 	assert.equal(questionRevision({ ...question, bonusId: undefined }), questionRevision(question));
 });
-
 test('all exercise types preserve Markdown bodies, feedback and linked bonuses', () => {
 	const blocks = ['First paragraph.', '```html\n<p>Code</p>\n```', 'Last paragraph.'];
 	const feedback = ['Feedback paragraph.', '```html\n<!-- Explanation -->\n```'];
@@ -242,40 +237,44 @@ test('all exercise types preserve Markdown bodies, feedback and linked bonuses',
 	const key = { item: 'target' };
 	for (const body of [blocks, blocks.join('\n\n')]) {
 		const exercises = [
-			mcq({
+			normalizeQuestion({
 				slug: 'm',
+				type: 'multiple-choice',
 				title: 'Title',
 				question: body,
 				options: [{ id: 'a', text: 'A', correct: true }],
-				feedback: feedback,
-				bonusId: 'bonus'
+				bonusId: 'bonus',
+				feedback: feedback
 			}),
-			input({
+			normalizeQuestion({
 				slug: 'i',
+				type: 'input',
 				title: 'Title',
 				question: body,
-				feedback: feedback,
-				bonusId: 'bonus'
+				bonusId: 'bonus',
+				feedback: feedback
 			}),
-			dragAndDrop({
+			normalizeQuestion({
 				slug: 'd',
+				type: 'drag-n-drop',
 				title: 'Title',
 				question: body,
 				items: items,
 				targets: targets,
 				answerKey: key,
-				feedback: feedback,
-				bonusId: 'bonus'
+				bonusId: 'bonus',
+				feedback: feedback
 			}),
-			sort({
+			normalizeQuestion({
 				slug: 's',
+				type: 'sort',
 				title: 'Title',
 				question: body,
 				items: items,
 				targets: targets,
 				answerKey: key,
-				feedback: feedback,
-				bonusId: 'bonus'
+				bonusId: 'bonus',
+				feedback: feedback
 			})
 		];
 		for (const exercise of exercises) {
@@ -296,35 +295,38 @@ test('all exercise types preserve Markdown bodies, feedback and linked bonuses',
 		}
 	}
 });
-
 test('all exercise types preserve Markdown arrays in the title field', () => {
 	const prompt = ['First paragraph.', '```html\n<p>Code</p>\n```', 'Last paragraph.'];
 	const items = [{ id: 'item', text: 'Item' }];
 	const targets = [{ id: 'target', label: 'Target' }];
 	const key = { item: 'target' };
 	const questions = [
-		dragAndDrop({
+		normalizeQuestion({
 			slug: 'd',
+			type: 'drag-n-drop',
 			title: prompt,
 			question: 'Instructions',
 			items: items,
 			targets: targets,
 			answerKey: key
 		}),
-		sort({
+		normalizeQuestion({
 			slug: 's',
+			type: 'sort',
 			title: prompt,
 			question: 'Instructions',
 			items: items,
 			targets: targets,
 			answerKey: key
 		}),
-		input({
+		normalizeQuestion({
 			slug: 'i',
+			type: 'input',
 			title: prompt
 		}),
-		mcq({
+		normalizeQuestion({
 			slug: 'm',
+			type: 'multiple-choice',
 			title: prompt,
 			options: [{ id: 'a', text: 'A', correct: true }]
 		})
@@ -341,7 +343,6 @@ test('all exercise types preserve Markdown arrays in the title field', () => {
 		);
 	}
 });
-
 test('Markdown highlights HTML tags, attributes and comments without rendering the example', () => {
 	const source = '<!-- note -->\n<button class="example" disabled>Click & learn</button>';
 	const html = renderMarkdown(`\`\`\`html\n${source}\n\`\`\``);
@@ -352,7 +353,6 @@ test('Markdown highlights HTML tags, attributes and comments without rendering t
 	assert.doesNotMatch(html, /<button\b/);
 	assert.equal(codeText(html), source);
 });
-
 test('unlabelled and unknown code fences remain escaped readable code', () => {
 	for (const language of ['', 'unknown-language']) {
 		const html = renderMarkdown(`\`\`\`${language}\n<p>Example & text</p>\n\`\`\``);
@@ -362,7 +362,6 @@ test('unlabelled and unknown code fences remain escaped readable code', () => {
 		assert.equal(codeText(html).trimEnd(), '<p>Example & text</p>');
 	}
 });
-
 test('text-elements explains semantics in grouped paragraphs and renders every taught element', () => {
 	const question = getQuestion('text-elements');
 	assert.equal(question.type, 'drag-n-drop');

@@ -16,21 +16,26 @@ import { linksSection } from './html/sections/08-links.ts';
 import { imagesSection } from './html/sections/09-images.ts';
 import { formsButtonsSection } from './html/sections/10-forms-buttons.ts';
 import { embeddingsSection } from './html/sections/11-embeddings.ts';
+import { normalizeSection } from './exercise-normalization.ts';
 
-export { dragAndDrop, input, isPlacementCorrect, mcq, option, sort } from './exercise-builders.ts';
+export {
+	isPlacementCorrect,
+	normalizeQuestion,
+	normalizeSection
+} from './exercise-normalization.ts';
 
 export const htmlSections: CourseSection[] = [
-	urlStructureSection,
-	commentsSection,
-	basicSyntaxSection,
-	webpageStructureSection,
-	semanticHtmlSection,
-	formattingTextSection,
-	listsTablesSection,
-	linksSection,
-	imagesSection,
-	formsButtonsSection,
-	embeddingsSection
+	normalizeSection(urlStructureSection),
+	normalizeSection(commentsSection),
+	normalizeSection(basicSyntaxSection),
+	normalizeSection(webpageStructureSection),
+	normalizeSection(semanticHtmlSection),
+	normalizeSection(formattingTextSection),
+	normalizeSection(listsTablesSection),
+	normalizeSection(linksSection),
+	normalizeSection(imagesSection),
+	normalizeSection(formsButtonsSection),
+	normalizeSection(embeddingsSection)
 ];
 
 export const htmlStrand: Strand = {

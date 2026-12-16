@@ -55,6 +55,50 @@ export type InputQuestion = QuestionBase & {
 export type PlacementQuestion = DragAndDropQuestion | SortQuestion;
 export type Question = MultipleChoiceQuestion | PlacementQuestion | InputQuestion;
 
+type QuestionDefinitionBase = {
+	slug: string;
+	title: string | string[];
+	question?: string | string[];
+	feedback?: string | string[];
+	bonusId?: string;
+};
+
+export type MultipleChoiceQuestionDefinition = QuestionDefinitionBase & {
+	type: 'multiple-choice';
+	options: Option[];
+};
+
+export type DragAndDropQuestionDefinition = QuestionDefinitionBase & {
+	type: 'drag-n-drop';
+	question: string | string[];
+	items: SortItem[];
+	targets: SortTarget[];
+	answerKey: Record<string, string>;
+};
+
+export type SortQuestionDefinition = QuestionDefinitionBase & {
+	type: 'sort';
+	question: string | string[];
+	items: SortItem[];
+	targets: SortTarget[];
+	answerKey: Record<string, string>;
+};
+
+export type InputQuestionDefinition = QuestionDefinitionBase & {
+	type: 'input';
+};
+
+export type PlacementQuestionDefinition = DragAndDropQuestionDefinition | SortQuestionDefinition;
+export type QuestionDefinition =
+	MultipleChoiceQuestionDefinition | PlacementQuestionDefinition | InputQuestionDefinition;
+
+export type CourseSectionDefinition = {
+	id: string;
+	title: string;
+	questions: QuestionDefinition[];
+	lesson?: string;
+};
+
 export type CourseSection = {
 	id: string;
 	title: string;
