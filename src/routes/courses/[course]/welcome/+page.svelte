@@ -1,10 +1,10 @@
 <script lang="ts">
 	import CourseNavigation from '#lib/components/CourseNavigation.svelte';
-	import HtmlWelcome from '#lib/content/html/welcome.svx';
-	import CssWelcome from '#lib/content/part-2-css/welcome.svx';
+	import { welcomeComponents } from '#lib/content/course-components.js';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
+	let Welcome = $derived(welcomeComponents[data.course.id as keyof typeof welcomeComponents]);
 </script>
 
 <svelte:head>
@@ -15,11 +15,7 @@
 	<CourseNavigation activeCourse={data.course.id as 'html' | 'css'} activeSection="" />
 	<main class="course-content">
 		<div class="prose max-w-none">
-			{#if data.course.id === 'css'}
-				<CssWelcome />
-			{:else}
-				<HtmlWelcome />
-			{/if}
+			<Welcome />
 		</div>
 	</main>
 </div>
