@@ -2,15 +2,28 @@
 	import { resolve } from '$app/paths';
 	import { createDebugMode } from '#lib/debug.svelte.js';
 	import { resetProgress, progress, progressError } from '#lib/progress.js';
-	import { htmlSections, requiredQuestionList, bonusQuestionIds } from '#lib/content/course.js';
+	import { htmlSections, cssSections, bonusQuestionIds } from '#lib/content/course.js';
 	import type { Question } from '#lib/content/types.js';
 
-	let { activeSection = '' }: { activeSection?: string } = $props();
+	let {
+		activeCourse = 'html',
+		activeSection = ''
+	}: { activeCourse?: 'html' | 'css'; activeSection?: string } = $props();
 	let navigationOpen = $state(false);
 	const debug = createDebugMode();
+	let courseSections = $derived(activeCourse === 'css' ? cssSections : htmlSections);
+	let courseTitle = $derived(activeCourse === 'css' ? 'CSS Questions' : 'HTML Questions');
+	let courseWelcome = $derived(
+		activeCourse === 'css' ? resolve('courses/css/welcome/') : resolve('courses/html/welcome/')
+	);
+	let courseQuestionList = $derived(
+		courseSections
+			.flatMap((section) => section.questions)
+			.filter((question) => !bonusQuestionIds.has(question.id))
+	);
 
 	function sectionQuestions(sectionId: string): Question[] {
-		const section = htmlSections.find((item) => item.id === sectionId);
+		const section = courseSections.find((item) => item.id === sectionId);
 		return section?.questions.filter((item) => !bonusQuestionIds.has(item.id)) ?? [];
 	}
 
@@ -39,15 +52,12 @@
 		</button>
 	</div>
 	<div class="mt-5 flex items-center justify-between gap-2">
-		<a
-			class="text-sm font-semibold text-slate-700 hover:text-orange-700"
-			href={resolve('courses/html/welcome/')}
-		>
-			HTML Questions
+		<a class="text-sm font-semibold text-slate-700 hover:text-orange-700" href={courseWelcome}>
+			{courseTitle}
 		</a>
 		<span class="text-xs text-slate-500"
-			>{requiredQuestionList.filter((question) => $progress.answers[question.id])
-				.length}/{requiredQuestionList.length}</span
+			>{courseQuestionList.filter((question) => $progress.answers[question.id])
+				.length}/{courseQuestionList.length}</span
 		>
 	</div>
 	<div
@@ -55,29 +65,25 @@
 		class="course-nav-panel"
 		class:course-nav-panel-open={navigationOpen}
 	>
-		<nav class="mt-3 space-y-1" aria-label="HTML course sections">
+		<nav class="mt-3 space-y-1" aria-label={`${courseTitle} sections`}>
 			<a
 				class="section-link"
 				class:section-link-active={activeSection === ''}
-				href={resolve('courses/html/welcome/')}
+				href={courseWelcome}
 				aria-current={activeSection === '' ? 'page' : undefined}
 			>
 				<span>Welcome</span>
 			</a>
-			{#each htmlSections as section (section.id)}
+			{#each courseSections as section (section.id)}
 				{@const questions = sectionQuestions(section.id)}
-				{@const multipleChoiceCount = questions.filter(
-					(question) => question.type === 'multiple-choice'
-				).length}
-				{@const dragAndDropCount = questions.filter(
-					(question) => question.type === 'drag-n-drop'
-				).length}
-				{@const sortCount = questions.filter((question) => question.type === 'sort').length}
 				{@const answered = questions.filter((question) => $progress.answers[question.id]).length}
 				<a
 					class="section-link"
 					class:section-link-active={activeSection === section.id}
-					href={`${resolve('/courses/html/[section]', { section: section.id })}/${debug.query}`}
+					href={`${resolve(
+						activeCourse === 'css' ? '/courses/css/[section]' : '/courses/html/[section]',
+						{ section: section.id }
+					)}/${debug.query}`}
 					aria-current={activeSection === section.id ? 'page' : undefined}
 				>
 					<span class="min-w-0 flex-1">

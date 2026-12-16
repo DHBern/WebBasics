@@ -1117,14 +1117,34 @@ export const htmlStrand: Strand = {
 	sections: htmlSections
 };
 
+export const cssSections: CourseSection[] = [
+	{ id: 'basic-syntax-and-placement', title: 'Basic Syntax and Placement', questions: [] },
+	{ id: 'selectors-and-combinators', title: 'Selectors and Combinators', questions: [] },
+	{ id: 'box-model', title: 'Box Model', questions: [] },
+	{
+		id: 'specificity-inheritance-cascade',
+		title: 'Handling Conflicts: Specificity, Inheritance and Cascade',
+		questions: []
+	},
+	{ id: 'values-and-units', title: 'Values and units', questions: [] },
+	{ id: 'images', title: 'Images', questions: [] },
+	{ id: 'text', title: 'Text', questions: [] },
+	{ id: 'classnames', title: 'Classnames', questions: [] },
+	{ id: 'advanced-flow', title: 'Advanced Concepts: Flow', questions: [] },
+	{ id: 'advanced-grid-and-flexbox', title: 'Advanced Concepts: Grid and Flexbox', questions: [] },
+	{ id: 'advanced-pseudo-objects', title: 'Advanced Concepts: Pseudo-Objects', questions: [] }
+];
+
+export const cssStrand: Strand = {
+	id: 'css',
+	title: 'CSS Questions',
+	description: 'Review CSS syntax, layout, the cascade, values, typography, and images.',
+	sections: cssSections
+};
+
 export const strands: Strand[] = [
 	htmlStrand,
-	{
-		id: 'css',
-		title: 'CSS Questions',
-		description: 'Questions and exercises about CSS will be added later.',
-		sections: []
-	},
+	cssStrand,
 	{
 		id: 'advanced-concepts',
 		title: 'Advanced Concepts',
@@ -1133,7 +1153,9 @@ export const strands: Strand[] = [
 	}
 ];
 
-export const questionList: Question[] = htmlSections.flatMap((section) => section.questions);
+export const questionList: Question[] = strands.flatMap((strand) =>
+	strand.sections.flatMap((section) => section.questions)
+);
 
 export const bonusQuestionIds = new Set(
 	questionList.flatMap((question) => (question.bonusId ? [question.bonusId] : []))
@@ -1144,7 +1166,9 @@ export const requiredQuestionList = questionList.filter(
 
 export const getQuestion = (id: string) => questionList.find((question) => question.id === id);
 export const questionSection = (questionId: string) =>
-	htmlSections.find((section) => section.questions.some((question) => question.id === questionId));
+	strands
+		.flatMap((strand) => strand.sections)
+		.find((section) => section.questions.some((question) => question.id === questionId));
 
 function revisionHash(relevant: object): string {
 	let hash = 2166136261;

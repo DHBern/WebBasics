@@ -1,0 +1,15 @@
+<script>
+	import ExerciseCard from '#lib/components/ExerciseCard.svelte';
+	import ExerciseBridge from '#lib/components/ExerciseBridge.svelte';
+	import { getQuestion } from '#lib/content/course.js';
+</script>
+
+<ExerciseBridge title="Next up:" size="wide">
+
+# Selectors and Combinators
+
+Next, explore how selectors target elements and combinators describe relationships between them.
+
+</ExerciseBridge>
+
+<ExerciseCard question={getQuestion('2-tbd')} />

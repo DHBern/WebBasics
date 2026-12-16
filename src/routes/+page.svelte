@@ -43,6 +43,10 @@
 						<a class="button-primary mt-6 inline-flex" href={resolve('courses/html/welcome/')}
 							>Open course</a
 						>
+					{:else if strand.id === 'css'}
+						<a class="button-primary mt-6 inline-flex" href={resolve('courses/css/welcome/')}
+							>Open course</a
+						>
 					{:else}
 						<span class="mt-6 inline-block text-sm font-medium text-slate-500"
 							>Not available yet</span

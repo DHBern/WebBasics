@@ -3,6 +3,7 @@ import { get, writable } from 'svelte/store';
 import {
 	getQuestion,
 	htmlSections,
+	cssSections,
 	questionSection,
 	legacyCommentVisibilityRevision,
 	questionRevision
@@ -196,7 +197,7 @@ export function saveExerciseComment(questionId: string, text: string) {
 }
 
 export function saveSectionComment(sectionId: string, text: string) {
-	const section = htmlSections.find((section) => section.id === sectionId);
+	const section = [...htmlSections, ...cssSections].find((section) => section.id === sectionId);
 	if (!section) throw new Error('The section for this comment could not be found.');
 	const current = get(progress);
 	const next = {

@@ -1,0 +1,15 @@
+<script>
+	import ExerciseCard from '#lib/components/ExerciseCard.svelte';
+	import ExerciseBridge from '#lib/components/ExerciseBridge.svelte';
+	import { getQuestion } from '#lib/content/course.js';
+</script>
+
+<ExerciseBridge title="Next up:" size="wide">
+
+# Advanced Concepts: Pseudo-Objects
+
+Next, introduce pseudo-elements and explore generated content without changing the HTML.
+
+</ExerciseBridge>
+
+<ExerciseCard question={getQuestion('2-tbd')} />
