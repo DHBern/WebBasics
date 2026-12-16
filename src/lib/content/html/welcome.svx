@@ -7,17 +7,19 @@
 
 ## Table of Content
 
-- [URL Structure](/courses/html/url-structure/)
-- [Comments](/courses/html/comments/)
-- [Basic Syntax (Elements and Attributes)](/courses/html/basic-syntax/)
-- [Webpage Structure](/courses/html/webpage-structure/)
-- [Semantic HTML](/courses/html/semantic-html/)
-- [Formatting Text (Headings, paragraphs, strong, emphasis)](/courses/html/formatting-text/)
-- [Lists and Tables](/courses/html/lists-tables/)
-- [Links and Anchors](/courses/html/links/)
-- [Images](/courses/html/images/)
-- [Forms and Buttons](/courses/html/forms-buttons/)
-- [Embeddings (iframe)](/courses/html/embeddings/)
+<ul>
+	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'html', section: 'url-structure' })}/`}>URL Structure</a></li>
+	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'html', section: 'comments' })}/`}>Comments</a></li>
+	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'html', section: 'basic-syntax' })}/`}>Basic Syntax (Elements and Attributes)</a></li>
+	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'html', section: 'webpage-structure' })}/`}>Webpage Structure</a></li>
+	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'html', section: 'semantic-html' })}/`}>Semantic HTML</a></li>
+	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'html', section: 'formatting-text' })}/`}>Formatting Text (Headings, paragraphs, strong, emphasis)</a></li>
+	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'html', section: 'lists-tables' })}/`}>Lists and Tables</a></li>
+	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'html', section: 'links' })}/`}>Links and Anchors</a></li>
+	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'html', section: 'images' })}/`}>Images</a></li>
+	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'html', section: 'forms-buttons' })}/`}>Forms and Buttons</a></li>
+	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'html', section: 'embeddings' })}/`}>Embeddings (iframe)</a></li>
+</ul>
 
 ## Exercises
 
