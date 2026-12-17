@@ -3,7 +3,8 @@
 	import { dndzone, SOURCES, TRIGGERS, type DndEvent } from 'svelte-dnd-action';
 	import { renderMarkdown } from '#lib/content/markdown.js';
 	import type { SortItem, SortQuestion, SubmittedAnswer } from '#lib/content/types.js';
-	import { questionRevision } from '#lib/content/course.js';
+	import { courseByQuestionId, questionRevision } from '#lib/content/course.js';
+	import { answerStorageKey } from '#lib/storage-keys.js';
 	import { clearChangeNotice, progress, saveAnswer } from '#lib/progress.js';
 	import ExerciseFeedback from './ExerciseFeedback.svelte';
 	import ExercisePrompt from './ExercisePrompt.svelte';
@@ -13,6 +14,11 @@
 	import ExerciseChangeAlert from './ExerciseChangeAlert.svelte';
 
 	let { question, bonusId }: { question: SortQuestion; bonusId?: string } = $props();
+	let storageKey = $derived(
+		courseByQuestionId.get(question.id)
+			? answerStorageKey(courseByQuestionId.get(question.id)!.id, question.id)
+			: question.id
+	);
 	let orderedItems = $state<SortItem[]>([]);
 	let invalidItems = $state<SortItem[]>([]);
 	let poolItems = $state<SortItem[]>([]);
@@ -21,10 +27,10 @@
 	let restoredAnswer = $state(false);
 	let practicing = $state(false);
 	let practiceAnswer = $state<SubmittedAnswer>();
-	let firstAttempt = $derived($progress.answers[question.id]);
+	let firstAttempt = $derived($progress.answers[storageKey]);
 	let saved = $derived(firstAttempt ? (practicing ? practiceAnswer : firstAttempt) : undefined);
 	let dragging = $state(false);
-	let changed = $derived($progress.changeNotices.includes(question.id));
+	let changed = $derived($progress.changeNotices.includes(storageKey));
 
 	$effect(() => {
 		if (!firstAttempt) {

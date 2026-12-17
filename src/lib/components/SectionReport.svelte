@@ -1,9 +1,11 @@
 <script lang="ts">
 	import { progress, saveSectionComment } from '#lib/progress.js';
+	import { sectionCommentStorageKey } from '#lib/storage-keys.js';
 	import ExerciseBridge from './ExerciseBridge.svelte';
 	import ReportEditor from './ReportEditor.svelte';
 
-	let { sectionId }: { sectionId: string } = $props();
+	let { sectionId, courseId }: { sectionId: string; courseId: string } = $props();
+	let commentKey = $derived(sectionCommentStorageKey(courseId, sectionId));
 </script>
 
 <ExerciseBridge title="Help improve this section" size="wide">
@@ -16,7 +18,7 @@
 		any time.
 	</p>
 	<ReportEditor
-		saved={$progress.sectionComments[sectionId]?.text}
+		saved={$progress.sectionComments[commentKey]?.text}
 		save={(text) => saveSectionComment(sectionId, text)}
 	/>
 </ExerciseBridge>

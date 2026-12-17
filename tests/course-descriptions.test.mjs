@@ -4,13 +4,20 @@ import {
 	getQuestion,
 	normalizeQuestion,
 	questionRevision,
-	requiredQuestionList,
-	bonusQuestionIds
+	getCourseQuestionList
 } from '../src/lib/content/course.ts';
+import { bonusQuestionIds } from '../src/lib/content/course-flow.ts';
+import { answerStorageKey } from '../src/lib/storage-keys.ts';
 import { renderInline, renderMarkdown } from '../src/lib/content/markdown.ts';
 import { compile } from 'mdsvex';
 import markdownLinks from '../src/lib/content/markdown-links.js';
 import { analyzeSubmissions } from '../src/lib/content/analysis.ts';
+
+test('browser storage keys namespace the same question ID per course', () => {
+	assert.equal(answerStorageKey('html', 'shared-id'), 'html:shared-id');
+	assert.equal(answerStorageKey('css', 'shared-id'), 'css:shared-id');
+	assert.notEqual(answerStorageKey('html', 'shared-id'), answerStorageKey('css', 'shared-id'));
+});
 function codeText(html) {
 	const code = html.match(/<code\b[^>]*>([\s\S]*?)<\/code>/)?.[1];
 	assert.notEqual(code, undefined);
@@ -181,7 +188,11 @@ test('comment visibility links to a standalone input with the edited Markdown bo
 		/<a [^>]*href="https:\/\/www\.wikipedia\.org\/">Wikipedia<\/a>/
 	);
 	assert.ok(bonusQuestionIds.has(bonus.id));
-	assert.ok(!requiredQuestionList.some((item) => item.id === bonus.id));
+	assert.ok(
+		!getCourseQuestionList('html')
+			.filter((item) => !bonusQuestionIds.has(item.id))
+			.some((item) => item.id === bonus.id)
+	);
 	const ordinary = normalizeQuestion('other', {
 		type: 'multiple-choice',
 		title: 'Title',

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { renderMarkdown } from '#lib/content/markdown.js';
-	import { questionRevision } from '#lib/content/course.js';
+	import { courseByQuestionId, questionRevision } from '#lib/content/course.js';
+	import { answerStorageKey } from '#lib/storage-keys.js';
 	import type { InputQuestion, SubmittedAnswer } from '#lib/content/types.js';
 	import { clearChangeNotice, progress, saveAnswer } from '#lib/progress.js';
 	import ExerciseFeedback from './ExerciseFeedback.svelte';
@@ -10,11 +11,16 @@
 	import ExerciseChangeAlert from './ExerciseChangeAlert.svelte';
 
 	let { question, bonusId }: { question: InputQuestion; bonusId?: string } = $props();
+	let storageKey = $derived(
+		courseByQuestionId.get(question.id)
+			? answerStorageKey(courseByQuestionId.get(question.id)!.id, question.id)
+			: question.id
+	);
 	let draft = $state('');
 	let editing = $state(false);
 	let submitError = $state('');
-	let saved = $derived($progress.answers[question.id]);
-	let changed = $derived($progress.changeNotices.includes(question.id));
+	let saved = $derived($progress.answers[storageKey]);
+	let changed = $derived($progress.changeNotices.includes(storageKey));
 
 	function edit() {
 		draft = saved?.textResponse ?? '';

@@ -2,19 +2,30 @@ import { browser } from '$app/env';
 import { get, writable } from 'svelte/store';
 import {
 	getQuestion,
-	htmlSections,
-	cssSections,
+	courses,
+	courseByQuestionId,
 	questionSection,
 	legacyCommentVisibilityRevision,
 	questionRevision
 } from './content/course.js';
-import type { SavedProgress, SubmittedAnswer } from './content/types.js';
+import type {
+	ExerciseComment,
+	LearnerComment,
+	SavedProgress,
+	SubmittedAnswer
+} from './content/types.js';
 import {
 	isExerciseComment,
 	isLearnerComment,
 	restoreComments,
 	updateComment
 } from './content/comments.js';
+import {
+	answerStorageKey,
+	courseStorageKey,
+	exerciseCommentStorageKey,
+	sectionCommentStorageKey
+} from './storage-keys.js';
 
 const STORAGE_KEY = 'webbasics.progress.v1';
 
@@ -64,6 +75,32 @@ function persist(next: SavedProgress) {
 	if (!browser) return;
 	try {
 		localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+		for (const course of courses) {
+			const courseAnswers: Record<string, SubmittedAnswer> = {};
+			for (const [key, answer] of Object.entries(next.answers)) {
+				if ((answer.courseId ?? courseByQuestionId.get(answer.questionId)?.id) === course.id) {
+					courseAnswers[key] = answer;
+				}
+			}
+			const courseExerciseComments: Record<string, ExerciseComment> = {};
+			for (const [key, comment] of Object.entries(next.exerciseComments)) {
+				if ((comment.courseId ?? 'html') === course.id) courseExerciseComments[key] = comment;
+			}
+			const courseSectionComments: Record<string, LearnerComment> = {};
+			for (const [key, comment] of Object.entries(next.sectionComments)) {
+				if ((comment.courseId ?? 'html') === course.id) courseSectionComments[key] = comment;
+			}
+			localStorage.setItem(
+				courseStorageKey(course.id),
+				JSON.stringify({
+					...emptyProgress,
+					answers: courseAnswers,
+					changeNotices: next.changeNotices.filter((key) => key.startsWith(`${course.id}:`)),
+					exerciseComments: courseExerciseComments,
+					sectionComments: courseSectionComments
+				})
+			);
+		}
 	} catch (error) {
 		progressError.set(
 			error instanceof Error
@@ -78,18 +115,19 @@ export function hydrateProgress() {
 	if (!browser || get(progressLoaded)) return;
 	try {
 		const raw = localStorage.getItem(STORAGE_KEY);
-		if (!raw) {
-			progressLoaded.set(true);
-			return;
-		}
-
-		const parsed: unknown = JSON.parse(raw);
+		const parsed: unknown = raw ? JSON.parse(raw) : emptyProgress;
 		if (!isRecord(parsed) || !isRecord(parsed.answers)) {
 			throw new Error('Saved progress has an unexpected format.');
 		}
 
 		const savedAnswers = parsed.answers;
-		const notices = isStringArray(parsed.changeNotices) ? parsed.changeNotices : [];
+		const notices = isStringArray(parsed.changeNotices)
+			? parsed.changeNotices.map((notice) => {
+					if (notice.includes(':')) return notice;
+					const course = courseByQuestionId.get(notice);
+					return course ? answerStorageKey(course.id, notice) : notice;
+				})
+			: [];
 		const restored: SavedProgress = {
 			version: 1,
 			answers: {},
@@ -98,10 +136,57 @@ export function hydrateProgress() {
 			sectionComments: restoreComments(parsed.sectionComments, isLearnerComment)
 		};
 
-		for (const [id, value] of Object.entries(savedAnswers)) {
+		const exerciseComments: Record<string, ExerciseComment> = {};
+		for (const [storedKey, comment] of Object.entries(restored.exerciseComments)) {
+			const questionId = storedKey.includes(':')
+				? storedKey.slice(storedKey.indexOf(':') + 1)
+				: comment.targetId;
+			const course = courseByQuestionId.get(questionId);
+			const section = questionSection(questionId);
+			const key = course ? exerciseCommentStorageKey(course.id, questionId) : storedKey;
+			exerciseComments[key] = {
+				...comment,
+				targetId: questionId,
+				courseId: course?.id,
+				sectionId: section?.id ?? ''
+			};
+		}
+		restored.exerciseComments = exerciseComments;
+
+		const sectionComments: Record<string, LearnerComment> = {};
+		for (const [storedKey, comment] of Object.entries(restored.sectionComments)) {
+			const sectionId = storedKey.includes(':')
+				? storedKey.slice(storedKey.indexOf(':') + 1)
+				: comment.targetId;
+			const course = courses.find((item) =>
+				item.sections.some((section) => section.id === sectionId)
+			);
+			const key = course ? sectionCommentStorageKey(course.id, sectionId) : storedKey;
+			sectionComments[key] = {
+				...comment,
+				targetId: sectionId,
+				courseId: course?.id,
+				sectionId
+			};
+		}
+		restored.sectionComments = sectionComments;
+
+		for (const [storedKey, value] of Object.entries(savedAnswers)) {
 			if (!isSubmittedAnswer(value)) continue;
+			const id = storedKey.includes(':')
+				? storedKey.slice(storedKey.indexOf(':') + 1)
+				: value.questionId;
 			const question = getQuestion(id);
 			if (!question) continue;
+			const course = courseByQuestionId.get(id);
+			const section = questionSection(id);
+			const storageKey = course ? answerStorageKey(course.id, id) : id;
+			const migratedValue: SubmittedAnswer = {
+				...value,
+				questionId: id,
+				courseId: course?.id,
+				sectionId: section?.id
+			};
 			if (id === 'comment-visibility' && question.type === 'multiple-choice') {
 				const bonus = getQuestion('comment-visibility-bonus');
 				if (
@@ -109,10 +194,21 @@ export function hydrateProgress() {
 					value.revision === legacyCommentVisibilityRevision(question, bonus)
 				) {
 					const { bonusResponse, bonusSubmittedAt, ...answer } = value;
-					restored.answers[id] = { ...answer, revision: questionRevision(question) };
+					restored.answers[storageKey] = {
+						...answer,
+						questionId: id,
+						courseId: course?.id,
+						sectionId: section?.id,
+						revision: questionRevision(question)
+					};
 					if (bonusResponse?.trim()) {
-						restored.answers[bonus.id] = {
+						const bonusCourse = courseByQuestionId.get(bonus.id);
+						const bonusSection = questionSection(bonus.id);
+						const bonusKey = bonusCourse ? answerStorageKey(bonusCourse.id, bonus.id) : bonus.id;
+						restored.answers[bonusKey] = {
 							questionId: bonus.id,
+							courseId: bonusCourse?.id,
+							sectionId: bonusSection?.id,
 							revision: questionRevision(bonus),
 							submittedAt: bonusSubmittedAt ?? value.submittedAt,
 							type: 'input',
@@ -124,10 +220,57 @@ export function hydrateProgress() {
 				}
 			}
 			if (value.type !== question.type || value.revision !== questionRevision(question)) {
-				restored.changeNotices.push(id);
+				restored.changeNotices.push(storageKey);
 				continue;
 			}
-			restored.answers[id] = value;
+			restored.answers[storageKey] = migratedValue;
+		}
+
+		for (const course of courses) {
+			const rawCourse = localStorage.getItem(courseStorageKey(course.id));
+			if (!rawCourse) continue;
+			const courseProgress: unknown = JSON.parse(rawCourse);
+			if (!isRecord(courseProgress) || !isRecord(courseProgress.answers)) continue;
+			for (const [key, value] of Object.entries(courseProgress.answers)) {
+				if (!isSubmittedAnswer(value)) continue;
+				const questionId = key.includes(':') ? key.slice(key.indexOf(':') + 1) : value.questionId;
+				const section = questionSection(questionId);
+				restored.answers[answerStorageKey(course.id, questionId)] = {
+					...value,
+					questionId,
+					courseId: course.id,
+					sectionId: section?.id
+				};
+			}
+			if (isStringArray(courseProgress.changeNotices)) {
+				restored.changeNotices.push(...courseProgress.changeNotices);
+			}
+			const courseExerciseComments = restoreComments(
+				courseProgress.exerciseComments,
+				isExerciseComment
+			);
+			for (const [key, comment] of Object.entries(courseExerciseComments)) {
+				const questionId = key.includes(':') ? key.slice(key.indexOf(':') + 1) : comment.targetId;
+				restored.exerciseComments[exerciseCommentStorageKey(course.id, questionId)] = {
+					...comment,
+					targetId: questionId,
+					courseId: course.id,
+					sectionId: questionSection(questionId)?.id ?? ''
+				};
+			}
+			const courseSectionComments = restoreComments(
+				courseProgress.sectionComments,
+				isLearnerComment
+			);
+			for (const [key, comment] of Object.entries(courseSectionComments)) {
+				const sectionId = key.includes(':') ? key.slice(key.indexOf(':') + 1) : comment.targetId;
+				restored.sectionComments[sectionCommentStorageKey(course.id, sectionId)] = {
+					...comment,
+					targetId: sectionId,
+					courseId: course.id,
+					sectionId
+				};
+			}
 		}
 
 		restored.changeNotices = [...new Set(restored.changeNotices)];
@@ -146,13 +289,21 @@ export function hydrateProgress() {
 
 export function saveAnswer(answer: SubmittedAnswer) {
 	const current = get(progress);
-	const existing = current.answers[answer.questionId];
+	const course = courseByQuestionId.get(answer.questionId);
+	const section = questionSection(answer.questionId);
+	const migratedAnswer: SubmittedAnswer = {
+		...answer,
+		courseId: course?.id,
+		sectionId: section?.id
+	};
+	const storageKey = course ? answerStorageKey(course.id, answer.questionId) : answer.questionId;
+	const existing = current.answers[storageKey];
 	if (existing && (existing.type !== 'input' || answer.type !== 'input')) {
 		throw new Error('This question has already been answered.');
 	}
 	const next: SavedProgress = {
 		...current,
-		answers: { ...current.answers, [answer.questionId]: answer }
+		answers: { ...current.answers, [storageKey]: migratedAnswer }
 	};
 	persist(next);
 	progress.set(next);
@@ -160,10 +311,12 @@ export function saveAnswer(answer: SubmittedAnswer) {
 
 export function clearChangeNotice(questionId: string) {
 	const current = get(progress);
-	if (!current.changeNotices.includes(questionId)) return;
+	const course = courseByQuestionId.get(questionId);
+	const storageKey = course ? answerStorageKey(course.id, questionId) : questionId;
+	if (!current.changeNotices.includes(storageKey)) return;
 	const next = {
 		...current,
-		changeNotices: current.changeNotices.filter((id) => id !== questionId)
+		changeNotices: current.changeNotices.filter((id) => id !== storageKey)
 	};
 	persist(next);
 	progress.set(next);
@@ -178,36 +331,51 @@ export function resetProgress() {
 export function saveExerciseComment(questionId: string, text: string) {
 	const question = getQuestion(questionId);
 	const section = questionSection(questionId);
+	const course = courseByQuestionId.get(questionId);
 	if (!question || !section) throw new Error('The exercise for this comment could not be found.');
 	const current = get(progress);
+	const key = course ? exerciseCommentStorageKey(course.id, questionId) : questionId;
 	const next = {
 		...current,
-		exerciseComments: updateComment(current.exerciseComments, {
-			targetId: question.id,
-			title: question.prompt,
-			sectionId: section.id,
-			sectionTitle: section.title,
-			revision: questionRevision(question),
-			text,
-			updatedAt: new Date().toISOString()
-		})
+		exerciseComments: updateComment(
+			current.exerciseComments,
+			{
+				targetId: question.id,
+				title: question.prompt,
+				sectionId: section.id,
+				sectionTitle: section.title,
+				revision: questionRevision(question),
+				text,
+				updatedAt: new Date().toISOString(),
+				courseId: course?.id
+			},
+			key
+		)
 	};
 	persist(next);
 	progress.set(next);
 }
 
 export function saveSectionComment(sectionId: string, text: string) {
-	const section = [...htmlSections, ...cssSections].find((section) => section.id === sectionId);
+	const course = courses.find((item) => item.sections.some((section) => section.id === sectionId));
+	const section = course?.sections.find((section) => section.id === sectionId);
 	if (!section) throw new Error('The section for this comment could not be found.');
 	const current = get(progress);
+	const key = course ? sectionCommentStorageKey(course.id, sectionId) : sectionId;
 	const next = {
 		...current,
-		sectionComments: updateComment(current.sectionComments, {
-			targetId: section.id,
-			title: section.title,
-			text,
-			updatedAt: new Date().toISOString()
-		})
+		sectionComments: updateComment(
+			current.sectionComments,
+			{
+				targetId: section.id,
+				title: section.title,
+				text,
+				updatedAt: new Date().toISOString(),
+				courseId: course?.id,
+				sectionId
+			},
+			key
+		)
 	};
 	persist(next);
 	progress.set(next);

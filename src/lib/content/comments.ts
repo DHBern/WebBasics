@@ -38,7 +38,8 @@ export function restoreComments<T extends LearnerComment>(
 	}
 	const comments: Record<string, T> = {};
 	for (const [id, comment] of Object.entries(value)) {
-		if (!validate(comment) || comment.targetId !== id) {
+		const targetId = id.includes(':') ? id.slice(id.indexOf(':') + 1) : id;
+		if (!validate(comment) || comment.targetId !== targetId) {
 			throw new Error('A saved comment has an unexpected format.');
 		}
 		comments[id] = comment;
@@ -48,11 +49,12 @@ export function restoreComments<T extends LearnerComment>(
 
 export function updateComment<T extends LearnerComment>(
 	comments: Record<string, T>,
-	comment: T
+	comment: T,
+	storageKey = comment.targetId
 ): Record<string, T> {
 	const next = { ...comments };
 	const text = comment.text.trim();
-	if (text) next[comment.targetId] = { ...comment, text };
-	else delete next[comment.targetId];
+	if (text) next[storageKey] = { ...comment, text };
+	else delete next[storageKey];
 	return next;
 }

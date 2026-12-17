@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { renderInline, renderMarkdown } from '#lib/content/markdown.js';
 	import type { MultipleChoiceQuestion, SubmittedAnswer } from '#lib/content/types.js';
-	import { questionRevision } from '#lib/content/course.js';
+	import { courseByQuestionId, questionRevision } from '#lib/content/course.js';
+	import { answerStorageKey } from '#lib/storage-keys.js';
 	import { clearChangeNotice, progress, saveAnswer } from '#lib/progress.js';
 	import ExerciseFeedback from './ExerciseFeedback.svelte';
 	import ExercisePrompt from './ExercisePrompt.svelte';
@@ -9,11 +10,16 @@
 	import ExerciseReport from './ExerciseReport.svelte';
 
 	let { question, bonusId }: { question: MultipleChoiceQuestion; bonusId?: string } = $props();
+	let storageKey = $derived(
+		courseByQuestionId.get(question.id)
+			? answerStorageKey(courseByQuestionId.get(question.id)!.id, question.id)
+			: question.id
+	);
 	let draftSelectedIds = $state<string[]>([]);
 	let submitError = $state('');
-	let saved = $derived($progress.answers[question.id]);
+	let saved = $derived($progress.answers[storageKey]);
 	let selectedIds = $derived(saved?.selectedOptionIds ?? draftSelectedIds);
-	let changed = $derived($progress.changeNotices.includes(question.id));
+	let changed = $derived($progress.changeNotices.includes(storageKey));
 
 	function toggle(optionId: string) {
 		draftSelectedIds = draftSelectedIds.includes(optionId)

@@ -1,11 +1,17 @@
 <script lang="ts">
 	import { progress, saveExerciseComment } from '#lib/progress.js';
+	import { courseByQuestionId } from '#lib/content/course.js';
+	import { exerciseCommentStorageKey } from '#lib/storage-keys.js';
 	import ReportEditor from './ReportEditor.svelte';
 
 	let { questionId, demo = false }: { questionId?: string; demo?: boolean } = $props();
 	let dialog: HTMLDialogElement;
 	const id = $props.id();
 	let opened = $state(false);
+	const course = $derived(questionId ? courseByQuestionId.get(questionId) : undefined);
+	const commentKey = $derived(
+		questionId && course ? exerciseCommentStorageKey(course.id, questionId) : (questionId ?? '')
+	);
 </script>
 
 <button
@@ -22,7 +28,7 @@
 	}}
 >
 	<span aria-hidden="true">!</span>
-	{#if questionId && $progress.exerciseComments[questionId]}<span
+	{#if questionId && $progress.exerciseComments[commentKey]}<span
 			class="report-saved"
 			aria-hidden="true"
 		></span>{/if}
@@ -45,7 +51,7 @@
 	</p>
 	{#if opened}
 		<ReportEditor
-			saved={questionId ? $progress.exerciseComments[questionId]?.text : ''}
+			saved={questionId ? $progress.exerciseComments[commentKey]?.text : ''}
 			{demo}
 			save={(text) => {
 				if (!questionId) throw new Error('No exercise was specified for this comment.');

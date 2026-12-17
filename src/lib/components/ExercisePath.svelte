@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { onMount, type Snippet } from 'svelte';
 	import { progress } from '#lib/progress.js';
+	import { courseByQuestionId } from '#lib/content/course.js';
+	import { answerStorageKey } from '#lib/storage-keys.js';
 	import ExerciseBridge from './ExerciseBridge.svelte';
 
 	type PathNode = {
@@ -129,7 +131,10 @@
 <div bind:this={root} class="exercise-path">
 	<svg class="exercise-path-lines" width="100%" height="100%" aria-hidden="true">
 		{#each lines as line}
-			{@const pending = Boolean(line.questionId && !$progress.answers[line.questionId])}
+			{@const course = line.questionId ? courseByQuestionId.get(line.questionId) : undefined}
+			{@const answerKey =
+				line.questionId && course ? answerStorageKey(course.id, line.questionId) : line.questionId}
+			{@const pending = Boolean(answerKey && !$progress.answers[answerKey])}
 			<path
 				data-question-id={line.questionId}
 				d={line.d}

@@ -2,7 +2,8 @@
 	import { renderMarkdown } from '#lib/content/markdown.js';
 	import type { DragAndDropQuestion, SortItem, SubmittedAnswer } from '#lib/content/types.js';
 	import { dndzone, SOURCES, TRIGGERS, type DndEvent } from 'svelte-dnd-action';
-	import { isPlacementCorrect, questionRevision } from '#lib/content/course.js';
+	import { courseByQuestionId, isPlacementCorrect, questionRevision } from '#lib/content/course.js';
+	import { answerStorageKey } from '#lib/storage-keys.js';
 	import { onMount, untrack } from 'svelte';
 	import { clearChangeNotice, progress, saveAnswer } from '#lib/progress.js';
 	import PlacementLayout from './PlacementLayout.svelte';
@@ -18,6 +19,11 @@
 		targetWidth = 'full',
 		bonusId
 	}: { question: DragAndDropQuestion; targetWidth?: 'short' | 'full'; bonusId?: string } = $props();
+	let storageKey = $derived(
+		courseByQuestionId.get(question.id)
+			? answerStorageKey(courseByQuestionId.get(question.id)!.id, question.id)
+			: question.id
+	);
 	let draftPlacements = $state<Record<string, string>>({});
 	let selectedItemId = $state('');
 	let shuffledItems = $state<DragAndDropQuestion['items']>([]);
@@ -27,10 +33,10 @@
 	let dragging = $state(false);
 	let practicing = $state(false);
 	let practiceAnswer = $state<SubmittedAnswer>();
-	let firstAttempt = $derived($progress.answers[question.id]);
+	let firstAttempt = $derived($progress.answers[storageKey]);
 	let saved = $derived(firstAttempt ? (practicing ? practiceAnswer : firstAttempt) : undefined);
 	let placements = $derived(saved?.placements ?? draftPlacements);
-	let changed = $derived($progress.changeNotices.includes(question.id));
+	let changed = $derived($progress.changeNotices.includes(storageKey));
 	const multiTargetIds = new Set([
 		'block',
 		'inline',
@@ -55,7 +61,7 @@
 
 	onMount(() => {
 		shuffledItems = [...question.items];
-		if (!$progress.answers[question.id]) {
+		if (!$progress.answers[storageKey]) {
 			for (let index = shuffledItems.length - 1; index > 0; index--) {
 				const swapIndex = Math.floor(Math.random() * (index + 1));
 				[shuffledItems[index], shuffledItems[swapIndex]] = [
