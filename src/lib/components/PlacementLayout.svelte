@@ -1,20 +1,37 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { SortTarget } from '#lib/content/types.js';
+	import { renderMarkdown } from '#lib/content/markdown.js';
 	import HtmlSyntaxDiagram from './HtmlSyntaxDiagram.svelte';
 
 	let {
 		questionId,
 		targets,
-		targetSlot
+		targetSlot,
+		codeExamples
 	}: {
 		questionId: string;
 		targets: SortTarget[];
 		targetSlot: Snippet<[string]>;
+		codeExamples?: Record<string, string>;
 	} = $props();
 </script>
 
-{#if questionId === 'url-parts' || questionId === 'url-query-params'}
+{#if questionId === 'placement-names' && codeExamples}
+	<div class="placement-code-grid mt-5" aria-label="Placement code examples">
+		{#each ['external-target', 'internal-target', 'inline-target']
+			.map((id) => targets.find((target) => target.id === id))
+			.filter((target): target is SortTarget => Boolean(target)) as target (target.id)}
+			<div class="placement-code-card">
+				<div class="placement-code">
+					{@html renderMarkdown(`\`\`\`html\n${codeExamples[target.id]}\n\`\`\``)}
+				</div>
+				<span class="dropzone-label">{target.label}</span>
+				{@render targetSlot(target.id)}
+			</div>
+		{/each}
+	</div>
+{:else if questionId === 'url-parts' || questionId === 'url-query-params'}
 	<div class="url-exercise mt-5">
 		<div class="url-string" aria-label="URL template">
 			{#each targets as target (target.id)}

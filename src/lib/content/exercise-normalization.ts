@@ -85,7 +85,8 @@ export function normalizeQuestion(slug: string, definition: QuestionDefinition):
 			instructions: definition.question,
 			items: definition.items,
 			targets: definition.targets,
-			answerKey: definition.answerKey
+			answerKey: definition.answerKey,
+			codeExamples: definition.codeExamples
 		};
 		return question;
 	}

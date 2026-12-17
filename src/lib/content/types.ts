@@ -39,6 +39,7 @@ export type DragAndDropQuestion = QuestionBase & {
 	items: SortItem[];
 	targets: SortTarget[];
 	answerKey: Record<string, string>;
+	codeExamples?: Record<string, string>;
 };
 
 export type SortQuestion = QuestionBase & {
@@ -78,6 +79,7 @@ export type DragAndDropQuestionDefinition = QuestionDefinitionBase & {
 	items: SortItem[];
 	targets: SortTarget[];
 	answerKey: Record<string, string>;
+	codeExamples?: Record<string, string>;
 };
 
 export type DragAndDropQuestionDefinitionInput = QuestionDefinitionBase & {
@@ -85,6 +87,7 @@ export type DragAndDropQuestionDefinitionInput = QuestionDefinitionBase & {
 	items: SortItem[];
 	targets: SortTarget[];
 	answerKey: Record<string, string>;
+	codeExamples?: Record<string, string>;
 };
 
 export type SortQuestionDefinition = QuestionDefinitionBase & {

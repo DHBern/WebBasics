@@ -42,6 +42,9 @@
 					Number(b.selectedTargetId?.replace('heading-position-', ''))
 			)
 	);
+	let codeExamples = $derived(
+		matchingCurrent?.type === 'drag-n-drop' ? matchingCurrent.codeExamples : undefined
+	);
 </script>
 
 {#snippet chip(item: NonNullable<SubmissionPayload['answers'][number]['items']>[number])}
@@ -96,7 +99,12 @@
 				labels.
 			</p>
 		{/if}
-		<PlacementLayout questionId={hasLayout ? answer.questionId : ''} {targets} {targetSlot} />
+		<PlacementLayout
+			questionId={hasLayout ? answer.questionId : ''}
+			{targets}
+			{codeExamples}
+			{targetSlot}
+		/>
 	{/if}
 	{#if unplaced.length}
 		<h5 class="mt-3 text-sm font-semibold">Unplaced items</h5>

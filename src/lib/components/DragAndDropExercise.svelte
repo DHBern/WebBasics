@@ -300,7 +300,12 @@
 			</div>
 		</div>
 
-		<PlacementLayout questionId={question.id} targets={question.targets} {targetSlot} />
+		<PlacementLayout
+			questionId={question.id}
+			targets={question.targets}
+			codeExamples={question.codeExamples}
+			{targetSlot}
+		/>
 	{/if}
 
 	<div class="mt-5 flex flex-wrap gap-2">
