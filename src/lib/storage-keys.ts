@@ -13,3 +13,5 @@ export function sectionCommentStorageKey(courseId: string, sectionId: string): s
 export function courseStorageKey(courseId: string): string {
 	return `webbasics.progress.v1:${courseId}`;
 }
+
+export const backgroundColorStorageKey = 'webbasics.background-color.v1';

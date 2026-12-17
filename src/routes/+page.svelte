@@ -1,6 +1,23 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { courses } from '#lib/content/course.js';
+	import {
+		defaultBackgroundColor,
+		getBackgroundColor,
+		saveBackgroundColor
+	} from '#lib/background-color.js';
+
+	let backgroundColor = $state(defaultBackgroundColor);
+
+	onMount(() => {
+		backgroundColor = getBackgroundColor();
+		saveBackgroundColor(backgroundColor);
+	});
+
+	function updateBackgroundColor() {
+		saveBackgroundColor(backgroundColor);
+	}
 </script>
 
 <svelte:head>
@@ -8,7 +25,7 @@
 	<meta name="description" content="Interactive HTML, CSS, and web concepts review." />
 </svelte:head>
 
-<main class="min-h-screen bg-slate-50 text-slate-900">
+<main class="min-h-screen text-slate-900">
 	<header class="border-b border-slate-200 bg-white">
 		<div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
 			<a href={resolve('/')} class="text-lg font-bold tracking-tight">WebBasics</a>
@@ -29,6 +46,21 @@
 			Review concepts in short sections. Your answers are saved in this browser and can be exported
 			when a course is complete.
 		</p>
+		<div class="mt-8 inline-flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+			<label class="text-sm font-semibold text-slate-700" for="landing-background-color">
+				Page background
+			</label>
+			<input
+				id="landing-background-color"
+				class="h-10 w-14 cursor-pointer rounded-md border border-slate-300 bg-white p-1"
+				type="color"
+				bind:value={backgroundColor}
+				onchange={updateBackgroundColor}
+			/>
+			<output class="font-mono text-sm text-slate-600" for="landing-background-color">
+				{backgroundColor}
+			</output>
+		</div>
 		<div class="mt-12 grid gap-5 md:grid-cols-3">
 			{#each courses as course (course.id)}
 				<article class="course-card">
