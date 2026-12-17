@@ -1,10 +1,11 @@
 import type { CourseSectionDefinition } from '../../types.ts';
+import { mcq } from '../../exercise-normalization.ts';
+
 export const imagesSection: CourseSectionDefinition = {
 	id: 'images',
 	title: 'Images',
 	questions: {
-		'image-relative-absolute-paths': {
-			type: 'multiple-choice',
+		'image-relative-absolute-paths': mcq({
 			title: 'Relative vs. absolute paths',
 			question:
 				'On a deeply nested sub-route `/about/team/teachers/index.html` you want to add an image which lives in your `/img` folder. Which paths work?',
@@ -29,9 +30,8 @@ export const imagesSection: CourseSectionDefinition = {
 				'The long relative path works, but is easy to break. A path beginning with `/` starts at the site root. `img/cat.webp`, however, looks for an `img` folder inside `teachers`.',
 				'Please note, that all of this also applies to linking stylesheets and other assets.'
 			]
-		},
-		'image-alt-title': {
-			type: 'multiple-choice',
+		}),
+		'image-alt-title': mcq({
 			title: 'Image title and alt-text',
 			question: [
 				'For the dinosaur image with `alt`, `width`, `height`, and `title` attributes, choose all correct statements.',
@@ -58,9 +58,8 @@ export const imagesSection: CourseSectionDefinition = {
 				'The `title` attribute may appear as a tooltip; for captions use `<figcaption>`.',
 				'Useful alternative text belongs in `alt`. This is the text that a screenreader would use to describe the image. The alt-text furthermore gets displayed before the image is downloaded&mdash;or in your email inbox, when you block external content to automatically load.'
 			]
-		},
-		'image-dimensions': {
-			type: 'multiple-choice',
+		}),
+		'image-dimensions': mcq({
 			title: 'Image Dimensions',
 			question: [
 				'Choose the correct statements about the image `width` and `height` attributes.',
@@ -103,6 +102,6 @@ export const imagesSection: CourseSectionDefinition = {
 				"Width and height won\'t affect the resolution of the downloaded image. To make sure images load fast in your browser, you should optimize the image files for the web. This includes reducing its resolution to what is actually needed on the page.",
 				'Besides image resolution, there are also different formats to be considered. A useful format for the web is `.webp`.'
 			]
-		}
+		})
 	}
 };

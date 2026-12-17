@@ -1,10 +1,11 @@
 import type { CourseSectionDefinition } from '../../types.ts';
+import { mcq, input, dragAndDrop } from '../../exercise-normalization.ts';
+
 export const basicSyntaxSection: CourseSectionDefinition = {
 	id: 'basic-syntax',
 	title: 'Basic Syntax (Elements and Attributes)',
 	questions: {
-		'html-parts': {
-			type: 'drag-n-drop',
+		'html-parts': dragAndDrop({
 			title: 'Parts of an HTML element',
 			question: 'Place each label at the matching bracket in the HTML example.',
 			items: [
@@ -84,9 +85,8 @@ export const basicSyntaxSection: CourseSectionDefinition = {
 			},
 			feedback:
 				'In this example, the **element** consists of the opening tag, the content (`Click me`), and the closing tag. Attributes belong in the opening tag and provide additional information or settings.\n\nThe **`class` attribute** assigns class names, which CSS can use to select elements. Here, its value contains two class names: `link--external` and `text_large`. A space separates them; hyphens (`-`) and underscores (`_`) can be part of a class name. The name `link--external` follows a naming convention called **BEM**, where `--` indicates a variant. This convention helps people organize their code; HTML does not require it. Despite its name, the class does not make this button a link.\n\nThe **`style` attribute** contains CSS declarations applied directly to this element. In `border: 2px solid black;`, `border` is the property, and `2px solid black` is its value.\n\n**`disabled` is a boolean attribute:** its presence disables the button; leaving it out leaves the button enabled. A useful trap to remember: even `disabled="false"` disables the button—its presence, not the text of its value, is what matters.'
-		},
-		'img-void-element': {
-			type: 'multiple-choice',
+		}),
+		'img-void-element': mcq({
 			title: 'Debugging an image',
 			question:
 				'What is wrong with this HTML?\n\n```html\n<img src="../img/icon.jpeg" alt="Icon"></img>\n```',
@@ -121,9 +121,8 @@ export const basicSyntaxSection: CourseSectionDefinition = {
 				'`img` is a so called **void element** (also called **self-closing element**) and must not have an end tag. Write `<img src="..." alt="Icon">`. The optional trailing slash in `<img ... />` is permitted in HTML, but it is not required.',
 				'Other common examples for void elements are `<br>` (for breaks), `<hr>` (for thematic breaks), and `<input>` (for text-inputs in forms).'
 			]
-		},
-		'overlapping-tags': {
-			type: 'multiple-choice',
+		}),
+		'overlapping-tags': mcq({
 			title: 'Debugging Nested Elements',
 			question:
 				"What went wrong here?\n\n```html\n<p>I didn't expect to find the <em>neighbor's <strong>cat</em></strong> here!</p>\n```",
@@ -153,9 +152,8 @@ export const basicSyntaxSection: CourseSectionDefinition = {
 				'This is an important learning: **HTML tags must never intersect.** So `<strong>` must close before `<em>`.',
 				"Browsers indeed may repair misnested formatting elements, but the source is invalid HTML. It is better to write correct markup in the first place. Tools like [Mozilla's HTML validator](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Debugging_HTML#html_validation) can help find errors."
 			]
-		},
-		'overlapping-marks': {
-			type: 'multiple-choice',
+		}),
+		'overlapping-marks': mcq({
 			title: 'Multiple Comments',
 			question:
 				'Consider the following code snippet with two highlighted passages:\n\n```html\nLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a <mark data-comment="1">dummy\nor placeholder text commonly used in <mark data-comment="2">graphic design</mark>,\npublishing, and web development.</mark>```',
@@ -202,17 +200,15 @@ export const basicSyntaxSection: CourseSectionDefinition = {
 				'In cases where comment 2 is fully contained within comment 1, we are just fine. **But what if the two comments would overlap?** In this case, we have to more explicit work (see the Bonus exercise).',
 				"The syntax `data-comment`, by the way, is called a **data-attribute**. Data attributes allow you to invent almost any attribute name you like, just with the condition that it starts with `'data-'`"
 			]
-		},
-		'overlapping-marks-bonus': {
-			type: 'input',
+		}),
+		'overlapping-marks-bonus': input({
 			title: 'Find a workaround for the overlapping marks',
 			question: [
 				'**Hint 1:** You have to introduce more `<mark>` elements.',
 				'**Hint 2:** Use multiple attribute-values or data-attributes per `<mark>`.'
 			]
-		},
-		'html-indentation': {
-			type: 'multiple-choice',
+		}),
+		'html-indentation': mcq({
 			title: 'Code Indentation',
 			question:
 				'Compare these three code snippets.\n\n**1. One line**\n\n```html\n<html><body><p>Why should I care about formatting?</p></body></html>\n```\n\n**2. Separate lines**\n\n```html\n<html>\n<body>\n<p>\nWhy should I care about formatting?\n</p>\n</body>\n</html>\n```\n\n**3. Consistent indentation**\n\n```html\n<html>\n\t<body>\n\t\t<p>Why should I care about formatting?</p>\n\t</body>\n</html>\n```',
@@ -245,6 +241,6 @@ export const basicSyntaxSection: CourseSectionDefinition = {
 			],
 			feedback:
 				'Consistent formatting makes code easier to read and collaborate on. Tools such as [Prettier](https://www.youtube.com/watch?v=RIFWADZzSjM) can format code on demand or on save. Standard formatting avoids noisy diffs caused by each contributor reformatting code to personal taste.'
-		}
+		})
 	}
 };

@@ -1,6 +1,9 @@
 export type Option = {
+	/** Stable option ID used in submissions. */
 	id: string;
+	/** Text displayed for this answer option. */
 	text: string;
+	/** Whether this is a correct answer. */
 	correct: boolean;
 };
 
@@ -65,8 +68,19 @@ export type MultipleChoiceQuestionDefinition = QuestionDefinitionBase & {
 	options: Option[];
 };
 
+export type MultipleChoiceQuestionDefinitionInput = QuestionDefinitionBase & {
+	options: Option[];
+};
+
 export type DragAndDropQuestionDefinition = QuestionDefinitionBase & {
 	type: 'drag-n-drop';
+	question: string | string[];
+	items: SortItem[];
+	targets: SortTarget[];
+	answerKey: Record<string, string>;
+};
+
+export type DragAndDropQuestionDefinitionInput = QuestionDefinitionBase & {
 	question: string | string[];
 	items: SortItem[];
 	targets: SortTarget[];
@@ -81,9 +95,18 @@ export type SortQuestionDefinition = QuestionDefinitionBase & {
 	answerKey: Record<string, string>;
 };
 
+export type SortQuestionDefinitionInput = QuestionDefinitionBase & {
+	question: string | string[];
+	items: SortItem[];
+	targets: SortTarget[];
+	answerKey: Record<string, string>;
+};
+
 export type InputQuestionDefinition = QuestionDefinitionBase & {
 	type: 'input';
 };
+
+export type InputQuestionDefinitionInput = QuestionDefinitionBase;
 
 export type PlacementQuestionDefinition = DragAndDropQuestionDefinition | SortQuestionDefinition;
 export type QuestionDefinition =

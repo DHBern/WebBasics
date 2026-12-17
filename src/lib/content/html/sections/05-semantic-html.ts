@@ -1,18 +1,18 @@
 import type { CourseSectionDefinition } from '../../types.ts';
+import { mcq, input } from '../../exercise-normalization.ts';
+
 export const semanticHtmlSection: CourseSectionDefinition = {
 	id: 'semantic-html',
 	title: 'Semantic HTML',
 	questions: {
-		'semantic-definition': {
-			type: 'input',
+		'semantic-definition': input({
 			title: 'Recap: Define with examples',
 			question: [
 				'Give a few examples of semantic HTML elements (e.g. from the previous section) and explain what distinguishes them from `<div>` and `<span>`. If you are unsure, you can [catch up here](https://developer.mozilla.org/en-US/curriculum/core/semantic-html/).',
 				"It's important for your learning, that you answer in your own words."
 			]
-		},
-		'html-without-css': {
-			type: 'multiple-choice',
+		}),
+		'html-without-css': mcq({
 			title: 'No CSS',
 			question: '"A website without CSS will appear completely unstyled."',
 			options: [
@@ -29,9 +29,8 @@ export const semanticHtmlSection: CourseSectionDefinition = {
 			],
 			feedback:
 				'The reason why this is wrong, is that **browsers apply default styles** to semantic HTML. Note, however, that the result will differ between browsers.'
-		},
-		'html-full-of-divs': {
-			type: 'multiple-choice',
+		}),
+		'html-full-of-divs': mcq({
 			title: 'How about `<divs>`?',
 			question: [
 				'Consider these two button componenets',
@@ -60,6 +59,6 @@ export const semanticHtmlSection: CourseSectionDefinition = {
 				"It's true, that `<div>` elements can be styled to *visually (!)* resemble their semantic counter-parts. You can also do the oposite and *remove* or *overwrite* default browser styling from semantic elements. This, by the way, is a pretty common technique, if you prefer to start styling from scratch.",
 				"Lastly, it's true that `<span>` has no semantic meaning either. However, there is an important difference between `<div>` and `<span>` which we will cover just in a bit. In short: `<div>` is a block-element, which means it behaves like a rectangular box, whereas `<span>` appears inline, able to wrap around corners. Therefore the given code snippet with just `<span>` would style very differently."
 			]
-		}
+		})
 	}
 };

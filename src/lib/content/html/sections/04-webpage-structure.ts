@@ -1,10 +1,11 @@
 import type { CourseSectionDefinition } from '../../types.ts';
+import { mcq, dragAndDrop } from '../../exercise-normalization.ts';
+
 export const webpageStructureSection: CourseSectionDefinition = {
 	id: 'webpage-structure',
 	title: 'Webpage Structure',
 	questions: {
-		'head-header-nav': {
-			type: 'multiple-choice',
+		'head-header-nav': mcq({
 			title: 'The main navigation of a website lives inside…',
 			options: [
 				{
@@ -27,9 +28,8 @@ export const webpageStructureSection: CourseSectionDefinition = {
 				'The `<head>` contains document metadata and is invisible to the user.',
 				'A `<header>`, in turn, is rendered on the page and may contain a `<nav>` element. This is where you usually would place the main navigation.'
 			]
-		},
-		'body-element-tree': {
-			type: 'drag-n-drop',
+		}),
+		'body-element-tree': dragAndDrop({
 			title: 'Basic Website Structure',
 			question: [
 				'Use the provided elements to build up the given webpage structure. Put invisible elements to the corresponding area and all the remaining elements in the body tree.'
@@ -83,6 +83,6 @@ export const webpageStructureSection: CourseSectionDefinition = {
 				"Note that `<aside>` will not automatically appear beside the article — by default it just sits below like any other element. Placing it on the side is CSS's job, not HTML's. What semantic elements give you instead is meaning: screen readers for visually impaired users can navigate by landmarks, and browser reading modes can tell content from clutter.",
 				"**Try it yourself:** visit this [article by SRF Meteo](https://www.srf.ch/radio-srf-1/sieben-fakten-warum-nebel-hohe-toene-schluckt-und-gespenster-erscheinen-laesst) and toggle on the **Reading mode** of your browser. The ads, navigation, and asides disappear, leaving only the article — and that's thanks to `<main>`."
 			]
-		}
+		})
 	}
 };

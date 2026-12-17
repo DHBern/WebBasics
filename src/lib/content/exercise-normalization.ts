@@ -2,13 +2,48 @@ import type {
 	CourseSection,
 	CourseSectionDefinition,
 	DragAndDropQuestion,
+	DragAndDropQuestionDefinition,
+	DragAndDropQuestionDefinitionInput,
 	InputQuestion,
+	InputQuestionDefinition,
+	InputQuestionDefinitionInput,
 	MultipleChoiceQuestion,
+	MultipleChoiceQuestionDefinition,
+	MultipleChoiceQuestionDefinitionInput,
+	Option,
 	PlacementQuestion,
 	Question,
 	QuestionDefinition,
-	SortQuestion
+	SortQuestion,
+	SortQuestionDefinition,
+	SortQuestionDefinitionInput
 } from './types';
+
+/** Create a multiple-choice definition with the exact MCQ option shape. */
+export function mcq(
+	definition: MultipleChoiceQuestionDefinitionInput
+): MultipleChoiceQuestionDefinition {
+	return { ...definition, type: 'multiple-choice' };
+}
+
+/** Create an MCQ option: use text for display and correct for correctness. */
+export function mcqOption(id: string, text: string, correct: boolean): Option {
+	return { id, text, correct };
+}
+
+export function input(definition: InputQuestionDefinitionInput): InputQuestionDefinition {
+	return { ...definition, type: 'input' };
+}
+
+export function dragAndDrop(
+	definition: DragAndDropQuestionDefinitionInput
+): DragAndDropQuestionDefinition {
+	return { ...definition, type: 'drag-n-drop' };
+}
+
+export function sort(definition: SortQuestionDefinitionInput): SortQuestionDefinition {
+	return { ...definition, type: 'sort' };
+}
 
 function titleText(title: string | string[]): string {
 	return Array.isArray(title) ? title.join('\n\n') : title;

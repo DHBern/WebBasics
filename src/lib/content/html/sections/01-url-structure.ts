@@ -1,10 +1,11 @@
 import type { CourseSectionDefinition } from '../../types.ts';
+import { dragAndDrop } from '../../exercise-normalization.ts';
+
 export const urlStructureSection: CourseSectionDefinition = {
 	id: 'url-structure',
 	title: 'URLs',
 	questions: {
-		'url-parts': {
-			type: 'drag-n-drop',
+		'url-parts': dragAndDrop({
 			title: 'Identify the parts of and URL.',
 			question:
 				"URLs consists of different parts with different functions and names. Let's analyse [https://en.wikipedia.org/wiki/Digital_humanities#Digital_archives](https://en.wikipedia.org/wiki/Digital_humanities#Digital_archives). Do you know what each part stands for and how it's called?",
@@ -60,9 +61,8 @@ export const urlStructureSection: CourseSectionDefinition = {
 				'The complete answer, from left to right, is `https` (protocol), `en` (subdomain), `wikipedia` (domain), `org` (top-level domain), `/wiki/Digital_humanities` (path), and `Digital_archives` (fragment).',
 				'Formally, `https` is the URL scheme, often called its protocol. The path is one URL component; its `wiki` and `Digital_humanities` segments can be described as a route and subroute. The `#` symbol starts the fragment, and `Digital_archives` is its value. A fragment can identify a location within a page.'
 			]
-		},
-		'url-query-params': {
-			type: 'drag-n-drop',
+		}),
+		'url-query-params': dragAndDrop({
 			title: 'Query parameters',
 			question: [
 				'Consider the following URL for a simple web search: `https://duckduckgo.com/?q=Digital%20Humanities&df=d&ia=web`',
@@ -100,9 +100,8 @@ export const urlStructureSection: CourseSectionDefinition = {
 			},
 			feedback:
 				'Each query parameter is a name/value pair. `q=Digital%20Humanities` uses the name `q` for the search term, whose value decodes to “Digital Humanities.” `df=d` uses `df` to request results from the past day. `ia=web` selects web results. The `?` starts the query string, `=` separates a name from its value, and `&` separates one parameter pair from the next. These are URL query parameters, not HTML attributes.'
-		},
-		'url-encoding': {
-			type: 'drag-n-drop',
+		}),
+		'url-encoding': dragAndDrop({
 			title: 'URL Encodings.',
 			question: [
 				'The search term in the last exercise contains `Digital%20Humanities`. This is beause whitespaces are not allowed as part of URLs, so they must be encoded with `%20`. Use this [URL Encoder/Decoder Tool](https://www.urlencoder.io/) to find what the encoded symbols represent, then match each code to its decoded character.'
@@ -130,6 +129,6 @@ export const urlStructureSection: CourseSectionDefinition = {
 			},
 			feedback:
 				'In `Digital%20Humanities`, `%20` decodes to a space, producing “Digital Humanities.” Other useful examples are `%2F` for `/`, `%3F` for `?`, `%26` for `&`, and `%3D` for `=`. These percent-encoded forms represent a byte using `%` followed by two hexadecimal digits. Encoding reserved characters inside a value keeps them from being mistaken for URL separators: for example, `&` separates query parameters and `=` separates each name from its value.'
-		}
+		})
 	}
 };

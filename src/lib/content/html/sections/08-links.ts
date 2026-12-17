@@ -1,10 +1,11 @@
 import type { CourseSectionDefinition } from '../../types.ts';
+import { mcq, input } from '../../exercise-normalization.ts';
+
 export const linksSection: CourseSectionDefinition = {
 	id: 'links',
 	title: 'Links and Anchors',
 	questions: {
-		'nesting-anchors': {
-			type: 'multiple-choice',
+		'nesting-anchors': mcq({
 			title: 'Nesting anchor tags',
 			question: [
 				'There are many ways in which anchors can be nested with other elements. Which of the following code snippets are valid HTML?',
@@ -43,9 +44,8 @@ export const linksSection: CourseSectionDefinition = {
 			],
 			feedback:
 				'All five examples are valid. Wrapping an image in a link is common for a [logo that links to the homepage](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links#image_links).'
-		},
-		'link-target-blank': {
-			type: 'multiple-choice',
+		}),
+		'link-target-blank': mcq({
 			title: 'Link targets',
 			question: [
 				'Where will this link open?',
@@ -83,15 +83,13 @@ export const linksSection: CourseSectionDefinition = {
 				'&nbsp;',
 				'Oh, and since we are talking about readability...'
 			]
-		},
-		'meaningful-link-bonus': {
-			type: 'input',
+		}),
+		'meaningful-link-bonus': input({
 			title: 'How would you rename the above link?',
 			question:
 				'As a preparation you may want to solve [three short exercises by MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Test_your_skills/Links#links_3).'
-		},
-		'link-title-accessibility': {
-			type: 'multiple-choice',
+		}),
+		'link-title-accessibility': mcq({
 			title: 'Link titles',
 			question: 'Choose the correct statements.',
 			options: [
@@ -110,9 +108,8 @@ export const linksSection: CourseSectionDefinition = {
 				"Do not confuse an anchor’s `title` with an image's `alt` attribute. While the latter indeed is intended to improve accessibility (it is read by screenreaders) a link title is only revealed as a tooltip on mouse hover.",
 				'This means "that people relying on keyboard controls or touchscreens to navigate web pages will have difficulty accessing title information. If a title\'s information is truly important to the usability of the page, then you should present it in a manner that will be accessible to all users, for example by putting it in the regular text."<br>&mdash;[Quote: MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links#adding_supporting_information_with_the_title_attribute)'
 			]
-		},
-		'buttons-vs-anchors': {
-			type: 'multiple-choice',
+		}),
+		'buttons-vs-anchors': mcq({
 			title: 'Anchors vs. Buttons',
 			question: "Given what you've just read above, choose the correct statements.",
 			options: [
@@ -136,6 +133,6 @@ export const linksSection: CourseSectionDefinition = {
 				'Use anchors for navigation, such as `<a href="/foo/bar">`, and buttons for actions. CSS can make anchors look like buttons without changing their meaning.',
 				'For accessibility limitations regarding buttons and anchors, check out the [challenges on a11yphant.com](https://a11yphant.com/challenges/buttons-vs-links).'
 			]
-		}
+		})
 	}
 };

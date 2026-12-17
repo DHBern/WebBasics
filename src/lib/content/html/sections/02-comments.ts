@@ -1,10 +1,11 @@
 import type { CourseSectionDefinition } from '../../types.ts';
+import { mcq, input } from '../../exercise-normalization.ts';
+
 export const commentsSection: CourseSectionDefinition = {
 	id: 'comments',
 	title: 'Comments',
 	questions: {
-		'valid-html-comments': {
-			type: 'multiple-choice',
+		'valid-html-comments': mcq({
 			title: 'HTML Comment Syntax',
 			question: ['What are valid ways to wrap a comment in HTML?'],
 			options: [
@@ -33,9 +34,8 @@ export const commentsSection: CourseSectionDefinition = {
 				'Answers 1 and 2 use the HTML comment delimiters `<!--` and `-->`; HTML comments can span more than one line, for example:\n\n```html\n<!--\n  This comment\n  spans more than\n  one line.\n-->\n```\n\n',
 				'`//` is used for JavaScript comments, while `/* ... */` is used for comments in CSS and JavaScript.'
 			]
-		},
-		'comment-visibility': {
-			type: 'multiple-choice',
+		}),
+		'comment-visibility': mcq({
 			title: 'Comments Visibility',
 			question: ['"Comments in HTML are invisible to the user." True or false?'],
 			options: [
@@ -52,13 +52,12 @@ export const commentsSection: CourseSectionDefinition = {
 			],
 			feedback:
 				'Well, this was a tricky one: HTML comments are not displayed on the rendered page, but they remain visible in the HTML source. This means that anyone can inspect the source and read them. So NEVER put passwords or other secrets in comments.'
-		},
-		'comment-visibility-bonus': {
-			type: 'input',
+		}),
+		'comment-visibility-bonus': input({
 			title: "Let's test this on a real page!",
 			question: [
 				'Inspect the source code of [Wikipedia](https://www.wikipedia.org/) and look for HTML comments. Try Ctrl+U (Windows/Linux) or Cmd+U (macOS; the shortcut may vary by browser) to view the source. Alternatively, press F12 or right-click and choose Inspect to open developer tools. Search for `<!--` and report your findings below.'
 			]
-		}
+		})
 	}
 };

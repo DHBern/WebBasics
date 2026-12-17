@@ -10,12 +10,28 @@ import { linksSection } from './html/sections/08-links.ts';
 import { imagesSection } from './html/sections/09-images.ts';
 import { formsButtonsSection } from './html/sections/10-forms-buttons.ts';
 import { embeddingsSection } from './html/sections/11-embeddings.ts';
+import { basicSyntaxAndPlacementSection } from './part-2-css/sections/01-basic-syntax-and-placement.ts';
+import { selectorsAndCombinatorsSection } from './part-2-css/sections/02-selectors-and-combinators.ts';
+import { boxModelSection } from './part-2-css/sections/03-box-model.ts';
+import { specificityInheritanceCascadeSection } from './part-2-css/sections/04-specificity-inheritance-cascade.ts';
+import { valuesAndUnitsSection } from './part-2-css/sections/05-values-and-units.ts';
+import { cssImagesSection } from './part-2-css/sections/06-images.ts';
+import { textSection } from './part-2-css/sections/07-text.ts';
+import { classnamesSection } from './part-2-css/sections/08-classnames.ts';
+import { advancedFlowSection } from './part-2-css/sections/09-advanced-flow.ts';
+import { advancedGridAndFlexboxSection } from './part-2-css/sections/10-advanced-grid-and-flexbox.ts';
+import { advancedPseudoObjectsSection } from './part-2-css/sections/11-advanced-pseudo-objects.ts';
 import { normalizeSection } from './exercise-normalization.ts';
 
 export {
 	isPlacementCorrect,
 	normalizeQuestion,
-	normalizeSection
+	normalizeSection,
+	mcq,
+	mcqOption,
+	input,
+	dragAndDrop,
+	sort
 } from './exercise-normalization.ts';
 
 export const htmlSections: CourseSection[] = [
@@ -41,21 +57,17 @@ export const htmlCourse: Course = {
 };
 
 export const cssSections: CourseSection[] = [
-	{ id: 'basic-syntax-and-placement', title: 'Basic Syntax and Placement', questions: [] },
-	{ id: 'selectors-and-combinators', title: 'Selectors and Combinators', questions: [] },
-	{ id: 'box-model', title: 'Box Model', questions: [] },
-	{
-		id: 'specificity-inheritance-cascade',
-		title: 'Handling Conflicts: Specificity, Inheritance and Cascade',
-		questions: []
-	},
-	{ id: 'values-and-units', title: 'Values and units', questions: [] },
-	{ id: 'images', title: 'Images', questions: [] },
-	{ id: 'text', title: 'Text', questions: [] },
-	{ id: 'classnames', title: 'Classnames', questions: [] },
-	{ id: 'advanced-flow', title: 'Advanced Concepts: Flow', questions: [] },
-	{ id: 'advanced-grid-and-flexbox', title: 'Advanced Concepts: Grid and Flexbox', questions: [] },
-	{ id: 'advanced-pseudo-objects', title: 'Advanced Concepts: Pseudo-Objects', questions: [] }
+	normalizeSection(basicSyntaxAndPlacementSection),
+	normalizeSection(selectorsAndCombinatorsSection),
+	normalizeSection(boxModelSection),
+	normalizeSection(specificityInheritanceCascadeSection),
+	normalizeSection(valuesAndUnitsSection),
+	normalizeSection(cssImagesSection),
+	normalizeSection(textSection),
+	normalizeSection(classnamesSection),
+	normalizeSection(advancedFlowSection),
+	normalizeSection(advancedGridAndFlexboxSection),
+	normalizeSection(advancedPseudoObjectsSection)
 ];
 
 export const cssCourse: Course = {

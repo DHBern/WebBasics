@@ -1,10 +1,11 @@
 import type { CourseSectionDefinition } from '../../types.ts';
+import { dragAndDrop, sort } from '../../exercise-normalization.ts';
+
 export const formattingTextSection: CourseSectionDefinition = {
 	id: 'formatting-text',
 	title: 'Formatting Text (Headings, paragraphs, strong, emphasis)',
 	questions: {
-		'heading-order': {
-			type: 'sort',
+		'heading-order': sort({
 			title: 'Sort the headings from smallest to largest.',
 			question: 'Reorder the valid headings and move invalid elements into the discard area.',
 			items: [
@@ -40,9 +41,8 @@ export const formattingTextSection: CourseSectionDefinition = {
 			},
 			feedback:
 				'The valid heading elements are `<h1>` through `<h6>`. `<h1>` is the largest heading level and `<h6>` the smallest; `<h0>`, `<h7>` and `<h8>` do not exist.'
-		},
-		'text-elements': {
-			type: 'drag-n-drop',
+		}),
+		'text-elements': dragAndDrop({
 			title: 'Elements for textual mark-up',
 			question: [
 				'Match each element with its meaning. Focus on what it communicates, not just how the browser displays it.'
@@ -125,9 +125,8 @@ export const formattingTextSection: CourseSectionDefinition = {
 				'**Annotations.** `<mark>` highlights text relevant to the current context, such as a search match. `<small>` marks side comments or small print.',
 				'**Document changes.** `<del>` marks a deletion and `<ins>` an insertion. They can help communicate an editorial correction, often shown with a strike-through and an underline. For scholarly transcriptions, explain your editorial conventions: HTML alone does not distinguish every kind of correction or uncertainty.'
 			]
-		},
-		'block-inline-elements': {
-			type: 'drag-n-drop',
+		}),
+		'block-inline-elements': dragAndDrop({
 			title: 'Block and inline Elements',
 			question: ['Place each element in its usual display category: block or inline.'],
 			items: [
@@ -170,6 +169,6 @@ export const formattingTextSection: CourseSectionDefinition = {
 				'Note, these are the elements’ default browser display categories. CSS can change them.',
 				'For example, `<img style="display:block" />` makes the image behave like it was a block element, eventhough it natively would flow inline with the text.'
 			]
-		}
+		})
 	}
 };
