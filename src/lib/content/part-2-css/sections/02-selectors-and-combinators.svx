@@ -11,4 +11,6 @@ Next, explore how selectors target elements and combinators describe relationshi
 
 </ExerciseBridge>
 
-<ExerciseCard question="2-tbd" />
+<ExerciseCard question="css-dinner-feedback" />
+
+<ExerciseCard question="overly-specific-selectors" />
