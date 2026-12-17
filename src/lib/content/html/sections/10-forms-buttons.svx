@@ -1,7 +1,6 @@
 <script>
 	import ExerciseCard from '#lib/components/ExerciseCard.svelte';
 	import ExerciseBridge from '#lib/components/ExerciseBridge.svelte';
-	import { getQuestion } from '#lib/content/course.js';
 </script>
 
 <ExerciseBridge title="Next up:" size="wide">
@@ -12,15 +11,15 @@ Forms let users take part: search a collection, enter information, or send a req
 
 </ExerciseBridge>
 
-<ExerciseCard question={getQuestion('form-control-terminology')} />
+<ExerciseCard question="form-control-terminology" />
 
-<ExerciseCard question={getQuestion('form-needs-server')} />
+<ExerciseCard question="form-needs-server" />
 
-<ExerciseCard question={getQuestion('form-submit-behavior')} />
+<ExerciseCard question="form-submit-behavior" />
 
-<ExerciseCard question={getQuestion('boolean-disabled')} />
+<ExerciseCard question="boolean-disabled" />
 
-<ExerciseCard question={getQuestion('label-input-association')} />
+<ExerciseCard question="label-input-association" />
 
 <ExerciseBridge title="Further reading">
 

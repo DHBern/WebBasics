@@ -1,7 +1,6 @@
 <script>
 	import ExerciseCard from '#lib/components/ExerciseCard.svelte';
 	import ExerciseBridge from '#lib/components/ExerciseBridge.svelte';
-	import { getQuestion } from '#lib/content/course.js';
 </script>
 
 <ExerciseBridge title="Next up:" size="wide">
@@ -12,4 +11,4 @@ Next, use CSS to shape typography, alignment, spacing, and the readability of te
 
 </ExerciseBridge>
 
-<ExerciseCard question={getQuestion('2-tbd')} />
+<ExerciseCard question="2-tbd" />

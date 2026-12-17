@@ -1,7 +1,6 @@
 <script>
 	import ExerciseCard from '#lib/components/ExerciseCard.svelte';
 	import ExerciseBridge from '#lib/components/ExerciseBridge.svelte';
-	import { getQuestion } from '#lib/content/course.js';
 </script>
 
 <ExerciseBridge title="Next up:" size="wide">
@@ -14,6 +13,6 @@ Explore how comments are written and who can still read them.
 
 </ExerciseBridge>
 
-<ExerciseCard question={getQuestion('valid-html-comments')} />
+<ExerciseCard question="valid-html-comments" />
 
-<ExerciseCard question={getQuestion('comment-visibility')} bonusId="comment-visibility-bonus" />
+<ExerciseCard question="comment-visibility" bonusId="comment-visibility-bonus" />

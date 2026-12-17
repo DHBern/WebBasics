@@ -1,11 +1,9 @@
 <script lang="ts">
 	import { renderMarkdown } from '#lib/content/markdown.js';
-	import { getQuestion } from '#lib/content/course.js';
 	import ExerciseCard from './ExerciseCard.svelte';
 
 	let { feedback, id, bonusId }: { feedback?: string | string[]; id: string; bonusId?: string } =
 		$props();
-	let bonus = $derived(bonusId ? getQuestion(bonusId) : undefined);
 </script>
 
 <aside class="exercise-feedback" aria-labelledby={`${id}-feedback-title`}>
@@ -25,11 +23,7 @@
 	{#if bonusId}
 		<div class="feedback-bonus mt-4">
 			{#if feedback}<h5 class="font-bold">Bonus</h5>{/if}
-			{#if bonus}
-				<ExerciseCard question={bonus} />
-			{:else}
-				<p role="alert">Bonus exercise "{bonusId}" could not be found.</p>
-			{/if}
+			<ExerciseCard question={bonusId} />
 		</div>
 	{/if}
 </aside>

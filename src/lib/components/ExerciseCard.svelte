@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Question } from '#lib/content/types.js';
+	import { getQuestion } from '#lib/content/course.js';
 	import MultipleChoice from './MultipleChoice.svelte';
 	import DragAndDropExercise from './DragAndDropExercise.svelte';
 	import SortExercise from './SortExercise.svelte';
@@ -9,15 +9,19 @@
 		question,
 		targetWidth = 'full',
 		bonusId
-	}: { question?: Question; targetWidth?: 'short' | 'full'; bonusId?: string } = $props();
+	}: { question: string; targetWidth?: 'short' | 'full'; bonusId?: string } = $props();
+
+	let resolvedQuestion = $derived(getQuestion(question));
 </script>
 
-{#if question?.type === 'multiple-choice'}
-	<MultipleChoice {question} {bonusId} />
-{:else if question?.type === 'drag-n-drop'}
-	<DragAndDropExercise {question} {targetWidth} {bonusId} />
-{:else if question?.type === 'sort'}
-	<SortExercise {question} {bonusId} />
-{:else if question?.type === 'input'}
-	<InputExercise {question} {bonusId} />
+{#if resolvedQuestion?.type === 'multiple-choice'}
+	<MultipleChoice question={resolvedQuestion} {bonusId} />
+{:else if resolvedQuestion?.type === 'drag-n-drop'}
+	<DragAndDropExercise question={resolvedQuestion} {targetWidth} {bonusId} />
+{:else if resolvedQuestion?.type === 'sort'}
+	<SortExercise question={resolvedQuestion} {bonusId} />
+{:else if resolvedQuestion?.type === 'input'}
+	<InputExercise question={resolvedQuestion} {bonusId} />
+{:else}
+	<p role="alert">Exercise question "{question}" could not be found.</p>
 {/if}
