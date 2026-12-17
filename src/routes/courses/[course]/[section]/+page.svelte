@@ -4,7 +4,7 @@
 	import CourseNavigation from '#lib/components/CourseNavigation.svelte';
 	import ExercisePath from '#lib/components/ExercisePath.svelte';
 	import SectionReport from '#lib/components/SectionReport.svelte';
-	import { courseSectionComponents } from '#lib/content/course-components.js';
+	import { courseComponents } from '#lib/content/course-components.js';
 	import { downloadSubmission } from '#lib/content/submission.js';
 	import type { PageData } from './$types';
 
@@ -13,7 +13,7 @@
 	let downloading = $state(false);
 	const debug = createDebugMode();
 	let sectionComponents = $derived(
-		courseSectionComponents[data.course.id as keyof typeof courseSectionComponents]
+		courseComponents[data.course.id as keyof typeof courseComponents].sections
 	);
 	let Content = $derived(sectionComponents[data.section.id as keyof typeof sectionComponents]);
 	let currentIndex = $derived(
@@ -61,7 +61,7 @@
 				navigationTitle={nextSection ? 'Next section' : 'Course end'}
 			>
 				<Content />
-				<SectionReport sectionId={data.section.id} />
+				<SectionReport sectionId={data.section.id} courseId={data.course.id} />
 			</ExercisePath>
 		{/key}
 		{#if previousSection}

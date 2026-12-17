@@ -103,7 +103,7 @@ export type CourseSection = {
 	lesson?: string;
 };
 
-export type Strand = {
+export type Course = {
 	id: string;
 	title: string;
 	description: string;
@@ -112,6 +112,8 @@ export type Strand = {
 
 export type SubmittedAnswer = {
 	questionId: string;
+	courseId?: string;
+	sectionId?: string;
 	revision: string;
 	submittedAt: string;
 	type: Question['type'];
@@ -136,6 +138,8 @@ export type LearnerComment = {
 	title: string;
 	text: string;
 	updatedAt: string;
+	courseId?: string;
+	sectionId?: string;
 };
 
 export type ExerciseComment = LearnerComment & {
@@ -147,8 +151,10 @@ export type ExerciseComment = LearnerComment & {
 export type SubmissionPayload = {
 	format: 'webbasics-submission';
 	formatVersion: 1;
-	strandId: string;
-	strandTitle: string;
+	courseId: string;
+	courseTitle: string;
+	strandId?: string;
+	strandTitle?: string;
 	createdAt: string;
 	exerciseComments?: ExerciseComment[];
 	sectionComments?: LearnerComment[];

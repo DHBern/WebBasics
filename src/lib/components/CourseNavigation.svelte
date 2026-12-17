@@ -2,7 +2,9 @@
 	import { resolve } from '$app/paths';
 	import { createDebugMode } from '#lib/debug.svelte.js';
 	import { resetProgress, progress, progressError } from '#lib/progress.js';
-	import { htmlSections, cssSections, bonusQuestionIds } from '#lib/content/course.js';
+	import { getCourse } from '#lib/content/course.js';
+	import { bonusQuestionIds } from '#lib/content/course-flow.js';
+	import { answerStorageKey } from '#lib/storage-keys.js';
 	import type { Question } from '#lib/content/types.js';
 
 	let {
@@ -11,8 +13,9 @@
 	}: { activeCourse?: 'html' | 'css'; activeSection?: string } = $props();
 	let navigationOpen = $state(false);
 	const debug = createDebugMode();
-	let courseSections = $derived(activeCourse === 'css' ? cssSections : htmlSections);
-	let courseTitle = $derived(activeCourse === 'css' ? 'CSS Questions' : 'HTML Questions');
+	let course = $derived(getCourse(activeCourse));
+	let courseSections = $derived(course?.sections ?? []);
+	let courseTitle = $derived(course?.title ?? 'Course');
 	let courseWelcome = $derived(
 		`${resolve('/courses/[course]/welcome', { course: activeCourse })}/`
 	);
@@ -21,6 +24,10 @@
 			.flatMap((section) => section.questions)
 			.filter((question) => !bonusQuestionIds.has(question.id))
 	);
+
+	function answerKey(question: Question): string {
+		return answerStorageKey(activeCourse, question.id);
+	}
 
 	function sectionQuestions(sectionId: string): Question[] {
 		const section = courseSections.find((item) => item.id === sectionId);
@@ -56,7 +63,7 @@
 			{courseTitle}
 		</a>
 		<span class="text-xs text-slate-500"
-			>{courseQuestionList.filter((question) => $progress.answers[question.id])
+			>{courseQuestionList.filter((question) => $progress.answers[answerKey(question)])
 				.length}/{courseQuestionList.length}</span
 		>
 	</div>
@@ -76,7 +83,9 @@
 			</a>
 			{#each courseSections as section (section.id)}
 				{@const questions = sectionQuestions(section.id)}
-				{@const answered = questions.filter((question) => $progress.answers[question.id]).length}
+				{@const answered = questions.filter(
+					(question) => $progress.answers[answerKey(question)]
+				).length}
 				<a
 					class="section-link"
 					class:section-link-active={activeSection === section.id}

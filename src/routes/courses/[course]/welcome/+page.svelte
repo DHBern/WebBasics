@@ -1,10 +1,10 @@
 <script lang="ts">
 	import CourseNavigation from '#lib/components/CourseNavigation.svelte';
-	import { welcomeComponents } from '#lib/content/course-components.js';
+	import { courseComponents } from '#lib/content/course-components.js';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
-	let Welcome = $derived(welcomeComponents[data.course.id as keyof typeof welcomeComponents]);
+	let Welcome = $derived(courseComponents[data.course.id as keyof typeof courseComponents].welcome);
 </script>
 
 <svelte:head>

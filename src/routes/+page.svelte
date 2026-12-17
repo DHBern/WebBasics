@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { strands } from '#lib/content/course.js';
+	import { courses } from '#lib/content/course.js';
 </script>
 
 <svelte:head>
@@ -24,31 +24,29 @@
 		<p class="text-sm font-semibold tracking-widest text-orange-700 uppercase">
 			Digital skills review
 		</p>
-		<h1 class="mt-4 max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl">
-			Choose a course strand.
-		</h1>
+		<h1 class="mt-4 max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl">Choose a course.</h1>
 		<p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">
 			Review concepts in short sections. Your answers are saved in this browser and can be exported
-			when a strand is complete.
+			when a course is complete.
 		</p>
 		<div class="mt-12 grid gap-5 md:grid-cols-3">
-			{#each strands as strand (strand.id)}
-				<article class="strand-card">
+			{#each courses as course (course.id)}
+				<article class="course-card">
 					<p class="text-sm font-semibold text-orange-700">
-						{strand.sections.length ? `${strand.sections.length} sections` : 'Coming soon'}
+						{course.sections.length ? `${course.sections.length} sections` : 'Coming soon'}
 					</p>
-					<h2 class="mt-3 text-xl font-bold">{strand.title}</h2>
-					<p class="mt-3 text-sm leading-relaxed text-slate-600">{strand.description}</p>
-					{#if strand.id === 'html'}
+					<h2 class="mt-3 text-xl font-bold">{course.title}</h2>
+					<p class="mt-3 text-sm leading-relaxed text-slate-600">{course.description}</p>
+					{#if course.id === 'html'}
 						<a
 							class="button-primary mt-6 inline-flex"
-							href={`${resolve('/courses/[course]/welcome', { course: strand.id })}/`}
+							href={`${resolve('/courses/[course]/welcome', { course: course.id })}/`}
 							>Open course</a
 						>
-					{:else if strand.id === 'css'}
+					{:else if course.id === 'css'}
 						<a
 							class="button-primary mt-6 inline-flex"
-							href={`${resolve('/courses/[course]/welcome', { course: strand.id })}/`}
+							href={`${resolve('/courses/[course]/welcome', { course: course.id })}/`}
 							>Open course</a
 						>
 					{:else}

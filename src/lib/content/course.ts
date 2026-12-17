@@ -1,4 +1,4 @@
-import type { CourseSection, Question, Strand } from './types';
+import type { Course, CourseSection, Question } from './types';
 import { urlStructureSection } from './html/sections/01-url-structure.ts';
 import { commentsSection } from './html/sections/02-comments.ts';
 import { basicSyntaxSection } from './html/sections/03-basic-syntax.ts';
@@ -32,7 +32,7 @@ export const htmlSections: CourseSection[] = [
 	normalizeSection(embeddingsSection)
 ];
 
-export const htmlStrand: Strand = {
+export const htmlCourse: Course = {
 	id: 'html',
 	title: 'HTML Questions',
 	description:
@@ -58,16 +58,16 @@ export const cssSections: CourseSection[] = [
 	{ id: 'advanced-pseudo-objects', title: 'Advanced Concepts: Pseudo-Objects', questions: [] }
 ];
 
-export const cssStrand: Strand = {
+export const cssCourse: Course = {
 	id: 'css',
 	title: 'CSS Questions',
 	description: 'Review CSS syntax, layout, the cascade, values, typography, and images.',
 	sections: cssSections
 };
 
-export const strands: Strand[] = [
-	htmlStrand,
-	cssStrand,
+export const courses: Course[] = [
+	htmlCourse,
+	cssCourse,
 	{
 		id: 'advanced-concepts',
 		title: 'Advanced Concepts',
@@ -76,25 +76,32 @@ export const strands: Strand[] = [
 	}
 ];
 
-export const questionList: Question[] = strands.flatMap((strand) =>
-	strand.sections.flatMap((section) => section.questions)
+export const questionList: Question[] = courses.flatMap((course) =>
+	course.sections.flatMap((section) => section.questions)
 );
 
-export const bonusQuestionIds = new Set([
-	'comment-visibility-bonus',
-	'overlapping-marks-bonus',
-	'meaningful-link-bonus'
-]);
-export const requiredQuestionList = questionList.filter(
-	(question) => !bonusQuestionIds.has(question.id)
-);
+export function getCourse(courseId: string): Course | undefined {
+	return courses.find((course) => course.id === courseId);
+}
+
+export function getCourseQuestionList(courseId: string): Question[] {
+	return getCourse(courseId)?.sections.flatMap((section) => section.questions) ?? [];
+}
 
 export const questionById = new Map(questionList.map((question) => [question.id, question]));
 
 export const sectionByQuestionId = new Map(
-	strands.flatMap((strand) =>
-		strand.sections.flatMap((section) =>
+	courses.flatMap((course) =>
+		course.sections.flatMap((section) =>
 			section.questions.map((question) => [question.id, section] as const)
+		)
+	)
+);
+
+export const courseByQuestionId = new Map(
+	courses.flatMap((course) =>
+		course.sections.flatMap((section) =>
+			section.questions.map((question) => [question.id, course] as const)
 		)
 	)
 );

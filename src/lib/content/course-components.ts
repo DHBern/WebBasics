@@ -56,3 +56,14 @@ export const courseSectionComponents = {
 		'advanced-pseudo-objects': AdvancedPseudoObjects
 	}
 };
+
+export const courseComponents = {
+	html: {
+		welcome: HtmlWelcome,
+		sections: courseSectionComponents.html
+	},
+	css: {
+		welcome: CssWelcome,
+		sections: courseSectionComponents.css
+	}
+};

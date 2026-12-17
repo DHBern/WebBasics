@@ -31,7 +31,7 @@ type RevisionMetric = {
 
 export type QuestionMetric = {
 	key: string;
-	strandId: string;
+	courseId: string;
 	questionId: string;
 	attempts: number;
 	wrong: number;
@@ -43,13 +43,14 @@ export function analyzeSubmissions(payloads: SubmissionPayload[]): QuestionMetri
 	const grouped = new Map<string, QuestionMetric>();
 	for (const [submissionIndex, payload] of payloads.entries()) {
 		const exportedAt = new Date(payload.createdAt).toISOString();
+		const courseId = payload.courseId ?? payload.strandId ?? 'unknown';
 		for (const answer of payload.answers) {
-			const key = JSON.stringify([payload.strandId, answer.questionId]);
+			const key = JSON.stringify([courseId, answer.questionId]);
 			let metric = grouped.get(key);
 			if (!metric) {
 				metric = {
 					key,
-					strandId: payload.strandId,
+					courseId,
 					questionId: answer.questionId,
 					attempts: 0,
 					wrong: 0,

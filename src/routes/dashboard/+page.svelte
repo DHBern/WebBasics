@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { strands, questionRevision } from '#lib/content/course.js';
+	import { courses, questionRevision } from '#lib/content/course.js';
 	import { analyzeSubmissions } from '#lib/content/analysis.js';
 	import PlacementSubmission from '#lib/components/PlacementSubmission.svelte';
 	import { isExerciseComment, isLearnerComment } from '#lib/content/comments.js';
@@ -21,9 +21,9 @@
 	let importError = $state('');
 	let importing = $state(false);
 	let sortBy = $state<'wrong' | 'course'>('wrong');
-	const exerciseOrder = strands.flatMap((strand) =>
-		strand.sections.flatMap((section) =>
-			section.questions.map((question) => JSON.stringify([strand.id, question.id]))
+	const exerciseOrder = courses.flatMap((course) =>
+		course.sections.flatMap((section) =>
+			section.questions.map((question) => JSON.stringify([course.id, question.id]))
 		)
 	);
 
@@ -141,8 +141,8 @@
 		return (
 			payload.format === 'webbasics-submission' &&
 			payload.formatVersion === 1 &&
-			typeof payload.strandId === 'string' &&
-			typeof payload.strandTitle === 'string' &&
+			(typeof payload.courseId === 'string' || typeof payload.strandId === 'string') &&
+			(typeof payload.courseTitle === 'string' || typeof payload.strandTitle === 'string') &&
 			typeof payload.createdAt === 'string' &&
 			Number.isFinite(Date.parse(payload.createdAt)) &&
 			(payload.exerciseComments === undefined ||
@@ -257,7 +257,7 @@
 			(file.payload?.exerciseComments ?? []).map((comment) => ({
 				...comment,
 				file: file.name,
-				strand: file.payload?.strandTitle
+				course: file.payload?.courseTitle ?? file.payload?.strandTitle
 			}))
 		)
 	);
@@ -266,14 +266,14 @@
 			(file.payload?.sectionComments ?? []).map((comment) => ({
 				...comment,
 				file: file.name,
-				strand: file.payload?.strandTitle
+				course: file.payload?.courseTitle ?? file.payload?.strandTitle
 			}))
 		)
 	);
 
-	function currentQuestion(strandId: string, questionId: string) {
-		const item = strands
-			.find((strand) => strand.id === strandId)
+	function currentQuestion(courseId: string, questionId: string) {
+		const item = courses
+			.find((course) => course.id === courseId)
 			?.sections.flatMap((section) => section.questions)
 			.find((question) => question.id === questionId);
 		return item;
@@ -376,7 +376,7 @@
 							<h3 class="font-semibold">{comment.title}</h3>
 							<p class="mt-2 whitespace-pre-wrap break-words">{comment.text}</p>
 							<p class="mt-2 text-xs text-slate-500">
-								{comment.strand} · {comment.file} · Updated: {comment.updatedAt} · ID: {comment.targetId}
+								{comment.course} · {comment.file} · Updated: {comment.updatedAt} · ID: {comment.targetId}
 							</p>
 						</li>
 					{/each}
@@ -397,7 +397,7 @@
 							</div>
 							<p class="mt-2 whitespace-pre-wrap break-words">{comment.text}</p>
 							<p class="mt-2 text-xs text-slate-500">
-								{comment.strand} · {comment.sectionTitle} · {comment.file} · Updated: {comment.updatedAt}
+								{comment.course} · {comment.sectionTitle} · {comment.file} · Updated: {comment.updatedAt}
 								· ID: {comment.targetId} · Revision: {comment.revision}
 							</p>
 						</li>
@@ -441,7 +441,7 @@
 			{:else}
 				<div class="mt-5 space-y-4">
 					{#each metrics as metric (metric.key)}
-						{@const current = currentQuestion(metric.strandId, metric.questionId)}
+						{@const current = currentQuestion(metric.courseId, metric.questionId)}
 						{@const latest = metric.versions[0]}
 						<details class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
 							<summary
