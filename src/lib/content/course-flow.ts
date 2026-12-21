@@ -11,7 +11,11 @@ export const courseSectionFlows: Record<string, CourseSectionFlow> = {
 		'basic-syntax': [{ questionId: 'overlapping-marks', bonusId: 'overlapping-marks-bonus' }],
 		links: [{ questionId: 'link-title-accessibility', bonusId: 'meaningful-link-bonus' }]
 	},
-	css: {}
+	css: {
+		'specificity-inheritance-cascade': [
+			{ questionId: 'cascading-order', bonusId: 'overpowering-css-bonus' }
+		]
+	}
 };
 
 export const bonusQuestionIds = new Set(

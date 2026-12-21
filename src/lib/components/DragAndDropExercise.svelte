@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { renderMarkdown } from '#lib/content/markdown.js';
+	import { renderHighlightedInline, renderMarkdown } from '#lib/content/markdown.js';
 	import type { DragAndDropQuestion, SortItem, SubmittedAnswer } from '#lib/content/types.js';
 	import { dndzone, SOURCES, TRIGGERS, type DndEvent } from 'svelte-dnd-action';
 	import { courseByQuestionId, isPlacementCorrect, questionRevision } from '#lib/content/course.js';
@@ -13,6 +13,7 @@
 	import ExerciseHelp from './ExerciseHelp.svelte';
 	import ExerciseDebug from './ExerciseDebug.svelte';
 	import ExerciseChangeAlert from './ExerciseChangeAlert.svelte';
+	import ContentBlockRenderer from './ContentBlockRenderer.svelte';
 
 	let {
 		question,
@@ -40,6 +41,22 @@
 	const multiTargetIds = new Set([
 		'block',
 		'inline',
+		'target-p',
+		'target-intro',
+		'target-two-classes',
+		'target-id',
+		'target-language',
+		'target-class-language',
+		'target-id-class',
+		'target-data',
+		'target-combined',
+		'target-hidden',
+		'flexbox',
+		'grid',
+		'browser-target',
+		'author-target',
+		'inline-target',
+		'class-attribute-specificity',
 		'table-category',
 		'list-category',
 		'both-category',
@@ -224,7 +241,7 @@
 					}}
 				>
 					{#if saved}<span aria-hidden="true">{itemCorrect ? '✓' : '✗'}</span>{/if}
-					{item.text}
+					{@html renderHighlightedInline(item.text)}
 				</button>
 			{/each}
 		</div>
@@ -237,7 +254,13 @@
 				disabled={Boolean(saved)}
 				onclick={() => selectedItemId && placeItem(selectedItemId, targetId)}
 			>
-				{target?.displayText ?? (question.id === 'url-parts' ? '&nbsp;&nbsp;&nbsp;' : 'Drop here')}
+					{#if question.id === 'paragraph-selector-matching' || question.id === 'text-spacing'}
+						<span aria-hidden="true"></span>
+					{:else if target?.displayText}
+					{@html renderHighlightedInline(target.displayText)}
+				{:else}
+					{question.id === 'url-parts' ? '   ' : 'Drop here'}
+				{/if}
 			</button>
 		{/if}
 	</div>
@@ -260,6 +283,9 @@
 		/>
 	</div>
 	<div class="exercise-description prose max-w-none">
+		{#if question.blocks?.length}
+			<ContentBlockRenderer blocks={question.blocks} />
+		{/if}
 		{#each Array.isArray(question.instructions) ? question.instructions : [question.instructions] as block}
 			{@html renderMarkdown(block)}
 		{/each}
@@ -294,7 +320,7 @@
 						aria-pressed={selectedItemId === item.id}
 						onclick={() => (selectedItemId = selectedItemId === item.id ? '' : item.id)}
 					>
-						{item.text}
+						{@html renderHighlightedInline(item.text)}
 					</button>
 				{/each}
 			</div>

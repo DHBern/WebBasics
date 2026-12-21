@@ -7,8 +7,9 @@
 
 # Basic Syntax and Placement
 
-Before styling a page, learn how CSS rules are written and where stylesheets can be placed.
+Before styling a page, learn how CSS rules are written and where stylesheets can be placed in a HTML document.
 
 </ExerciseBridge>
 
-<ExerciseCard question="placement-names" />
+<ExerciseCard question="placement" /> 
+<ExerciseCard question="basic-syntax" />

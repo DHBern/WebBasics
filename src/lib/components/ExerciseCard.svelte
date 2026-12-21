@@ -9,13 +9,13 @@
 		question,
 		targetWidth = 'full',
 		bonusId
-	}: { question: string; targetWidth?: 'short' | 'full'; bonusId?: string } = $props();
+	}: { question: string; targetWidth?: 'short' | 'full' | 'wide'; bonusId?: string } = $props();
 
 	let resolvedQuestion = $derived(getQuestion(question));
 </script>
 
 {#if resolvedQuestion?.type === 'multiple-choice'}
-	<MultipleChoice question={resolvedQuestion} {bonusId} />
+	<MultipleChoice question={resolvedQuestion} {targetWidth} {bonusId} />
 {:else if resolvedQuestion?.type === 'drag-n-drop'}
 	<DragAndDropExercise question={resolvedQuestion} {targetWidth} {bonusId} />
 {:else if resolvedQuestion?.type === 'sort'}

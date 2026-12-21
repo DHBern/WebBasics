@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { SortTarget } from '#lib/content/types.js';
-	import { renderMarkdown } from '#lib/content/markdown.js';
+	import { renderHighlightedInline, renderMarkdown } from '#lib/content/markdown.js';
 	import HtmlSyntaxDiagram from './HtmlSyntaxDiagram.svelte';
 
 	let {
@@ -28,6 +28,20 @@
 				</div>
 				<span class="dropzone-label">{target.label}</span>
 				{@render targetSlot(target.id)}
+			</div>
+		{/each}
+	</div>
+{:else if questionId === 'paragraph-selector-matching'}
+	<div class="selector-html-grid mt-5" aria-label="Paragraphs and selector dropzones">
+		{#each targets as target (target.id)}
+			<div class="selector-html-row">
+				<div class="selector-html-code">
+					{@html renderHighlightedInline(target.displayText ?? '')}
+				</div>
+				<div class="selector-html-dropzone">
+					<span class="sr-only">{target.label}</span>
+					{@render targetSlot(target.id)}
+				</div>
 			</div>
 		{/each}
 	</div>
@@ -80,6 +94,31 @@
 				{@render targetSlot('footer-target')}
 			</div>
 		</div>
+	</div>
+{:else if questionId === 'text-spacing'}
+	<div class="text-property-grid mt-5" aria-label="Text property targets">
+		{#each targets as target (target.id)}
+			<div class="text-property-card">
+				<div class="text-property-row">
+					<div
+						class={`text-reference text-reference-${target.id}`}
+						aria-label={target.label}
+					>
+						{target.displayText ?? target.label}
+					</div>
+					{@render targetSlot(target.id)}
+				</div>
+			</div>
+		{/each}
+	</div>
+{:else if questionId === 'cascading-order' || questionId === 'selector-specificity'}
+	<div class="vertical-placement-grid mt-5" aria-label="Priority levels">
+		{#each targets as target (target.id)}
+			<div class="dropzone-card">
+				<span class="dropzone-label">{target.label}</span>
+				{@render targetSlot(target.id)}
+			</div>
+		{/each}
 	</div>
 {:else}
 	<div class="dropzone-grid mt-5" aria-label="Dropzones">

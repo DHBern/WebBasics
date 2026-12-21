@@ -8,8 +8,17 @@
 	import ExercisePrompt from './ExercisePrompt.svelte';
 	import ExerciseChangeAlert from './ExerciseChangeAlert.svelte';
 	import ExerciseReport from './ExerciseReport.svelte';
+	import ContentBlockRenderer from './ContentBlockRenderer.svelte';
 
-	let { question, bonusId }: { question: MultipleChoiceQuestion; bonusId?: string } = $props();
+	let {
+		question,
+		targetWidth = 'full',
+		bonusId
+	}: {
+		question: MultipleChoiceQuestion;
+		targetWidth?: 'short' | 'full' | 'wide';
+		bonusId?: string;
+	} = $props();
 	let storageKey = $derived(
 		courseByQuestionId.get(question.id)
 			? answerStorageKey(courseByQuestionId.get(question.id)!.id, question.id)
@@ -55,6 +64,7 @@
 
 <section
 	class="exercise-card"
+	class:exercise-card-wide={targetWidth === 'wide'}
 	class:exercise-submitted={Boolean(saved)}
 	data-question-id={question.id}
 	aria-labelledby={`${question.id}-prompt`}
@@ -64,9 +74,32 @@
 
 	{#if question.description?.length}
 		<div class="exercise-description prose max-w-none">
-			{#each question.description as block}
-				{@html renderMarkdown(block)}
-			{/each}
+			{#if question.blocks?.length}
+				<ContentBlockRenderer blocks={question.blocks} />
+			{:else if question.id === 'multiple-styles-same-level'}
+				<p>Assume <code>external.css</code> contains:</p>
+				{@html renderMarkdown(`\`\`\`css
+h1 {
+  color: red;
+}
+\`\`\``)}
+				<div class="multiple-styles-grid">
+					{#each [
+						['1', `<link rel="stylesheet" href="external.css">\n\n<style>\n  h1 {\n    color: blue;\n  }\n  h1 {\n    color: green;\n  }\n</style>`],
+						['2', `<link rel="stylesheet" href="external.css">\n\n<style>\n  h1 {\n    color: blue;\n    color: green;\n  }\n</style>`],
+						['3', `<style>\n  h1 {\n    color: blue;\n  }\n  h1 {\n    color: green;\n  }\n</style>\n\n<link rel="stylesheet" href="external.css">`]
+					] as [number, code] (number)}
+						<div class="multiple-styles-card">
+							<strong>{number}</strong>
+							{@html renderMarkdown(`\`\`\`html\n${code}\n\`\`\``)}
+						</div>
+					{/each}
+				</div>
+			{:else}
+				{#each question.description as block}
+					{@html renderMarkdown(block)}
+				{/each}
+			{/if}
 		</div>
 	{/if}
 

@@ -11,4 +11,6 @@ Next, explore how CSS controls image sizing, cropping, placement, and responsive
 
 </ExerciseBridge>
 
-<ExerciseCard question="2-tbd" />
+<ExerciseCard question="image-fit" />
+
+<ExerciseCard question="image-sizing" />

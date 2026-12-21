@@ -2,6 +2,9 @@
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { courses } from '#lib/content/course.js';
+	import { bonusQuestionIds } from '#lib/content/course-flow.js';
+	import { progress } from '#lib/progress.js';
+	import { answerStorageKey } from '#lib/storage-keys.js';
 	import {
 		defaultBackgroundColor,
 		getBackgroundColor,
@@ -39,9 +42,9 @@
 	</header>
 	<section class="mx-auto max-w-7xl px-6 py-16 sm:py-24">
 		<p class="text-sm font-semibold tracking-widest text-orange-700 uppercase">
-			Digital skills review
+			Digital Humanities Master | Uni Bern | WebBasics
 		</p>
-		<h1 class="mt-4 max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl">Choose a course.</h1>
+		<h1 class="mt-4 max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl">WebBasics</h1>
 		<p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">
 			Review concepts in short sections. Your answers are saved in this browser and can be exported
 			when a course is complete.
@@ -63,10 +66,18 @@
 		</div>
 		<div class="mt-12 grid gap-5 md:grid-cols-3">
 			{#each courses as course (course.id)}
+				{@const courseQuestions = course.sections
+					.flatMap((section) => section.questions)
+					.filter((question) => !bonusQuestionIds.has(question.id))}
+				{@const solvedCount = courseQuestions.filter(
+					(question) => $progress.answers[answerStorageKey(course.id, question.id)]
+				).length}
 				<article class="course-card">
-					<p class="text-sm font-semibold text-orange-700">
-						{course.sections.length ? `${course.sections.length} sections` : 'Coming soon'}
-					</p>
+					{#if courseQuestions.length}
+						<p class="text-sm font-semibold text-orange-700">
+							{solvedCount}/{courseQuestions.length} exercises solved
+						</p>
+					{/if}
 					<h2 class="mt-3 text-xl font-bold">{course.title}</h2>
 					<p class="mt-3 text-sm leading-relaxed text-slate-600">{course.description}</p>
 					{#if course.id === 'html'}

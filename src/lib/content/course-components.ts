@@ -13,15 +13,14 @@ import FormsButtons from './html/sections/10-forms-buttons.svx';
 import Embeddings from './html/sections/11-embeddings.svx';
 import BasicSyntaxAndPlacement from './part-2-css/sections/01-basic-syntax-and-placement.svx';
 import SelectorsAndCombinators from './part-2-css/sections/02-selectors-and-combinators.svx';
-import BoxModel from './part-2-css/sections/03-box-model.svx';
-import SpecificityInheritanceCascade from './part-2-css/sections/04-specificity-inheritance-cascade.svx';
-import ValuesAndUnits from './part-2-css/sections/05-values-and-units.svx';
+import SpecificityInheritanceCascade from './part-2-css/sections/03-specificity-inheritance-cascade.svx';
+import ValuesAndUnits from './part-2-css/sections/04-values-and-units.svx';
+import BoxModel from './part-2-css/sections/05-box-model.svx';
 import CssImages from './part-2-css/sections/06-images.svx';
 import Text from './part-2-css/sections/07-text.svx';
-import Classnames from './part-2-css/sections/08-classnames.svx';
-import AdvancedFlow from './part-2-css/sections/09-advanced-flow.svx';
-import AdvancedGridAndFlexbox from './part-2-css/sections/10-advanced-grid-and-flexbox.svx';
-import AdvancedPseudoObjects from './part-2-css/sections/11-advanced-pseudo-objects.svx';
+import AdvancedFlow from './part-2-css/sections/08-advanced-flow.svx';
+import AdvancedGridAndFlexbox from './part-2-css/sections/09-advanced-grid-and-flexbox.svx';
+import AdvancedPseudoObjects from './part-2-css/sections/10-advanced-pseudo-objects.svx';
 
 export const welcomeComponents = {
 	html: HtmlWelcome,
@@ -45,12 +44,11 @@ export const courseSectionComponents = {
 	css: {
 		'basic-syntax-and-placement': BasicSyntaxAndPlacement,
 		'selectors-and-combinators': SelectorsAndCombinators,
-		'box-model': BoxModel,
 		'specificity-inheritance-cascade': SpecificityInheritanceCascade,
 		'values-and-units': ValuesAndUnits,
+		'box-model': BoxModel,
 		images: CssImages,
 		text: Text,
-		classnames: Classnames,
 		'advanced-flow': AdvancedFlow,
 		'advanced-grid-and-flexbox': AdvancedGridAndFlexbox,
 		'advanced-pseudo-objects': AdvancedPseudoObjects

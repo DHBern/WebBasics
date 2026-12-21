@@ -5,10 +5,12 @@
 
 <ExerciseBridge title="Next up:" size="wide">
 
-# Advanced Concepts: Pseudo-Objects
+# Advanced Concepts: Flow
 
-Next, introduce pseudo-elements and explore generated content without changing the HTML.
+Next, examine normal document flow and the positioning concepts that change it.
 
 </ExerciseBridge>
 
-<ExerciseCard question="2-tbd" />
+<ExerciseCard question="position-behaviour" />
+
+<ExerciseCard question="flow-position-choice" />

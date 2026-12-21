@@ -60,7 +60,10 @@ function isSubmittedAnswer(value: unknown): value is SubmittedAnswer {
 			value.type === 'sort' ||
 			value.type === 'input') &&
 		(value.type === 'input'
-			? value.isCorrect === null && typeof value.textResponse === 'string'
+			? value.isCorrect === null &&
+				(typeof value.textResponse === 'string' ||
+					(isRecord(value.textResponses) &&
+						Object.values(value.textResponses).every((response) => typeof response === 'string')))
 			: typeof value.isCorrect === 'boolean') &&
 		(value.selectedOptionIds === undefined || isStringArray(value.selectedOptionIds)) &&
 		(value.placements === undefined ||
@@ -234,6 +237,11 @@ export function hydrateProgress() {
 			for (const [key, value] of Object.entries(courseProgress.answers)) {
 				if (!isSubmittedAnswer(value)) continue;
 				const questionId = key.includes(':') ? key.slice(key.indexOf(':') + 1) : value.questionId;
+				const question = getQuestion(questionId);
+				if (question && value.type !== question.type) {
+					restored.changeNotices.push(answerStorageKey(course.id, questionId));
+					continue;
+				}
 				const section = questionSection(questionId);
 				restored.answers[answerStorageKey(course.id, questionId)] = {
 					...value,

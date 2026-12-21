@@ -12,6 +12,7 @@
 		activeSection = ''
 	}: { activeCourse?: 'html' | 'css'; activeSection?: string } = $props();
 	let navigationOpen = $state(false);
+	let navigationCollapsed = $state(false);
 	const debug = createDebugMode();
 	let course = $derived(getCourse(activeCourse));
 	let courseSections = $derived(course?.sections ?? []);
@@ -43,11 +44,32 @@
 			resetProgress();
 		}
 	}
+
+	function toggleCollapsed() {
+		navigationCollapsed = !navigationCollapsed;
+		const layout = document.querySelector('.course-page-layout');
+		layout?.classList.toggle('course-page-layout-collapsed', navigationCollapsed);
+	}
 </script>
 
-<aside class="course-sidebar">
+<aside class="course-sidebar" class:course-sidebar-collapsed={navigationCollapsed}>
 	<div class="flex items-center justify-between gap-3">
-		<a class="font-bold text-slate-950" href={resolve('/')}>WebBasics</a>
+		{#if !navigationCollapsed}
+			<a class="font-bold text-slate-950" href={resolve('/')}>WebBasics</a>
+		{/if}
+		<button
+			class="desktop-nav-toggle"
+			type="button"
+			aria-expanded={!navigationCollapsed}
+			aria-controls="course-navigation-panel"
+			title={navigationCollapsed ? 'Expand course navigation' : 'Collapse course navigation'}
+			onclick={toggleCollapsed}
+		>
+			<span aria-hidden="true">{navigationCollapsed ? '›' : '‹'}</span>
+			<span class="sr-only"
+				>{navigationCollapsed ? 'Expand course navigation' : 'Collapse course navigation'}</span
+			>
+		</button>
 		<button
 			class="mobile-nav-toggle"
 			type="button"

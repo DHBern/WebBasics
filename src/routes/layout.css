@@ -32,6 +32,10 @@ a {
 	background: #f8fafc;
 }
 
+.course-page-layout-collapsed {
+	grid-template-columns: 4rem minmax(0, 1fr);
+}
+
 .course-sidebar {
 	position: sticky;
 	top: 0;
@@ -40,6 +44,34 @@ a {
 	border-right: 1px solid #e2e8f0;
 	background: white;
 	padding: 1.5rem 1rem;
+}
+
+.course-sidebar-collapsed {
+	padding-inline: 0.75rem;
+	overflow-x: hidden;
+}
+
+.course-sidebar-collapsed > :not(.flex) {
+	display: none;
+}
+
+.course-sidebar-collapsed > .flex:first-child {
+	justify-content: center;
+}
+
+.desktop-nav-toggle {
+	display: inline-grid;
+	width: 2rem;
+	height: 2rem;
+	flex: none;
+	place-items: center;
+	border: 1px solid #cbd5e1;
+	border-radius: 0.5rem;
+	background: white;
+	color: #334155;
+	font-size: 1.25rem;
+	font-weight: 700;
+	cursor: pointer;
 }
 
 .mobile-nav-toggle {
@@ -94,6 +126,12 @@ a {
 	background: white;
 	padding: clamp(1rem, 3vw, 1.5rem);
 	box-shadow: 0 2px 6px rgb(15 23 42 / 4%);
+}
+
+@media (min-width: 801px) {
+	.exercise-card-wide {
+		width: max(100%, min(74rem, calc(100vw - 18rem - clamp(1.25rem, 4vw, 4rem) - 1.25rem)));
+	}
 }
 
 .exercise-card.exercise-submitted::after {
@@ -184,6 +222,53 @@ a {
 	cursor: grab;
 }
 
+.sort-chip code {
+	border-radius: 0.25rem;
+	background: #e8eef6 !important;
+	background-color: #e8eef6 !important;
+	color: #b45309;
+	padding: 0.12em 0.3em;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+#dnd-action-dragged-el,
+#dnd-action-dragged-el code {
+	opacity: 1 !important;
+}
+
+#dnd-action-dragged-el code {
+	background: #e8eef6 !important;
+	background-color: #e8eef6 !important;
+}
+
+.sort-chip code .token.tag,
+.sort-chip code .token.selector,
+.drop-placeholder code .token.tag,
+.drop-placeholder code .token.selector {
+	color: #be123c;
+}
+
+.sort-chip code .token.attr-name,
+.sort-chip code .token.property,
+.drop-placeholder code .token.attr-name,
+.drop-placeholder code .token.property {
+	color: #7c3aed;
+}
+
+.sort-chip code .token.attr-value,
+.sort-chip code .token.string,
+.drop-placeholder code .token.attr-value,
+.drop-placeholder code .token.string {
+	color: #047857;
+}
+
+.sort-chip code .token.punctuation,
+.sort-chip code .token.operator,
+.drop-placeholder code .token.punctuation,
+.drop-placeholder code .token.operator {
+	color: #475569;
+}
+
 .sort-chip:disabled {
 	cursor: default;
 }
@@ -239,6 +324,121 @@ a {
 	gap: 0.75rem;
 }
 
+.text-property-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.75rem;
+}
+
+.text-property-card {
+	min-width: 0;
+	border: 1px solid #e2e8f0;
+	border-radius: 0.75rem;
+	background: #f8fafc;
+	padding: 0.65rem;
+}
+
+.text-reference {
+	flex: 1 1 12rem;
+	min-width: 12rem;
+	min-height: 3.5rem;
+	background: white;
+	padding: 0.65rem;
+	color: #334155;
+	overflow: hidden;
+	white-space: normal;
+}
+
+.text-property-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 0.5rem;
+}
+
+.text-property-row .sort-target {
+	flex: 1 1 8rem;
+	min-width: 8rem;
+}
+
+.text-reference-character-size {
+	font-size: 3rem;
+}
+
+.text-reference-font-choice {
+	font-family: Georgia, 'Times New Roman', serif;
+}
+
+.text-reference-character-weight {
+	font-weight: 900;
+}
+
+.text-reference-character-style {
+	font-style: italic;
+}
+
+.text-reference-line-distance {
+	line-height: 2.8;
+	white-space: pre-line;
+}
+
+.text-reference-character-distance {
+	letter-spacing: 0.5em;
+}
+
+.text-reference-word-distance {
+	word-spacing: 2.5rem;
+	white-space: nowrap;
+}
+
+.text-reference-horizontal-alignment {
+	text-align: right;
+}
+
+.text-reference-text-lines {
+	text-decoration: underline;
+	text-decoration-thickness: 0.2em;
+}
+
+.text-reference-capitalization {
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+.text-reference-first-line-indent {
+	text-indent: 1.25rem;
+	white-space: pre-line;
+}
+
+.text-reference-reading-direction {
+	direction: rtl;
+	unicode-bidi: bidi-override;
+	text-align: left;
+}
+
+.text-reference-vertical-orientation {
+	writing-mode: vertical-rl;
+	text-orientation: sideways;
+	height: 6rem;
+}
+
+.text-reference-shadow {
+	text-shadow: 0.35rem 0.35rem 0 #fdba74;
+}
+
+.text-reference-overflow-marker {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+@media (max-width: 640px) {
+	.text-property-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
 .placement-code-grid {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -263,6 +463,82 @@ a {
 	min-height: 18rem;
 	margin: 0;
 	font-size: 0.78rem;
+}
+
+.vertical-placement-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 0.75rem;
+}
+
+.vertical-placement-grid .dropzone-card {
+	min-height: 5.25rem;
+}
+
+.selector-html-grid {
+	display: grid;
+	gap: 0.75rem;
+}
+
+.selector-html-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(14rem, 1fr);
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.selector-html-code {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.selector-html-dropzone {
+	min-width: 0;
+}
+
+.selector-html-dropzone .sort-target {
+	min-height: 3.25rem;
+}
+
+.selector-html-dropzone .drop-placeholder {
+	min-height: 3.25rem;
+}
+
+@media (max-width: 640px) {
+	.selector-html-row {
+		grid-template-columns: 1fr;
+	}
+}
+
+.multiple-styles-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.75rem;
+	align-items: start;
+	margin: 1rem 0;
+}
+
+.multiple-styles-card {
+	min-width: 0;
+	overflow: hidden;
+	border: 1px solid #e2e8f0;
+	border-radius: 0.75rem;
+	background: #f8fafc;
+	padding: 0.75rem;
+}
+
+.multiple-styles-card pre {
+	max-height: 22rem;
+	overflow: auto;
+	margin: 0.75rem 0 0;
+	font-size: 0.78rem;
+}
+
+
+@media (max-width: 1100px) {
+	.multiple-styles-grid {
+		grid-template-columns: 1fr;
+	}
 }
 
 @media (max-width: 900px) {
@@ -301,6 +577,14 @@ a {
 	color: #64748b;
 	font-size: 0.75rem;
 	text-align: left;
+}
+
+.drop-placeholder code {
+	border-radius: 0.25rem;
+	background: #e8eef6;
+	color: #b45309;
+	padding: 0.12em 0.3em;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 .drop-placeholder:disabled {
@@ -768,6 +1052,10 @@ summary::-webkit-details-marker {
 }
 
 @media (max-width: 800px) {
+	.desktop-nav-toggle {
+		display: none;
+	}
+
 	.course-page-layout {
 		grid-template-columns: 1fr;
 	}

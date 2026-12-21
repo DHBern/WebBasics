@@ -9,6 +9,7 @@
 	import ExerciseReport from './ExerciseReport.svelte';
 	import ExerciseDebug from './ExerciseDebug.svelte';
 	import ExerciseChangeAlert from './ExerciseChangeAlert.svelte';
+	import ContentBlockRenderer from './ContentBlockRenderer.svelte';
 
 	let { question, bonusId }: { question: InputQuestion; bonusId?: string } = $props();
 	let storageKey = $derived(
@@ -17,6 +18,7 @@
 			: question.id
 	);
 	let draft = $state('');
+	let fieldDraft = $state<Record<string, string>>({});
 	let editing = $state(false);
 	let submitError = $state('');
 	let saved = $derived($progress.answers[storageKey]);
@@ -24,18 +26,34 @@
 
 	function edit() {
 		draft = saved?.textResponse ?? '';
+		fieldDraft = saved?.textResponses ? { ...saved.textResponses } : {};
 		submitError = '';
 		editing = true;
 	}
 
 	function submit() {
-		if ((saved && !editing) || !draft.trim()) return;
+		if (saved && !editing) return;
+		const complete = question.fields?.length
+			? question.fields.every((field) => fieldDraft[field.id]?.trim())
+			: Boolean(draft.trim());
+		if (!complete) return;
+		const textResponses = question.fields?.length
+			? Object.fromEntries(
+					question.fields.map((field) => [field.id, fieldDraft[field.id].trim()])
+				)
+			: undefined;
+		const textResponse = textResponses
+			? question.fields
+					?.map((field) => `${field.label}: ${textResponses[field.id]}`)
+					.join('\n')
+			: draft.trim();
 		const answer: SubmittedAnswer = {
 			questionId: question.id,
 			revision: questionRevision(question),
 			submittedAt: new Date().toISOString(),
 			type: question.type,
-			textResponse: draft.trim(),
+			textResponse,
+			...(textResponses ? { textResponses } : {}),
 			isCorrect: null
 		};
 		try {
@@ -60,11 +78,23 @@
 	<ExerciseDebug
 		disabled={Boolean(saved) && !editing}
 		fill={() => {
-			draft = `Debug response ${Math.random().toString(36).slice(2, 8)}.`;
+			if (question.fields?.length) {
+				fieldDraft = Object.fromEntries(
+					question.fields.map((field) => [
+						field.id,
+						`Debug response ${Math.random().toString(36).slice(2, 8)}.`
+					])
+				);
+			} else {
+				draft = `Debug response ${Math.random().toString(36).slice(2, 8)}.`;
+			}
 		}}
 	/>
 	{#if question.description?.length}
 		<div class="exercise-description prose max-w-none">
+			{#if question.blocks?.length}
+				<ContentBlockRenderer blocks={question.blocks} />
+			{/if}
 			{#each question.description as block}
 				{@html renderMarkdown(block)}
 			{/each}
@@ -73,20 +103,50 @@
 	<ExerciseChangeAlert {changed} />
 
 	{#if saved && !editing}
-		<p class="mt-3 whitespace-pre-wrap" role="status">Submitted response: {saved.textResponse}</p>
+		{#if saved.textResponses}
+			<div class="mt-3 space-y-2" role="status">
+				{#each question.fields ?? [] as field (field.id)}
+					<p><strong>{field.label}:</strong> {saved.textResponses[field.id]}</p>
+				{/each}
+			</div>
+		{:else}
+			<p class="mt-3 whitespace-pre-wrap" role="status">Submitted response: {saved.textResponse}</p>
+		{/if}
 		<button class="button-secondary mt-2" onclick={edit}>Edit answer</button>
 	{:else}
-		<label class="mt-3 block text-sm font-semibold" for={`${question.id}-response`}
-			>Your response</label
-		>
-		<textarea
-			id={`${question.id}-response`}
-			class="mt-1 w-full rounded-lg border border-amber-300 bg-white p-3 text-sm"
-			rows="4"
-			bind:value={draft}></textarea>
-		<button class="button-secondary mt-2" disabled={!draft.trim()} onclick={submit}
-			>{editing ? 'Save answer' : 'Submit response'}</button
-		>
+		{#if question.fields?.length}
+			{#each question.fields as field (field.id)}
+				<label class="mt-3 block text-sm font-semibold" for={`${question.id}-${field.id}`}>
+					{field.label}
+				</label>
+				<textarea
+					id={`${question.id}-${field.id}`}
+					class="mt-1 w-full rounded-lg border border-amber-300 bg-white p-3 text-sm"
+					rows="4"
+					bind:value={fieldDraft[field.id]}
+				></textarea>
+			{/each}
+			<button
+				class="button-secondary mt-2"
+				disabled={!question.fields.every((field) => fieldDraft[field.id]?.trim())}
+				onclick={submit}
+			>
+				{editing ? 'Save answer' : 'Submit response'}
+			</button>
+		{:else}
+			<label class="mt-3 block text-sm font-semibold" for={`${question.id}-response`}
+				>Your response</label
+			>
+			<textarea
+				id={`${question.id}-response`}
+				class="mt-1 w-full rounded-lg border border-amber-300 bg-white p-3 text-sm"
+				rows="4"
+				bind:value={draft}
+			></textarea>
+			<button class="button-secondary mt-2" disabled={!draft.trim()} onclick={submit}
+				>{editing ? 'Save answer' : 'Submit response'}</button
+			>
+		{/if}
 	{/if}
 	{#if submitError}<p class="mt-2 text-sm text-rose-800" role="alert">{submitError}</p>{/if}
 </section>

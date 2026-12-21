@@ -12,6 +12,7 @@
 	import ExerciseHelp from './ExerciseHelp.svelte';
 	import ExerciseDebug from './ExerciseDebug.svelte';
 	import ExerciseChangeAlert from './ExerciseChangeAlert.svelte';
+	import ContentBlockRenderer from './ContentBlockRenderer.svelte';
 
 	let { question, bonusId }: { question: SortQuestion; bonusId?: string } = $props();
 	let storageKey = $derived(
@@ -23,6 +24,7 @@
 	let invalidItems = $state<SortItem[]>([]);
 	let poolItems = $state<SortItem[]>([]);
 	let initialItems: SortItem[] = [];
+	let orderBeforeDrag: SortItem[] = [];
 	let submitError = $state('');
 	let restoredAnswer = $state(false);
 	let practicing = $state(false);
@@ -31,6 +33,8 @@
 	let saved = $derived(firstAttempt ? (practicing ? practiceAnswer : firstAttempt) : undefined);
 	let dragging = $state(false);
 	let changed = $derived($progress.changeNotices.includes(storageKey));
+	let hasInvalidArea = $derived(question.targets.some((target) => target.id === 'invalid-headings'));
+	let orderTargets = $derived(question.targets.filter((target) => target.id !== 'invalid-headings'));
 
 	$effect(() => {
 		if (!firstAttempt) {
@@ -39,13 +43,21 @@
 		}
 	});
 
+	function orderIndex(targetId: string | undefined) {
+		const index = orderTargets.findIndex((target) => target.id === targetId);
+		if (index !== -1) return index;
+		if (hasInvalidArea && targetId?.startsWith('heading-position-')) {
+			const position = Number(targetId.slice('heading-position-'.length));
+			if (Number.isInteger(position) && position > 0) return position - 1;
+		}
+		return -1;
+	}
+
 	function restoreSavedOrder(placements: Record<string, string>) {
 		orderedItems = question.items
-			.filter((item) => placements[item.id]?.startsWith('heading-position-'))
+			.filter((item) => orderIndex(placements[item.id]) !== -1)
 			.sort(
-				(a, b) =>
-					Number(placements[a.id]?.replace('heading-position-', '')) -
-					Number(placements[b.id]?.replace('heading-position-', ''))
+				(a, b) => orderIndex(placements[a.id]) - orderIndex(placements[b.id])
 			);
 		invalidItems = question.items.filter((item) => placements[item.id] === 'invalid-headings');
 	}
@@ -75,6 +87,11 @@
 
 	function finalize(event: CustomEvent<DndEvent<SortItem>>, zone: 'order' | 'invalid' | 'pool') {
 		const { items, info } = event.detail;
+		if (!hasInvalidArea && info.trigger === TRIGGERS.DROPPED_OUTSIDE_OF_ANY) {
+			orderedItems = orderBeforeDrag;
+			dragging = false;
+			return;
+		}
 		if (zone === 'order') orderedItems = items;
 		else if (zone === 'invalid') invalidItems = items;
 		else poolItems = items;
@@ -90,12 +107,21 @@
 	function submit() {
 		if (saved || dragging) return;
 		if (orderedItems.length + invalidItems.length !== question.items.length) {
-			submitError = 'Place every heading in the order or invalid area before submitting.';
+			submitError = hasInvalidArea
+				? 'Place every heading in the order or invalid area before submitting.'
+				: 'Place every item in the order before submitting.';
+			return;
+		}
+		if (!hasInvalidArea && orderedItems.length > orderTargets.length) {
+			submitError = 'There are more items than ordering positions.';
 			return;
 		}
 
 		const placements = Object.fromEntries([
-			...orderedItems.map((item, index) => [item.id, `heading-position-${index + 1}`]),
+			...orderedItems.map((item, index) => [
+				item.id,
+				orderTargets[index]?.id ?? `heading-position-${index + 1}`
+			]),
 			...invalidItems.map((item) => [item.id, 'invalid-headings'])
 		]);
 		const isCorrect = question.items.every(
@@ -139,7 +165,7 @@
 			const swapIndex = Math.floor(Math.random() * (index + 1));
 			[items[index], items[swapIndex]] = [items[swapIndex], items[index]];
 		}
-		orderedItems = items.filter(() => Math.random() < 0.75);
+		orderedItems = hasInvalidArea ? items.filter(() => Math.random() < 0.75) : items;
 		const orderedIds = new Set(orderedItems.map((item) => item.id));
 		invalidItems = items.filter((item) => !orderedIds.has(item.id));
 		poolItems = [];
@@ -160,23 +186,30 @@
 		</div>
 		<ExerciseHelp
 			id={question.id}
-			text="Drag to reorder or move between areas. With the keyboard, press Space to pick up an item, use arrow keys to reorder or Tab to change area, then press Space to drop."
+			text={hasInvalidArea
+				? 'Drag to reorder or move between areas. With the keyboard, press Space to pick up an item, use arrow keys to reorder or Tab to change area, then press Space to drop.'
+				: 'Drag to reorder. With the keyboard, press Space to pick up an item, use arrow keys to reorder, then press Space to drop.'}
 		/>
 	</div>
 	<ExerciseDebug fill={distributeRandomly} disabled={Boolean(saved) || dragging} />
 	<div class="exercise-description prose max-w-none">
+		{#if question.blocks?.length}
+			<ContentBlockRenderer blocks={question.blocks} />
+		{/if}
 		{#each Array.isArray(question.instructions) ? question.instructions : [question.instructions] as block}
 			{@html renderMarkdown(block)}
 		{/each}
 	</div>
 	<ExerciseChangeAlert {changed} />
 
-	<div class="sort-exercise-layout">
+	<div class:sort-exercise-layout={hasInvalidArea} class:mt-5={!hasInvalidArea}>
 		<div>
-			<h4 class="mb-2 text-sm font-semibold text-slate-700">Order from smallest to largest</h4>
+			<h4 class="mb-2 text-sm font-semibold text-slate-700">
+				{hasInvalidArea ? 'Order from smallest to largest' : 'Order from innermost to outermost'}
+			</h4>
 			<ol
 				class="sort-order-list exercise-dnd-zone"
-				aria-label="Heading order"
+				aria-label={hasInvalidArea ? 'Heading order' : 'Box-model layer order'}
 				use:dndzone={{
 					items: orderedItems,
 					type: question.id,
@@ -186,6 +219,9 @@
 					delayTouchStart: true
 				}}
 				onconsider={(event) => {
+					if (event.detail.info.trigger === TRIGGERS.DRAG_STARTED) {
+						orderBeforeDrag = [...orderedItems];
+					}
 					orderedItems = event.detail.items;
 					dragging = event.detail.info.trigger !== TRIGGERS.DRAG_STOPPED;
 				}}
@@ -208,10 +244,11 @@
 				{/each}
 			</ol>
 			{#if !orderedItems.length}<p class="mt-2 text-xs text-slate-500">
-					Drop valid headings here.
+					{hasInvalidArea ? 'Drop valid headings here.' : 'Drop items here.'}
 				</p>{/if}
 		</div>
 
+		{#if hasInvalidArea}
 		<div class="sort-invalid-target">
 			<h4 class="text-sm font-semibold text-slate-700">Not valid HTML headings</h4>
 			<p class="mt-1 text-xs text-slate-500">Move elements that do not exist in HTML here.</p>
@@ -246,13 +283,14 @@
 				{/each}
 			</div>
 		</div>
+		{/if}
 	</div>
 
 	<div class="mt-5 flex flex-wrap gap-2">
 		{#if saved}
 			<button class="button-secondary" disabled={dragging} onclick={tryAgain}>Try again</button>
 		{/if}
-		{#if question.id !== 'heading-order'}
+		{#if hasInvalidArea && question.id !== 'heading-order'}
 			<button class="button-secondary" disabled={dragging} onclick={removeAll}>Remove all</button>
 		{/if}
 	</div>
@@ -281,5 +319,23 @@
 	{/if}
 </section>
 {#if saved && (question.feedback || bonusId)}
-	<ExerciseFeedback feedback={question.feedback} id={question.id} {bonusId} />
+	<ExerciseFeedback feedback={question.feedback} id={question.id} {bonusId}>
+		{#if question.id === 'box-model-layers'}
+			<figure
+				class="mt-4 max-w-sm text-center text-xs font-semibold text-slate-800"
+				aria-label="Box model, from outside to inside: margin, border, padding, content"
+			>
+				<div class="bg-yellow-200 p-3">
+					<div>Margin</div>
+					<div class="bg-blue-600 p-2 text-white">
+						<div>Border</div>
+						<div class="bg-purple-300 p-3 text-slate-800">
+							<div>Padding</div>
+							<div class="bg-white p-2">Content</div>
+						</div>
+					</div>
+				</div>
+			</figure>
+		{/if}
+	</ExerciseFeedback>
 {/if}

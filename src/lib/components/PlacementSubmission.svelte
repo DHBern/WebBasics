@@ -33,14 +33,22 @@
 				item.selectedTargetId && !targets.some((target) => target.id === item.selectedTargetId)
 		)
 	);
+	let hasInvalidArea = $derived(targets.some((target) => target.id === 'invalid-headings'));
+	let orderTargets = $derived(targets.filter((target) => target.id !== 'invalid-headings'));
+	function orderIndex(targetId: string | null | undefined) {
+		if (!answer.targets && !matchingCurrent) {
+			const match = targetId?.match(/^(?:heading-)?position-(\d+)$/);
+			return match ? Number(match[1]) - 1 : -1;
+		}
+		const index = orderTargets.findIndex((target) => target.id === targetId);
+		if (index !== -1) return index;
+		const match = targetId?.match(/^heading-position-(\d+)$/);
+		return match ? Number(match[1]) - 1 : -1;
+	}
 	let ordered = $derived(
 		items
-			.filter((item) => item.selectedTargetId?.startsWith('heading-position-'))
-			.sort(
-				(a, b) =>
-					Number(a.selectedTargetId?.replace('heading-position-', '')) -
-					Number(b.selectedTargetId?.replace('heading-position-', ''))
-			)
+			.filter((item) => orderIndex(item.selectedTargetId) !== -1)
+			.sort((a, b) => orderIndex(a.selectedTargetId) - orderIndex(b.selectedTargetId))
 	);
 	let codeExamples = $derived(
 		matchingCurrent?.type === 'drag-n-drop' ? matchingCurrent.codeExamples : undefined
@@ -73,24 +81,26 @@
 
 <div class="submission-preview">
 	{#if answer.type === 'sort'}
-		<div class="sort-exercise-layout">
+		<div class:sort-exercise-layout={hasInvalidArea}>
 			<div>
-				<h5 class="text-sm font-semibold">Order from smallest to largest</h5>
+				<h5 class="text-sm font-semibold">
+					{hasInvalidArea ? 'Order from smallest to largest' : 'Order from innermost to outermost'}
+				</h5>
 				<ol class="sort-order-list">
 					{#each ordered as item (item.id)}
 						<li class="sort-order-row">
-							<span class="sort-position"
-								>{item.selectedTargetId?.replace('heading-position-', '')}</span
-							>
+							<span class="sort-position">{orderIndex(item.selectedTargetId) + 1}</span>
 							{@render chip(item)}
 						</li>
 					{/each}
 				</ol>
 			</div>
-			<div class="sort-invalid-target">
-				<h5 class="text-sm font-semibold">Not valid HTML headings</h5>
-				{@render targetSlot('invalid-headings')}
-			</div>
+			{#if hasInvalidArea}
+				<div class="sort-invalid-target">
+					<h5 class="text-sm font-semibold">Not valid HTML headings</h5>
+					{@render targetSlot('invalid-headings')}
+				</div>
+			{/if}
 		</div>
 	{:else}
 		{#if !hasLayout}

@@ -1,14 +1,18 @@
 <script lang="ts">
 	import { onMount, type Snippet } from 'svelte';
+	import type { ContentBlock } from '#lib/content/types.js';
+	import ContentBlockRenderer from './ContentBlockRenderer.svelte';
 
 	let {
 		children,
 		title,
-		size = 'small'
+		size = 'small',
+		blocks
 	}: {
-		children: Snippet;
+		children?: Snippet;
 		title: string;
 		size?: 'small' | 'wide';
+		blocks?: ContentBlock[];
 	} = $props();
 	let alignment = $state(0.5);
 
@@ -20,7 +24,8 @@
 <div class="exercise-bridge" style:--alignment={alignment}>
 	<div class="bridge-box" class:bridge-box-wide={size === 'wide'}>
 		<h4>{title}</h4>
-		{@render children()}
+		{#if blocks?.length}<ContentBlockRenderer {blocks} />{/if}
+		{#if children}{@render children()}{/if}
 	</div>
 </div>
 

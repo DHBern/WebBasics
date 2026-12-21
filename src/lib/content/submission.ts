@@ -29,12 +29,16 @@ function serializeQuestionAnswer(
 		isCorrect: submitted.isCorrect
 	};
 	if (question.type === 'input') {
-		if (submitted.textResponse === undefined)
+		if (submitted.textResponse === undefined && submitted.textResponses === undefined)
 			throw new Error(`Missing response for question "${question.id}".`);
 		return {
 			...base,
 			...(question.description?.length ? { description: question.description } : {}),
-			response: { text: submitted.textResponse, submittedAt: submitted.submittedAt },
+			response: {
+				text: submitted.textResponse,
+				textResponses: submitted.textResponses,
+				submittedAt: submitted.submittedAt
+			},
 			correctResponse: {}
 		};
 	}

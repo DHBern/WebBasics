@@ -10,6 +10,7 @@ export type Option = {
 export type SortItem = {
 	id: string;
 	text: string;
+	targetIds?: string[];
 };
 
 export type SortTarget = {
@@ -25,7 +26,15 @@ type QuestionBase = {
 	id: string;
 	prompt: string;
 	feedback?: string | string[];
+	blocks?: ContentBlock[];
 };
+
+export type ContentComponentId =
+	| 'padding-margin-strategies';
+
+export type ContentBlock =
+	| { type: 'markdown'; text: string }
+	| { type: 'component'; component: ContentComponentId };
 
 export type MultipleChoiceQuestion = QuestionBase & {
 	type: 'multiple-choice';
@@ -53,6 +62,12 @@ export type SortQuestion = QuestionBase & {
 export type InputQuestion = QuestionBase & {
 	type: 'input';
 	description?: string[];
+	fields?: InputField[];
+};
+
+export type InputField = {
+	id: string;
+	label: string;
 };
 
 export type PlacementQuestion = DragAndDropQuestion | SortQuestion;
@@ -62,6 +77,7 @@ type QuestionDefinitionBase = {
 	title: string | string[];
 	question?: string | string[];
 	feedback?: string | string[];
+	blocks?: ContentBlock[];
 };
 
 export type MultipleChoiceQuestionDefinition = QuestionDefinitionBase & {
@@ -107,9 +123,12 @@ export type SortQuestionDefinitionInput = QuestionDefinitionBase & {
 
 export type InputQuestionDefinition = QuestionDefinitionBase & {
 	type: 'input';
+	fields?: InputField[];
 };
 
-export type InputQuestionDefinitionInput = QuestionDefinitionBase;
+export type InputQuestionDefinitionInput = QuestionDefinitionBase & {
+	fields?: InputField[];
+};
 
 export type PlacementQuestionDefinition = DragAndDropQuestionDefinition | SortQuestionDefinition;
 export type QuestionDefinition =
@@ -146,6 +165,7 @@ export type SubmittedAnswer = {
 	selectedOptionIds?: string[];
 	placements?: Record<string, string>;
 	textResponse?: string;
+	textResponses?: Record<string, string>;
 	bonusResponse?: string;
 	bonusSubmittedAt?: string;
 	isCorrect: boolean | null;
@@ -196,6 +216,7 @@ export type SubmissionPayload = {
 			selectedOptionIds?: string[];
 			placements?: Record<string, string>;
 			text?: string;
+			textResponses?: Record<string, string>;
 			submittedAt?: string;
 		};
 		correctResponse: {

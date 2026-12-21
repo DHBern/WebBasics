@@ -38,16 +38,18 @@
 	function pathNodes() {
 		const nodes: PathNode[] = [];
 		let loose: PathNode | undefined;
+		let previousQuestionId: string | undefined;
 		for (const element of content.children) {
 			if (!(element instanceof HTMLElement)) continue;
 			if (element.matches('.exercise-card')) {
 				nodes.push({ elements: [element], questionId: element.dataset.questionId });
+				previousQuestionId = element.dataset.questionId;
 				loose = undefined;
 			} else if (element.matches('.exercise-feedback') && nodes.at(-1)?.questionId) {
 				nodes.at(-1)?.elements.push(element);
 			} else if (element.matches('.exercise-bridge')) {
 				const bridgeBox = element.querySelector<HTMLElement>('.bridge-box') ?? element;
-				nodes.push({ elements: [element], bridgeBox });
+				nodes.push({ elements: [element], bridgeBox, questionId: previousQuestionId });
 				loose = undefined;
 			} else if (nodes.length) {
 				if (!loose) {
@@ -87,7 +89,7 @@
 			const fromRatio = source.bridgeBox ? 0.5 : attachment(source.elements[0], 'bottom');
 			const toRatio = target.bridgeBox ? 0.5 : attachment(target.elements[0], 'top');
 			return {
-				questionId: source.questionId,
+				questionId: source.questionId ?? target.questionId,
 				d: curve(
 					from.left + from.width * fromRatio - origin.left,
 					from.bottom - origin.top,

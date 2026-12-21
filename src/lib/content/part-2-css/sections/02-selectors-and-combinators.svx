@@ -11,6 +11,35 @@ Next, explore how selectors target elements and combinators describe relationshi
 
 </ExerciseBridge>
 
+<ExerciseCard question="paragraph-selector-matching" />
+
+<ExerciseBridge title="This was just a warm-up!">
+
+To strengthen your selecting-skills, let's play a game!
+
+</ExerciseBridge>
+
 <ExerciseCard question="css-dinner-feedback" />
 
+<ExerciseCard question="class-selector-reuse" />
+
+<ExerciseBridge title="More on data-attributes" size="wide">
+
+There are many more, nice things about data-attributes worth knowing. For example:
+
+- Without the `data-`prefix you get invalid HTML
+- With `[data-intro-type*="editor"]` you can select for substrings.
+- When you later learn Javascript, you can access data-attributes with `el.dataset.introType`.
+
+If you want to learn more, check out the [documentation on MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Attribute_selectors) or the [guide on CSS-Tricks](https://css-tricks.com/a-complete-guide-to-data-attributes/) or .
+
+</ExerciseBridge>
+
+<ExerciseBridge title="Reading recommendation" size="wide">
+
+The material on [https://css-tricks.com](https://css-tricks.com) is extremely useful in general and very well written. Even (or especially!) if you find yourself mostly vibe-coding most of your CSS, you should probably read some of their content.
+
+</ExerciseBridge>
+
 <ExerciseCard question="overly-specific-selectors" />
+

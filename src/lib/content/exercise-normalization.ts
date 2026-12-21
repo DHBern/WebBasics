@@ -58,7 +58,8 @@ export function normalizeQuestion(slug: string, definition: QuestionDefinition):
 	const base = {
 		id: slug,
 		prompt: titleText(definition.title),
-		feedback: definition.feedback
+		feedback: definition.feedback,
+		...(definition.blocks ? { blocks: definition.blocks } : {})
 	};
 
 	if (definition.type === 'multiple-choice') {
@@ -74,7 +75,8 @@ export function normalizeQuestion(slug: string, definition: QuestionDefinition):
 		const question: InputQuestion = {
 			...base,
 			type: 'input',
-			description: descriptionBlocks(definition.question)
+			description: descriptionBlocks(definition.question),
+			...(definition.fields ? { fields: definition.fields } : {})
 		};
 		return question;
 	}
@@ -117,5 +119,9 @@ export function isPlacementCorrect(
 	itemId: string,
 	targetId: string
 ): boolean {
+	if (question.type === 'drag-n-drop') {
+		const item = question.items.find((candidate) => candidate.id === itemId);
+		if (item?.targetIds?.includes(targetId)) return true;
+	}
 	return question.answerKey[itemId] === targetId;
 }

@@ -11,4 +11,6 @@ Next, use CSS to shape typography, alignment, spacing, and the readability of te
 
 </ExerciseBridge>
 
-<ExerciseCard question="2-tbd" />
+<ExerciseCard question="text-spacing" />
+
+<ExerciseCard question="text-alignment" />

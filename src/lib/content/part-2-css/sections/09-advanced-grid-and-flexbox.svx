@@ -5,10 +5,12 @@
 
 <ExerciseBridge title="Next up:" size="wide">
 
-# Classnames
+# Advanced Concepts: Grid and Flexbox
 
-Next, use reusable class names to organise styles consistently across a page.
+Next, compare modern layout systems and choose the approach that fits a layout.
 
 </ExerciseBridge>
 
-<ExerciseCard question="2-tbd" />
+<ExerciseCard question="layout-axis" />
+
+<ExerciseCard question="flex-axis" />

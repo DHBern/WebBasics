@@ -1,5 +1,7 @@
 import { Marked, Renderer, type RendererObject } from 'marked';
 import Prism from 'prismjs';
+import 'prismjs/components/prism-markup.js';
+import 'prismjs/components/prism-css.js';
 
 const renderer: RendererObject = {
 	link(token) {
@@ -47,6 +49,22 @@ export function renderMarkdown(source: string): string {
 
 export function renderInline(source: string): string {
 	return marked.parseInline(source, { async: false }) as string;
+}
+
+export function renderHighlightedInline(source: string): string {
+	const raw = source.replace(/^`/, '').replace(/`$/, '');
+	const trimmed = raw.trim();
+	const isHtml = /^<[^>]+>/.test(trimmed);
+	const language = isHtml ? 'html' : 'css';
+	const grammar =
+		(isHtml ? Prism.languages.html : Prism.languages.css) ??
+		(isHtml ? Prism.languages.markup : undefined);
+	if (!grammar) return `<code>${raw}</code>`;
+	return `<code class="language-${language}">${Prism.highlight(
+		raw,
+		grammar,
+		isHtml ? 'markup' : 'css'
+	)}</code>`;
 }
 
 export function renderDashboardMarkdown(source: string): string {

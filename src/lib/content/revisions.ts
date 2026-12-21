@@ -42,7 +42,8 @@ export function questionRevision(question: Question): string {
 				? {
 						id: question.id,
 						prompt: question.prompt,
-						...(question.description?.length ? { description: question.description } : {})
+						...(question.description?.length ? { description: question.description } : {}),
+						...(question.fields?.length ? { fields: question.fields } : {})
 					}
 				: {
 						id: question.id,

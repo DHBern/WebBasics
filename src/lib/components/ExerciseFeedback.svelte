@@ -1,9 +1,14 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import { renderMarkdown } from '#lib/content/markdown.js';
 	import ExerciseCard from './ExerciseCard.svelte';
 
-	let { feedback, id, bonusId }: { feedback?: string | string[]; id: string; bonusId?: string } =
-		$props();
+	let {
+		feedback,
+		id,
+		bonusId,
+		children
+	}: { feedback?: string | string[]; id: string; bonusId?: string; children?: Snippet } = $props();
 </script>
 
 <aside class="exercise-feedback" aria-labelledby={`${id}-feedback-title`}>
@@ -20,6 +25,7 @@
 			{/each}
 		</div>
 	{/if}
+	{#if children}{@render children()}{/if}
 	{#if bonusId}
 		<div class="feedback-bonus mt-4">
 			{#if feedback}<h5 class="font-bold">Bonus</h5>{/if}

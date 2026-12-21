@@ -12,15 +12,14 @@ import { formsButtonsSection } from './html/sections/10-forms-buttons.ts';
 import { embeddingsSection } from './html/sections/11-embeddings.ts';
 import { basicSyntaxAndPlacementSection } from './part-2-css/sections/01-basic-syntax-and-placement.ts';
 import { selectorsAndCombinatorsSection } from './part-2-css/sections/02-selectors-and-combinators.ts';
-import { boxModelSection } from './part-2-css/sections/03-box-model.ts';
-import { specificityInheritanceCascadeSection } from './part-2-css/sections/04-specificity-inheritance-cascade.ts';
-import { valuesAndUnitsSection } from './part-2-css/sections/05-values-and-units.ts';
+import { specificityInheritanceCascadeSection } from './part-2-css/sections/03-specificity-inheritance-cascade.ts';
+import { valuesAndUnitsSection } from './part-2-css/sections/04-values-and-units.ts';
+import { boxModelSection } from './part-2-css/sections/05-box-model.ts';
 import { cssImagesSection } from './part-2-css/sections/06-images.ts';
 import { textSection } from './part-2-css/sections/07-text.ts';
-import { classnamesSection } from './part-2-css/sections/08-classnames.ts';
-import { advancedFlowSection } from './part-2-css/sections/09-advanced-flow.ts';
-import { advancedGridAndFlexboxSection } from './part-2-css/sections/10-advanced-grid-and-flexbox.ts';
-import { advancedPseudoObjectsSection } from './part-2-css/sections/11-advanced-pseudo-objects.ts';
+import { advancedFlowSection } from './part-2-css/sections/08-advanced-flow.ts';
+import { advancedGridAndFlexboxSection } from './part-2-css/sections/09-advanced-grid-and-flexbox.ts';
+import { advancedPseudoObjectsSection } from './part-2-css/sections/10-advanced-pseudo-objects.ts';
 import { normalizeSection } from './exercise-normalization.ts';
 
 export {
@@ -52,19 +51,18 @@ export const htmlCourse: Course = {
 	id: 'html',
 	title: 'HTML Questions',
 	description:
-		'Review HTML structure, semantics, text, links, images, forms, and embedded content.',
+		'Review HTML syntax, document and URL structure, comments, semantics, text, lists, links, images, forms, and embedded content.',
 	sections: htmlSections
 };
 
 export const cssSections: CourseSection[] = [
 	normalizeSection(basicSyntaxAndPlacementSection),
 	normalizeSection(selectorsAndCombinatorsSection),
-	normalizeSection(boxModelSection),
 	normalizeSection(specificityInheritanceCascadeSection),
 	normalizeSection(valuesAndUnitsSection),
+	normalizeSection(boxModelSection),
 	normalizeSection(cssImagesSection),
 	normalizeSection(textSection),
-	normalizeSection(classnamesSection),
 	normalizeSection(advancedFlowSection),
 	normalizeSection(advancedGridAndFlexboxSection),
 	normalizeSection(advancedPseudoObjectsSection)
@@ -73,7 +71,8 @@ export const cssSections: CourseSection[] = [
 export const cssCourse: Course = {
 	id: 'css',
 	title: 'CSS Questions',
-	description: 'Review CSS syntax, layout, the cascade, values, typography, and images.',
+	description:
+		'Review CSS syntax and placement, selectors, the box model, cascade, values and units, images, typography, positioning, Flexbox and Grid, and pseudo-elements.',
 	sections: cssSections
 };
 
