@@ -1,5 +1,6 @@
 import HtmlWelcome from './html/welcome.svx';
 import CssWelcome from './part-2-css/welcome.svx';
+import AdvancedConceptsWelcome from './advanced-concepts/welcome.svx';
 import UrlStructure from './html/sections/01-url-structure.svx';
 import Comments from './html/sections/02-comments.svx';
 import BasicSyntax from './html/sections/03-basic-syntax.svx';
@@ -16,15 +17,22 @@ import SelectorsAndCombinators from './part-2-css/sections/02-selectors-and-comb
 import SpecificityInheritanceCascade from './part-2-css/sections/03-specificity-inheritance-cascade.svx';
 import ValuesAndUnits from './part-2-css/sections/04-values-and-units.svx';
 import BoxModel from './part-2-css/sections/05-box-model.svx';
-import CssImages from './part-2-css/sections/06-images.svx';
-import Text from './part-2-css/sections/07-text.svx';
-import AdvancedFlow from './part-2-css/sections/08-advanced-flow.svx';
-import AdvancedGridAndFlexbox from './part-2-css/sections/09-advanced-grid-and-flexbox.svx';
-import AdvancedPseudoObjects from './part-2-css/sections/10-advanced-pseudo-objects.svx';
+import FlowGridAndFlexbox from './advanced-concepts/sections/01-flow-grid-and-flexbox.svx';
+import PseudoObjects from './advanced-concepts/sections/02-pseudo-objects.svx';
+import DeveloperTools from './advanced-concepts/sections/03-developer-tools.svx';
+import BrowserCompatibility from './advanced-concepts/sections/04-browser-compatibility.svx';
+import AdvancedCssSelectors from './advanced-concepts/sections/05-advanced-css-selectors.svx';
+import NamingClasses from './advanced-concepts/sections/06-naming-classes.svx';
+import TailwindCss from './advanced-concepts/sections/07-tailwind-css.svx';
+import Frameworks from './advanced-concepts/sections/08-frameworks.svx';
+import ComponentLibraries from './advanced-concepts/sections/09-component-libraries.svx';
+import Accessibility from './advanced-concepts/sections/10-accessibility.svx';
+import StaticWebsites from './advanced-concepts/sections/11-static-websites.svx';
 
 export const welcomeComponents = {
 	html: HtmlWelcome,
-	css: CssWelcome
+	css: CssWelcome,
+	'advanced-concepts': AdvancedConceptsWelcome
 };
 
 export const courseSectionComponents = {
@@ -46,12 +54,20 @@ export const courseSectionComponents = {
 		'selectors-and-combinators': SelectorsAndCombinators,
 		'specificity-inheritance-cascade': SpecificityInheritanceCascade,
 		'values-and-units': ValuesAndUnits,
-		'box-model': BoxModel,
-		images: CssImages,
-		text: Text,
-		'advanced-flow': AdvancedFlow,
-		'advanced-grid-and-flexbox': AdvancedGridAndFlexbox,
-		'advanced-pseudo-objects': AdvancedPseudoObjects
+		'box-model': BoxModel
+	},
+	'advanced-concepts': {
+		'flow-grid-and-flexbox': FlowGridAndFlexbox,
+		'pseudo-objects': PseudoObjects,
+		'developer-tools': DeveloperTools,
+		'browser-compatibility': BrowserCompatibility,
+		'advanced-css-selectors': AdvancedCssSelectors,
+		'naming-classes': NamingClasses,
+		'tailwind-css': TailwindCss,
+		frameworks: Frameworks,
+		'component-libraries': ComponentLibraries,
+		accessibility: Accessibility,
+		'static-websites': StaticWebsites
 	}
 };
 
@@ -63,5 +79,9 @@ export const courseComponents = {
 	css: {
 		welcome: CssWelcome,
 		sections: courseSectionComponents.css
+	},
+	'advanced-concepts': {
+		welcome: AdvancedConceptsWelcome,
+		sections: courseSectionComponents['advanced-concepts']
 	}
 };

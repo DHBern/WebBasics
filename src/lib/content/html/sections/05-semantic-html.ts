@@ -56,7 +56,7 @@ export const semanticHtmlSection: CourseSectionDefinition = {
 			],
 			feedback: [
 				'So, while the first answer technically is correct, **you should never do this.** `<div>` elements are meant as structural wrappers around other elements, but not to replace semantic elements. Even if it seems to produce the same output at first glance.',
-				"It's true, that `<div>` elements can be styled to *visually (!)* resemble their semantic counter-parts. You can also do the oposite and *remove* or *overwrite* default browser styling from semantic elements. This, by the way, is a pretty common technique, if you prefer to start styling from scratch.",
+				"It's true, that `<div>` elements can be styled to *visually (!)* resemble their semantic counter-parts. You can also do the oposite and *remove* or *override* default browser styling from semantic elements. This, by the way, is a pretty common technique, if you prefer to start styling from scratch.",
 				"Lastly, it's true that `<span>` has no semantic meaning either. However, there is an important difference between `<div>` and `<span>` which we will cover just in a bit. In short: `<div>` is a block-element, which means it behaves like a rectangular box, whereas `<span>` appears inline, able to wrap around corners. Therefore the given code snippet with just `<span>` would style very differently."
 			]
 		})

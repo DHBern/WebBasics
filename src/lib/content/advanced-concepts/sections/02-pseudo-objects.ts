@@ -1,9 +1,9 @@
 import type { CourseSectionDefinition } from '../../types.ts';
 import { mcq } from '../../exercise-normalization.ts';
 
-export const advancedPseudoObjectsSection: CourseSectionDefinition = {
-	id: 'advanced-pseudo-objects',
-	title: 'Advanced Concepts: Pseudo-Objects',
+export const pseudoObjectsSection: CourseSectionDefinition = {
+	id: 'pseudo-objects',
+	title: 'Pseudo-Objects',
 	questions: {
 		'pseudo-element-hover': mcq({
 			title: 'Hovering pseudo-elements',
@@ -18,6 +18,11 @@ export const advancedPseudoObjectsSection: CourseSectionDefinition = {
 					correct: true
 				},
 				{
+					id: 'hover-parent',
+					text: 'Use `.important:hover::after` to style the generated `::after` content while the real `.important` element is hovered.',
+					correct: true
+				},
+				{
 					id: 'content-before-only',
 					text: '`content` is only supported by `::before`, never by `::after`.',
 					correct: false
@@ -26,20 +31,10 @@ export const advancedPseudoObjectsSection: CourseSectionDefinition = {
 					id: 'opacity-invalid',
 					text: '`opacity: 1` makes the pseudo-element invisible.',
 					correct: false
-				},
-				{
-					id: 'hover-before-after',
-					text: 'Use `.important:hover::after` to style the generated `::after` content while the real `.important` element is hovered.',
-					correct: true
-				},
-				{
-					id: 'hover-parent-only',
-					text: 'The `.important:hover` rule is invalid, so hovering `.important` cannot change its background.',
-					correct: false
 				}
 			],
 			feedback:
-				'Pseudo-elements such as `::before` and `::after` add generated content around an element, but they are not separate HTML elements that users can select independently. Hover the real `.important` element and then style the pseudo-element: `.important:hover::after { background-color: green; }`.\n\nThe original `.important:hover` rule is valid and changes the element itself to a light-sky-blue background. It does not make `::after:hover` an independent, reliably hoverable target.'
+				'Pseudo-elements are generated content around a real element. They are not separate HTML elements that can independently receive `:hover`. Use `.important:hover::after` to style `::after` while the real `.important` element is hovered.'
 		})
 	}
 };

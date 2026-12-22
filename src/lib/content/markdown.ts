@@ -67,6 +67,35 @@ export function renderHighlightedInline(source: string): string {
 	)}</code>`;
 }
 
+export function renderMixedInline(source: string): string {
+	const segments = source.split(/(`[^`]+`)/g);
+	return segments
+		.map((segment) => {
+			if (!segment) return '';
+			if (segment.startsWith('`') && segment.endsWith('`')) {
+				return renderHighlightedInline(segment);
+			}
+			return renderInline(segment);
+		})
+		.join('');
+}
+
+export function renderCodeBlock(source: string, language: 'html' | 'css'): string {
+	const grammarLanguage = language === 'html' ? 'markup' : 'css';
+	const grammar = Prism.languages[grammarLanguage];
+	if (!grammar || typeof grammar !== 'object') {
+		return `<pre class="language-${language}"><code class="language-${language}">${source
+			.replaceAll('&', '&amp;')
+			.replaceAll('<', '&lt;')
+			.replaceAll('>', '&gt;')}</code></pre>`;
+	}
+	return `<pre class="language-${language}"><code class="language-${language}">${Prism.highlight(
+		source,
+		grammar,
+		grammarLanguage
+	)}</code></pre>`;
+}
+
 export function renderDashboardMarkdown(source: string): string {
 	return dashboardMarkdown.parse(source, { async: false }) as string;
 }

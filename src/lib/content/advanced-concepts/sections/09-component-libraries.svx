@@ -1,0 +1,11 @@
+<script>
+	import ExerciseBridge from '#lib/components/ExerciseBridge.svelte';
+</script>
+
+<ExerciseBridge title="Next up:" size="wide">
+
+# Component Libraries (or: Don't re-invent the wheel)
+
+Coding is repetitive, so established components can save effort and improve consistency. Bootstrap is an early, widely known example, but modern projects may use libraries such as daisyUI, Skeleton or shadcn.
+
+</ExerciseBridge>

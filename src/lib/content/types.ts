@@ -20,6 +20,7 @@ export type SortTarget = {
 	prefix?: string;
 	suffix?: string;
 	displayText?: string;
+	acceptMultiple?: boolean;
 };
 
 type QuestionBase = {
@@ -30,10 +31,11 @@ type QuestionBase = {
 };
 
 export type ContentComponentId =
-	| 'padding-margin-strategies';
+	| 'padding-margin-strategies'
+	| 'multiple-styles-grid';
 
 export type ContentBlock =
-	| { type: 'markdown'; text: string }
+	| { type: 'markdown'; text: string | string[] }
 	| { type: 'component'; component: ContentComponentId };
 
 export type MultipleChoiceQuestion = QuestionBase & {
@@ -44,7 +46,7 @@ export type MultipleChoiceQuestion = QuestionBase & {
 
 export type DragAndDropQuestion = QuestionBase & {
 	type: 'drag-n-drop';
-	instructions: string | string[];
+	instructions?: string | string[];
 	items: SortItem[];
 	targets: SortTarget[];
 	answerKey: Record<string, string>;
@@ -53,7 +55,7 @@ export type DragAndDropQuestion = QuestionBase & {
 
 export type SortQuestion = QuestionBase & {
 	type: 'sort';
-	instructions: string | string[];
+	instructions?: string | string[];
 	items: SortItem[];
 	targets: SortTarget[];
 	answerKey: Record<string, string>;
@@ -91,7 +93,6 @@ export type MultipleChoiceQuestionDefinitionInput = QuestionDefinitionBase & {
 
 export type DragAndDropQuestionDefinition = QuestionDefinitionBase & {
 	type: 'drag-n-drop';
-	question: string | string[];
 	items: SortItem[];
 	targets: SortTarget[];
 	answerKey: Record<string, string>;
@@ -99,7 +100,6 @@ export type DragAndDropQuestionDefinition = QuestionDefinitionBase & {
 };
 
 export type DragAndDropQuestionDefinitionInput = QuestionDefinitionBase & {
-	question: string | string[];
 	items: SortItem[];
 	targets: SortTarget[];
 	answerKey: Record<string, string>;
@@ -108,14 +108,12 @@ export type DragAndDropQuestionDefinitionInput = QuestionDefinitionBase & {
 
 export type SortQuestionDefinition = QuestionDefinitionBase & {
 	type: 'sort';
-	question: string | string[];
 	items: SortItem[];
 	targets: SortTarget[];
 	answerKey: Record<string, string>;
 };
 
 export type SortQuestionDefinitionInput = QuestionDefinitionBase & {
-	question: string | string[];
 	items: SortItem[];
 	targets: SortTarget[];
 	answerKey: Record<string, string>;

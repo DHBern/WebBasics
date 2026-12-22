@@ -45,6 +45,20 @@
 			</div>
 		{/each}
 	</div>
+{:else if questionId === 'image-sizing-strategies' && codeExamples}
+	<div class="selector-html-grid mt-5" aria-label="Image sizing examples and dropzones">
+		{#each targets as target (target.id)}
+			<div class="selector-html-row">
+				<div class="selector-html-code">
+					{@html renderMarkdown(codeExamples[target.id] ?? '')}
+				</div>
+				<div class="selector-html-dropzone">
+					<span class="sr-only">{target.label}</span>
+					{@render targetSlot(target.id)}
+				</div>
+			</div>
+		{/each}
+	</div>
 {:else if questionId === 'url-parts' || questionId === 'url-query-params'}
 	<div class="url-exercise mt-5">
 		<div class="url-string" aria-label="URL template">
@@ -111,7 +125,7 @@
 			</div>
 		{/each}
 	</div>
-{:else if questionId === 'cascading-order' || questionId === 'selector-specificity'}
+{:else if questionId === 'cascading-origin' || questionId === 'selector-specificity'}
 	<div class="vertical-placement-grid mt-5" aria-label="Priority levels">
 		{#each targets as target (target.id)}
 			<div class="dropzone-card">

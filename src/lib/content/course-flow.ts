@@ -13,7 +13,7 @@ export const courseSectionFlows: Record<string, CourseSectionFlow> = {
 	},
 	css: {
 		'specificity-inheritance-cascade': [
-			{ questionId: 'cascading-order', bonusId: 'overpowering-css-bonus' }
+			{ questionId: 'cascading-origin', bonusId: 'overpowering-css-bonus' }
 		]
 	}
 };

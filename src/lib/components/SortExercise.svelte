@@ -13,6 +13,7 @@
 	import ExerciseDebug from './ExerciseDebug.svelte';
 	import ExerciseChangeAlert from './ExerciseChangeAlert.svelte';
 	import ContentBlockRenderer from './ContentBlockRenderer.svelte';
+	import { initializeDndDragGhost } from '#lib/dnd-drag-ghost.js';
 
 	let { question, bonusId }: { question: SortQuestion; bonusId?: string } = $props();
 	let storageKey = $derived(
@@ -80,9 +81,10 @@
 		if (saved?.placements) {
 			restoreSavedOrder(saved.placements);
 			restoredAnswer = true;
-			return;
+		} else {
+			orderedItems = [...initialItems];
 		}
-		orderedItems = [...initialItems];
+		return initializeDndDragGhost();
 	});
 
 	function finalize(event: CustomEvent<DndEvent<SortItem>>, zone: 'order' | 'invalid' | 'pool') {
@@ -193,12 +195,14 @@
 	</div>
 	<ExerciseDebug fill={distributeRandomly} disabled={Boolean(saved) || dragging} />
 	<div class="exercise-description prose max-w-none">
+		{#if question.instructions?.length}
+			{#each Array.isArray(question.instructions) ? question.instructions : [question.instructions] as block}
+				{@html renderMarkdown(block)}
+			{/each}
+		{/if}
 		{#if question.blocks?.length}
 			<ContentBlockRenderer blocks={question.blocks} />
 		{/if}
-		{#each Array.isArray(question.instructions) ? question.instructions : [question.instructions] as block}
-			{@html renderMarkdown(block)}
-		{/each}
 	</div>
 	<ExerciseChangeAlert {changed} />
 
@@ -216,6 +220,7 @@
 					dragDisabled: Boolean(saved),
 					morphDisabled: true,
 					centreDraggedOnCursor: true,
+					useCursorForDetection: true,
 					delayTouchStart: true
 				}}
 				onconsider={(event) => {
@@ -261,6 +266,7 @@
 					dragDisabled: Boolean(saved),
 					morphDisabled: true,
 					centreDraggedOnCursor: true,
+					useCursorForDetection: true,
 					delayTouchStart: true
 				}}
 				onconsider={(event) => {

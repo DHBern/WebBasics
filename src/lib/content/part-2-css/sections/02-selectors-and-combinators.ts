@@ -6,9 +6,9 @@ export const selectorsAndCombinatorsSection: CourseSectionDefinition = {
 	title: 'Selectors and Combinators',
 	questions: {
 		'paragraph-selector-matching': dragAndDrop({
-			title: 'Match selectors with paragraphs //!OK',
+			title: 'Selectors',
 			question:
-				'Drag the selectors to a matching paragraph. If a selector matches multiple paragraphs, you can freely choose, where you place it. For example, `p` may be placed next to any paragraph because every paragraph is a `<p>`.',
+				'Drag the selectors to a matching paragraph. If a selector matches multiple paragraphs, you can freely choose, where you place it. For example, `p` may be placed next to any paragraph.',
 			items: [
 				{
 					id: 'selector-p',
@@ -74,14 +74,14 @@ export const selectorsAndCombinatorsSection: CourseSectionDefinition = {
 				'Combined selectors like `p.intro.featured` or `p#summary.featured` require every part of the selector to match the same element. The more parts you combine, the more specific the selector becomes. We will come back to specificity in later exercises.'
 		}),
 		'css-dinner-feedback': input({
-			title: "Let's have CSS Diner //!OK",
+			title: "Let's have CSS Diner",
 			question: [
-				'Play the **first 10 levels** of [CSS Diner](https://flukeout.github.io/).',
+				'Play the **first 10 levels** of [CSS Diner](https://flukeout.github.io/), which let you practice how to use descendant selectors, combinators, and selector lists. The sidebar keeps you covered with all you need to solve the exercises.',
 				'Then write one word to a few sentences, about your learning experience.'
 			]
 		}),
 		'class-selector-reuse': mcq({
-			title: 'Reusing selectors //!OK',
+			title: 'Reusing selectors',
 			question: 'Which selector best reuses the same style for many paragraphs?',
 			options: [
 				{ id: 'class', text: `.intro`, correct: true },
@@ -94,11 +94,11 @@ export const selectorsAndCombinatorsSection: CourseSectionDefinition = {
 				"A class selector can be reused on several elements: `.intro { ... }` styles every element assigned `class=\"intro\"`.",
 				"The element selector `p` targets each and every paragraph, so it might be too broad.",
 				"An ID `#intro` should identify only one element. HTML with multiple elements sharing the same ID is invalid. While it may still render in the browser, selectors can behave in unexpected ways, so don't rely on it.",
-				"Attributes are used to store custom data on HTML elements. Attribute selectors `[data-intro-type=\"reviewed_by_editors\"]` can be handy, if you want to differenciate between more than just two states. However, if it is possible to split the logic in multiple on/off classes (e.g. `.intro.by_editors` and `.intro.is_reviewed`), you should prefer that approach."
+				"Selecting by data-attribute (e.g. `[data-intro-type=\"reviewed_by_editors\"]`) can be handy, if you want to differenciate between more than just two states. However, depending on your logic and context it might be better to split the logic in multiple classes (e.g. `.intro.by_editors` and `.intro.is_reviewed`)."
 			]
 		}),
 		'overly-specific-selectors': mcq({
-			title: 'Judge this selector //!OK',
+			title: 'Judge this selector',
 			question:
 				'```css\nbody article.latest p.intro {\n  background-color: blue;\n}\n```',
 			options: [

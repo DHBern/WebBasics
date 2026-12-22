@@ -10,12 +10,7 @@
 
 <ExerciseBridge title="Help improve this section" size="wide">
 	<p>
-		Your comment is optional. Tell us what worked, what was difficult, or what we could improve for
-		next year's students.
-	</p>
-	<p>
-		Saved comments stay in this browser and are included in your JSON export. You can edit them at
-		any time.
+		Tell us what you liked most, what you found difficult. Is there something you think we should change?
 	</p>
 	<ReportEditor
 		saved={$progress.sectionComments[commentKey]?.text}

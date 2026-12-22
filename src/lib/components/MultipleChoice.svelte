@@ -72,33 +72,15 @@
 	<ExercisePrompt id={question.id} prompt={question.prompt} />
 	<ExerciseReport questionId={question.id} />
 
-	{#if question.description?.length}
+	{#if question.description?.length || question.blocks?.length}
 		<div class="exercise-description prose max-w-none">
-			{#if question.blocks?.length}
-				<ContentBlockRenderer blocks={question.blocks} />
-			{:else if question.id === 'multiple-styles-same-level'}
-				<p>Assume <code>external.css</code> contains:</p>
-				{@html renderMarkdown(`\`\`\`css
-h1 {
-  color: red;
-}
-\`\`\``)}
-				<div class="multiple-styles-grid">
-					{#each [
-						['1', `<link rel="stylesheet" href="external.css">\n\n<style>\n  h1 {\n    color: blue;\n  }\n  h1 {\n    color: green;\n  }\n</style>`],
-						['2', `<link rel="stylesheet" href="external.css">\n\n<style>\n  h1 {\n    color: blue;\n    color: green;\n  }\n</style>`],
-						['3', `<style>\n  h1 {\n    color: blue;\n  }\n  h1 {\n    color: green;\n  }\n</style>\n\n<link rel="stylesheet" href="external.css">`]
-					] as [number, code] (number)}
-						<div class="multiple-styles-card">
-							<strong>{number}</strong>
-							{@html renderMarkdown(`\`\`\`html\n${code}\n\`\`\``)}
-						</div>
-					{/each}
-				</div>
-			{:else}
+			{#if question.description?.length}
 				{#each question.description as block}
 					{@html renderMarkdown(block)}
 				{/each}
+			{/if}
+			{#if question.blocks?.length}
+				<ContentBlockRenderer blocks={question.blocks} />
 			{/if}
 		</div>
 	{/if}

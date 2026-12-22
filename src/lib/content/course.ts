@@ -15,11 +15,17 @@ import { selectorsAndCombinatorsSection } from './part-2-css/sections/02-selecto
 import { specificityInheritanceCascadeSection } from './part-2-css/sections/03-specificity-inheritance-cascade.ts';
 import { valuesAndUnitsSection } from './part-2-css/sections/04-values-and-units.ts';
 import { boxModelSection } from './part-2-css/sections/05-box-model.ts';
-import { cssImagesSection } from './part-2-css/sections/06-images.ts';
-import { textSection } from './part-2-css/sections/07-text.ts';
-import { advancedFlowSection } from './part-2-css/sections/08-advanced-flow.ts';
-import { advancedGridAndFlexboxSection } from './part-2-css/sections/09-advanced-grid-and-flexbox.ts';
-import { advancedPseudoObjectsSection } from './part-2-css/sections/10-advanced-pseudo-objects.ts';
+import { flowGridAndFlexboxSection } from './advanced-concepts/sections/01-flow-grid-and-flexbox.ts';
+import { pseudoObjectsSection } from './advanced-concepts/sections/02-pseudo-objects.ts';
+import { developerToolsSection } from './advanced-concepts/sections/03-developer-tools.ts';
+import { browserCompatibilitySection } from './advanced-concepts/sections/04-browser-compatibility.ts';
+import { advancedCssSelectorsSection } from './advanced-concepts/sections/05-advanced-css-selectors.ts';
+import { namingClassesSection } from './advanced-concepts/sections/06-naming-classes.ts';
+import { tailwindCssSection } from './advanced-concepts/sections/07-tailwind-css.ts';
+import { frameworksSection } from './advanced-concepts/sections/08-frameworks.ts';
+import { componentLibrariesSection } from './advanced-concepts/sections/09-component-libraries.ts';
+import { accessibilitySection } from './advanced-concepts/sections/10-accessibility.ts';
+import { staticWebsitesSection } from './advanced-concepts/sections/11-static-websites.ts';
 import { normalizeSection } from './exercise-normalization.ts';
 
 export {
@@ -60,12 +66,21 @@ export const cssSections: CourseSection[] = [
 	normalizeSection(selectorsAndCombinatorsSection),
 	normalizeSection(specificityInheritanceCascadeSection),
 	normalizeSection(valuesAndUnitsSection),
-	normalizeSection(boxModelSection),
-	normalizeSection(cssImagesSection),
-	normalizeSection(textSection),
-	normalizeSection(advancedFlowSection),
-	normalizeSection(advancedGridAndFlexboxSection),
-	normalizeSection(advancedPseudoObjectsSection)
+	normalizeSection(boxModelSection)
+];
+
+export const advancedConceptsSections: CourseSection[] = [
+	normalizeSection(flowGridAndFlexboxSection),
+	normalizeSection(pseudoObjectsSection),
+	normalizeSection(developerToolsSection),
+	normalizeSection(browserCompatibilitySection),
+	normalizeSection(advancedCssSelectorsSection),
+	normalizeSection(namingClassesSection),
+	normalizeSection(tailwindCssSection),
+	normalizeSection(frameworksSection),
+	normalizeSection(componentLibrariesSection),
+	normalizeSection(accessibilitySection),
+	normalizeSection(staticWebsitesSection)
 ];
 
 export const cssCourse: Course = {
@@ -82,8 +97,9 @@ export const courses: Course[] = [
 	{
 		id: 'advanced-concepts',
 		title: 'Advanced Concepts',
-		description: 'Advanced course questions will be added later.',
-		sections: []
+		description:
+			'Explore flow and layout, generated content, browser tools, compatibility, selectors, naming, frameworks, accessibility, and static websites.',
+		sections: advancedConceptsSections
 	}
 ];
 

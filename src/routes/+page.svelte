@@ -92,6 +92,12 @@
 							href={`${resolve('/courses/[course]/welcome', { course: course.id })}/`}
 							>Open course</a
 						>
+					{:else if course.id === 'advanced-concepts'}
+						<a
+							class="button-primary mt-6 inline-flex"
+							href={`${resolve('/courses/[course]/welcome', { course: course.id })}/`}
+							>Open course</a
+						>
 					{:else}
 						<span class="mt-6 inline-block text-sm font-medium text-slate-500"
 							>Not available yet</span

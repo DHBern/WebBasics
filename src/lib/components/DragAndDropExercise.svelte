@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { renderHighlightedInline, renderMarkdown } from '#lib/content/markdown.js';
+	import { renderHighlightedInline, renderMarkdown, renderMixedInline } from '#lib/content/markdown.js';
 	import type { DragAndDropQuestion, SortItem, SubmittedAnswer } from '#lib/content/types.js';
 	import { dndzone, SOURCES, TRIGGERS, type DndEvent } from 'svelte-dnd-action';
 	import { courseByQuestionId, isPlacementCorrect, questionRevision } from '#lib/content/course.js';
@@ -14,12 +14,13 @@
 	import ExerciseDebug from './ExerciseDebug.svelte';
 	import ExerciseChangeAlert from './ExerciseChangeAlert.svelte';
 	import ContentBlockRenderer from './ContentBlockRenderer.svelte';
+	import { initializeDndDragGhost } from '#lib/dnd-drag-ghost.js';
 
 	let {
 		question,
 		targetWidth = 'full',
 		bonusId
-	}: { question: DragAndDropQuestion; targetWidth?: 'short' | 'full'; bonusId?: string } = $props();
+	}: { question: DragAndDropQuestion; targetWidth?: 'short' | 'full' | 'wide'; bonusId?: string } = $props();
 	let storageKey = $derived(
 		courseByQuestionId.get(question.id)
 			? answerStorageKey(courseByQuestionId.get(question.id)!.id, question.id)
@@ -89,6 +90,8 @@
 		}
 		shuffleReady = true;
 		syncZones();
+
+		return initializeDndDragGhost();
 	});
 
 	function syncZones() {
@@ -103,7 +106,10 @@
 	function placeItem(itemId: string, targetId: string) {
 		if (saved) return;
 		const next = { ...draftPlacements };
-		if (!multiTargetIds.has(targetId)) {
+		const targetAcceptsMultiple =
+			question.targets.find((target) => target.id === targetId)?.acceptMultiple ||
+			multiTargetIds.has(targetId);
+		if (!targetAcceptsMultiple) {
 			for (const [placedId, placedTarget] of Object.entries(next)) {
 				if (placedTarget === targetId && placedId !== itemId) {
 					const previousTarget = next[itemId];
@@ -220,6 +226,7 @@
 				dragDisabled: Boolean(saved),
 				morphDisabled: true,
 				centreDraggedOnCursor: true,
+				useCursorForDetection: true,
 				delayTouchStart: true
 			}}
 			onconsider={(event) => consider(event, targetId)}
@@ -241,7 +248,7 @@
 					}}
 				>
 					{#if saved}<span aria-hidden="true">{itemCorrect ? '✓' : '✗'}</span>{/if}
-					{@html renderHighlightedInline(item.text)}
+					<span class="drag-label">{@html renderMixedInline(item.text)}</span>
 				</button>
 			{/each}
 		</div>
@@ -283,12 +290,14 @@
 		/>
 	</div>
 	<div class="exercise-description prose max-w-none">
+		{#if question.instructions?.length}
+			{#each Array.isArray(question.instructions) ? question.instructions : [question.instructions] as block}
+				{@html renderMarkdown(block)}
+			{/each}
+		{/if}
 		{#if question.blocks?.length}
 			<ContentBlockRenderer blocks={question.blocks} />
 		{/if}
-		{#each Array.isArray(question.instructions) ? question.instructions : [question.instructions] as block}
-			{@html renderMarkdown(block)}
-		{/each}
 	</div>
 	<ExerciseChangeAlert {changed} />
 
@@ -306,6 +315,7 @@
 					dragDisabled: Boolean(saved),
 					morphDisabled: true,
 					centreDraggedOnCursor: true,
+					useCursorForDetection: true,
 					delayTouchStart: true
 				}}
 				onconsider={(event) => consider(event, 'pool')}
@@ -320,7 +330,7 @@
 						aria-pressed={selectedItemId === item.id}
 						onclick={() => (selectedItemId = selectedItemId === item.id ? '' : item.id)}
 					>
-						{@html renderHighlightedInline(item.text)}
+						<span class="drag-label">{@html renderMixedInline(item.text)}</span>
 					</button>
 				{/each}
 			</div>

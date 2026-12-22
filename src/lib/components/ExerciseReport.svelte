@@ -47,7 +47,7 @@
 	<p class="mt-3 text-sm text-slate-600">
 		{demo
 			? 'Try this example. Nothing entered here will be stored or exported.'
-			: 'Your comment is optional. It stays in this browser and is included in your JSON export, not sent immediately. You can reopen this dialog to edit it.'}
+			: 'It stays in this browser and is included in your JSON export, not sent immediately. You can reopen this dialog to edit it.'}
 	</p>
 	{#if opened}
 		<ReportEditor

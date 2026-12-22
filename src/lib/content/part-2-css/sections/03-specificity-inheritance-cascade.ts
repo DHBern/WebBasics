@@ -3,22 +3,25 @@ import { dragAndDrop, input, mcq } from '../../exercise-normalization.ts';
 
 export const specificityInheritanceCascadeSection: CourseSectionDefinition = {
 	id: 'specificity-inheritance-cascade',
-	title: 'Handling Conflicts: Specificity, Inheritance and Cascade',
+	title: 'Handling Conflicts: the Cascade',
 	questions: {
-		'cascading-order': dragAndDrop({
-			title: 'Cascading order',
+		'cascading-origin': dragAndDrop({
+			title: 'Origin types',
 			question:
-				'Place each source of CSS where it wins or loses in the cascade. Two styles are at the same level.',
+			[
+				'As already stated in the first section of the CSS course, inline styles, an internal `<style>` block, and external stylesheets can all be used together. Browser default styles and user presets are yet another source of CSS. Depending on where a style is defined,it wins or loses in the cascade.',
+				'Place each origin of CSS where it wins or loses in the cascade. Two origins rank at the same level.'
+			],
 			items: [
 				{ id: 'browser-defaults', text: 'Browser defaults' },
 				{ id: 'external', text: 'External stylesheet' },
 				{ id: 'internal', text: 'Internal `<style>` block' },
-				{ id: 'inline', text: 'Inline `style` attribute' }
+				{ id: 'inline', text: 'Inline `style="..."` attribute' }
 			],
 			targets: [
-				{ id: 'browser-target', label: 'Lowest priority (loses)' },
-				{ id: 'author-target', label: 'Middle priority' },
-				{ id: 'inline-target', label: 'Highest priority (wins)' }
+				{ id: 'browser-target', label: 'Lowest priority (loses)', acceptMultiple: true},
+				{ id: 'author-target', label: 'Middle priority', acceptMultiple: true},
+				{ id: 'inline-target', label: 'Highest priority (wins)', acceptMultiple: true}
 			],
 			answerKey: {
 				'browser-defaults': 'browser-target',
@@ -32,25 +35,82 @@ export const specificityInheritanceCascadeSection: CourseSectionDefinition = {
 		'overpowering-css': input({
 			title: 'Overpowering CSS',
 			question: [
-				'Open your browser’s developer tools (F12, or right-click and choose **Inspect**) and try overpowering the background color.',
+				'Open your browser’s developer tools (F12, or right-click and choose "Inspect") and try overpowering the background color.',
 				'Find the div with class `.course-page-layout` in the DOM and add or change an inline style to overpower the background color supplied by the stylesheet. For example, use `style="background-color: tomato;"`.'
 			],
 			fields: [
 				{ id: 'reload', label: 'What do you observe after reloading the page?' },
 				{
 					id: 'navigation',
-					label: 'What do you observe when navigating away and back and what does this tell you about the element?'
+					label: 'What do you observe when navigating away and back? And what does this tell us about the element?'
 				}
 			],
 			feedback: [
-				'A page shown on screen is built as a so called **DOM (Document Object Model) tree**: an in-memory representation of HTML elements. Reloading or recreating the page restores its stylesheet rules and removes a temporary inline style you added only to the current DOM element.',
-				'On navigation, some elements and pages are exchanged or recreated. This website is built in a way that navigation only replaces the relevant content without affecting the shared background element with `.course-page-layout`. Navigating back to the landing page however removes the background element from the DOM, and your inline style is lost even when returning to this page.'
+				'A page shown on screen is built as a so called **DOM (Document Object Model) tree**: an in-memory representation of HTML elements. This is where you add your temporary inline style.',
+				'**Reloading** the page means recreating it from scratch. This restores its stylesheet rules and removes your temporary inline style.',
+				'**On navigation**, some elements and pages are exchanged or recreated. This website is built in a way that navigation only replaces the relevant content without affecting the shared background element. Navigating back to the landing page however removes the course background element from the DOM, and your inline style is lost even when returning to this page.'
 			]
 		}),
-		'multiple-styles-same-level': mcq({
-			title: 'Multiple styles on the same level',
-			question: [
-				'Compare the three variants and select the final heading color for each.'
+		'selector-specificity': dragAndDrop({
+			title: 'Specificity',
+			question:
+				'Place the five selector types by specificity. The more specific a selector is, the higher its priority when applying styles. Two selectors have the same specificity.',
+			items: [
+				{ id: 'element', text: 'Element selector (`p`)' },
+				{ id: 'attribute', text: 'Attribute selector (`[lang]`)' },
+				{ id: 'class', text: 'Class selector (`.card`)' },
+				{ id: 'id', text: 'ID selector (`#main`)' },
+				{ id: 'global', text: 'Global selector (`*`)' }
+			],
+			targets: [
+				{
+					id: 'global-specificity',
+					label: 'Lowest specificity (loses)',
+					acceptMultiple: true
+				},
+				{
+					id: 'element-specificity',
+					label: '',
+					acceptMultiple: true
+				},
+				{
+					id: 'class-attribute-specificity',
+					label: '',
+					acceptMultiple: true
+				},
+				{
+					id: 'id-specificity',
+					label: 'Highest specificity (wins)',
+					acceptMultiple: true
+				}
+			],
+			answerKey: {
+				element: 'element-specificity',
+				attribute: 'class-attribute-specificity',
+				class: 'class-attribute-specificity',
+				id: 'id-specificity',
+				global: 'global-specificity'
+			},
+			feedback:[
+				'An ID overpowers a class or attribute, and a class or attribute overpowers an element. The element selector loses here, while the ID selector wins. A class and an attribute selector have the same specificity level.',
+				'Since selectors in CSS are often some combination of individual selectors (e.g. `p.intro[lang="ro"] span.highlight`), their specificity must be calculated based on the individual components. If you are curious about the precise algorithm, check out the [MDN documentation on specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity#selector_weight_categories). However, for everyday coding practice, this is of minor importance.'
+			]
+		}),
+		'cascade-order': mcq({
+			title: 'Order of declarations',
+			question: 'Compare the three code variants and select the final heading color for each.',
+			blocks: [
+				{
+					type: 'markdown',
+					text: [
+						'Assume `external.css` contains:',
+						'```css\nh1 {\n  color: red;\n}\n```'
+					]
+				},
+				{
+					type: 'component',
+					component: 'multiple-styles-grid'
+				}
 			],
 			options: [
 				{ id: 'variant-1-green', text: '**1:** `green`', correct: true },
@@ -59,49 +119,41 @@ export const specificityInheritanceCascadeSection: CourseSectionDefinition = {
 				{ id: 'variant-2-green', text: '**2:** `green`', correct: true },
 				{ id: 'variant-2-blue', text: '**2:** `blue`', correct: false },
 				{ id: 'variant-2-red', text: '**2:** `red`', correct: false },
-				{ id: 'variant-3-red', text: '**3:** `red`', correct: true },
 				{ id: 'variant-3-green', text: '**3:** `green`', correct: false },
-				{ id: 'variant-3-blue', text: '**3:** `blue`', correct: false }
+				{ id: 'variant-3-blue', text: '**3:** `blue`', correct: false },
+				{ id: 'variant-3-red', text: '**3:** `red`', correct: true }
 			],
 			feedback: [
+
 				'**1:** The external stylesheet is loaded first, then the internal `<style>` block declares `blue` and later `green`. The later declaration in the internal block wins, so `green` is the final color.',
-				'**2:** Both declarations are in the same rule block. `green` appears last, so it overrides `blue` and wins.',
-				'**3:** The internal block appears first, and the external stylesheet is loaded afterward. The external `h1` rule wins at the same cascade level, so `red` is the final color.',
-				'The full order is more complicated than “last command wins,” because specificity and source priority are considered too.'
+				'**2:** Whether declarations are made in the same rule block or not does not matter. The later one wins at the same cascade level.',
+				'**3:** The external stylesheet is loaded last, so it overrides the internal declarations and wins at the same cascade level. `red` is the final color.'
 			]
 		}),
-		'selector-specificity': dragAndDrop({
-			title: 'The four selector types',
-			question:
-				'Place the selector types where they win or lose by specificity. Element, class, attribute, and ID belong to one of these groups.',
-			items: [
-				{ id: 'element', text: 'Element: `p`' },
-				{ id: 'attribute', text: 'Attribute: `[lang]`' },
-				{ id: 'class', text: 'Class: `.card`' },
-				{ id: 'id', text: 'ID: `#main`' }
+		'last-wins': mcq({
+			title: 'Recap on the full cascade',
+			question: "As a consequence of the cascade, does the last declaration always win?",
+			options: [
+				{ id: 'yes', text: 'Yes', correct: false },
+				{ id: 'no', text: 'No', correct: true }
 			],
-			targets: [
-				{ id: 'element-specificity', label: 'Loses to every other selector type' },
-				{ id: 'class-attribute-specificity', label: 'Wins over elements, loses to IDs' },
-				{ id: 'id-specificity', label: 'Wins over every other selector type' }
-			],
-			answerKey: {
-				element: 'element-specificity',
-				attribute: 'class-attribute-specificity',
-				class: 'class-attribute-specificity',
-				id: 'id-specificity'
-			},
-			feedback:
-				'Specificity decides which selector overpowers another. An ID overpowers a class or attribute, and a class or attribute overpowers an element. The element selector loses here, while the ID selector wins.\n\nIf two selectors have the same specificity, the one that appears later in the CSS wins. That is why source order matters at equal specificity.\n\nA class and an attribute selector have the same specificity level.\n\n```css\np { color: gray; }        /* element */\n.card { color: blue; }    /* class */\n[lang] { color: green; }  /* attribute */\n#main { color: red; }     /* ID */\n```\n\nAn element with `id=\"main\"`, `class=\"card\"`, and `lang=\"en\"` will be red.'
+			feedback: [
+				'Order matters only when two declarations for the same property have already tied on everything above it: same importance, same origin, same specificity.',
+				'In CSS, the resolution order for a given property on a given element is essentially:',
+				'1. **Importance** (see below)',
+				'2. **Origin** (author, user, or user-agent)',
+				'3. **Specificity** (ID, class, attribute, element)',
+				'4. **Source order** (later declarations override earlier ones if all above are equal)',
+				'You can also think of the cascade in terms of overpowering: Specificity overpowers source order. Origin overpowers specificity. Importance overpowers everything else.'
+			]
 		}),
 		'inheritance-inline-examples': mcq({
 			title: 'Inheritance 1',
 			question: [
-				'Which text color is inherited or overridden in each example?',
+				'Select all matching text colors for the paragraph elements in each code block.',
 				'**1:**\n```html\n<div style="color: red\">\n  <p>This text is a paragraph.</p>\n</div>\n```',
 				'**2:**\n```html\n<div>\n  <p style=\"color: blue\">This text is a paragraph.</p>\n</div>\n```',
-				'**3:**\n```html\n<div style=\"color: red\">\n  <p style=\"color: green\">This text is a paragraph.</p>\n</div>\n```',
-				'Choose the matching result for the paragraph text in all three examples.'
+				'**3:**\n```html\n<div style=\"color: red\">\n  <p style=\"color: green\">This text is a paragraph.</p>\n</div>\n```'
 			],
 			options: [
 				{
@@ -137,18 +189,22 @@ export const specificityInheritanceCascadeSection: CourseSectionDefinition = {
 			],
 			feedback: [
 				'Inheritance means that some styles on a parent element are passed to child elements. Here, the `<p>` inside the red `<div>` inherits red unless it has its own color.',
-				'The paragraph’s own inline style has priority over the inherited value. Thus, the first example is red, the second is blue, and the third is green.',
-				'Code 2 has no styled parent here, so its blue color comes directly from the paragraph.'
+				'The paragraph’s own inline style has priority over the inherited value. Thus, the first example is red, the second is blue, and the third is green.'
 			]
 		}),
 		'inheritance-opacity-card': mcq({
-			title: 'Inheritance 2: Cards and contrast',
+			title: 'Debugging exercise',
 			question: [
 				'Open this code in the [MDN Playground](https://developer.mozilla.org/en-US/play). What goes wrong, and how would you fix the second card?',
-				'```html\n<html lang="en">\n<head>\n<style>\n.container {\n  display: flex;\n  flex-wrap: wrap;\n  column-gap: 20px;\n  row-gap: 20px;\n}\n.card {\n  background-color: rgb(0,0,255);\n  padding: 20px;\n  border-radius: 8px;\n  min-width: 300px;\n\n  h2 {\n    color: black;\n  }\n\n  p {\n    color: black;\n    font-size: 14px;\n  }\n}\n.card--second {\n  opacity: 0.2;\n}\n</style>\n</head>\n<body>\n  <div class="container">\n    <div class="card card--first\">\n      <h2>First Card</h2>\n      <p>This text lacks contrast to its background</p>\n    </div>\n    <div class="card card--second">\n      <h2>Second Card</h2>\n      <p>Well, this is not what I wanted...</p>\n    </div>\n  </div>\n</body>\n</html>\n```',
+				'```html\n<html lang="en">\n<head>\n<style>\n.container {\n  display: flex;\n  flex-wrap: wrap;\n  column-gap: 20px;\n  row-gap: 20px;\n}\n.card {\n  background-color: rgb(0,0,255);\n  padding: 20px;\n  border-radius: 8px;\n  min-width: 300px;\n\n  h2 {\n    color: black;\n  }\n\n  p {\n    color: black;\n    font-size: 14px;\n  }\n}\n.card--second {\n  opacity: 0.2;\n}\n</style>\n</head>\n<body>\n  <div class="container">\n    <div class="card card--first\">\n      <h2>First Card</h2>\n      <p>This text lacks contrast to its background.</p>\n    </div>\n    <div class="card card--second">\n      <h2>Second Card</h2>\n      <p>Well, this is not what I wanted...</p>\n    </div>\n  </div>\n</body>\n</html>\n```',
 				'Select all statements that are true.'
 			],
 			options: [
+				{
+					id: 'inheritance-problem',
+					text: 'The heading and paragraph inside the second card inherit the card\’s opacity.',
+					correct: false
+				},
 				{
 					id: 'background-first-card',
 					text: '`background-color` is only applied to the first card, so it must be added to `.card--second` too.',
@@ -156,7 +212,7 @@ export const specificityInheritanceCascadeSection: CourseSectionDefinition = {
 				},
 				{
 					id: 'opacity-children',
-					text: '`opacity: 0.2` makes the whole card—including its text—transparent.',
+					text: '`opacity: 0.2` makes the whole card transparent, including its text.',
 					correct: true
 				},
 				{
@@ -171,9 +227,9 @@ export const specificityInheritanceCascadeSection: CourseSectionDefinition = {
 				}
 			],
 			feedback: [
-				'This is a typical mistake: `.card` already gives both cards a blue background, but `opacity: 0.2` accidentally affects the whole second card, including its text.',
-				'Unfortunately, there is no separate `background-opacity` property. Set transparency directly on the color with `rgba()`, for example `.card--second { background-color: rgba(0, 0, 255, 0.2); }`.',
-				'This changes only the background’s transparency while keeping the headings and paragraphs fully opaque.'
+				'This is a typical mistake with opacity, however it\'s not an inheritance problem. Otherwise, if you inspect the code in the DevTools, `opacity` would show up as an inherited property on the text elements. The fact that it does only show up on the card itself indicates that the issue must be resolved on the card\'s level.',
+				'The real problem is that `opacity: 0.2` affects the entire element, not just its background. Unfortunately, there is no separate `background-opacity` property.',
+				'Instead, set transparency directly on the color with `rgba()`, for example `.card--second { background-color: rgba(0, 0, 255, 0.2); }`. This changes only the background color\’s transparency while keeping the headings and paragraphs fully opaque.'
 			]
 		})
 	}

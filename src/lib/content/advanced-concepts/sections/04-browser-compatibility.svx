@@ -1,0 +1,20 @@
+<script>
+	import ExerciseBridge from '#lib/components/ExerciseBridge.svelte';
+</script>
+
+<ExerciseBridge title="Next up:" size="wide">
+
+# Browser Compatibility
+
+It is good practice to be compatible with all major browsers like Firefox and Chrome. If you also need to support older browsers, use [Caniuse.com](https://caniuse.com) to check browser compatibility.
+
+This is important not only for HTML elements and CSS features but also for image formats:
+
+- [HTML elements](https://caniuse.com/mdn-html_elements_form)
+- [CSS properties](https://caniuse.com/mdn-css_properties_row-gap)
+- [CSS media queries](https://caniuse.com/prefers-reduced-motion)
+- [JPEG XL image format](https://caniuse.com/jpegxl)
+
+You may also encounter vendor prefixes, such as `-webkit-` or `-moz-`, in older browser-specific CSS.
+
+</ExerciseBridge>

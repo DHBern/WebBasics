@@ -8,7 +8,12 @@ import {
 } from '../src/lib/content/course.ts';
 import { bonusQuestionIds } from '../src/lib/content/course-flow.ts';
 import { answerStorageKey } from '../src/lib/storage-keys.ts';
-import { renderInline, renderMarkdown } from '../src/lib/content/markdown.ts';
+import {
+	renderInline,
+	renderMarkdown,
+	renderMixedInline,
+	renderCodeBlock
+} from '../src/lib/content/markdown.ts';
 import { compile } from 'mdsvex';
 import markdownLinks from '../src/lib/content/markdown-links.js';
 import { analyzeSubmissions } from '../src/lib/content/analysis.ts';
@@ -27,6 +32,24 @@ function codeText(html) {
 		.replaceAll('&gt;', '>')
 		.replaceAll('&amp;', '&');
 }
+test('mixed inline text highlights only backtick-delimited code', () => {
+	const html = renderMixedInline('Element: `p`');
+	assert.match(html, /^Element: /);
+	assert.equal((html.match(/<code\b/g) ?? []).length, 1);
+	assert.match(html, /<code class="language-css">p<\/code>/);
+});
+test('code blocks explicitly highlight HTML and CSS languages', () => {
+	const html = renderCodeBlock('<section><p>Text</p></section>', 'html');
+	assert.match(html, /<pre class="language-html">/);
+	assert.match(html, /<code class="language-html">/);
+	assert.match(html, /token tag/);
+
+	const css = renderCodeBlock('section { padding: 1rem; }', 'css');
+	assert.match(css, /<pre class="language-css">/);
+	assert.match(css, /<code class="language-css">/);
+	assert.match(css, /token selector/);
+	assert.match(css, /token property/);
+});
 test('Markdown links open a new tab in block and inline exercise text', () => {
 	for (const render of [renderMarkdown, renderInline]) {
 		for (const destination of ['https://example.com/', '/courses/html/comments/', '#details']) {
@@ -124,6 +147,32 @@ test('all exercise definitions normalize their runtime fields', () => {
 	assert.equal(sort.type, 'sort');
 	assert.equal(dragAndDrop.type, 'drag-n-drop');
 });
+test('specificity dropzones accept multiple selector items', () => {
+	const question = getQuestion('selector-specificity');
+	assert.equal(question?.type, 'drag-n-drop');
+	if (question?.type !== 'drag-n-drop') return;
+	assert.equal(question.targets.every((target) => target.acceptMultiple), true);
+});
+test('image sizing strategies match six descriptions to code examples', () => {
+	const question = getQuestion('image-sizing-strategies');
+	assert.equal(question?.type, 'drag-n-drop');
+	if (question?.type !== 'drag-n-drop') return;
+	assert.equal(question.items.length, 6);
+	assert.equal(
+		question.items.find((item) => item.id === 'fluid-auto')?.text,
+		"Scales the image down to fit its container while the height follows the file's own proportions. No ratio needs to be known in advance, which makes this the default choice for ordinary content images."
+	);
+	assert.equal(question.targets.length, 6);
+	assert.equal(Object.keys(question.answerKey).length, 6);
+	assert.equal(question.codeExamples?.['fluid-auto-target']?.includes('height: auto'), true);
+	assert.equal(question.codeExamples?.['cover-target']?.includes('object-fit: cover'), true);
+	assert.equal(question.codeExamples?.['contain-target']?.includes('object-fit: contain'), true);
+	assert.equal(question.codeExamples?.['fill-target']?.includes('object-fit: fill'), true);
+	assert.equal(
+		question.codeExamples?.['background-ratio-target']?.includes('background-size: cover'),
+		true
+	);
+});
 test('basic syntax examples use Markdown descriptions without becoming bonus IDs', () => {
 	for (const [id, codeBlocks] of [
 		['img-void-element', 1],
@@ -199,6 +248,99 @@ test('comment visibility links to a standalone input with the edited Markdown bo
 		options: [{ id: 'a', text: 'A', correct: true }]
 	});
 	assert.equal(ordinary.id, 'other');
+});
+test('block-only MCQs retain their content blocks', () => {
+	const exercise = normalizeQuestion('block-only', {
+		type: 'multiple-choice',
+		title: 'Block-only question',
+		blocks: [
+			{
+				type: 'markdown',
+				text: 'Choose an answer.'
+			}
+		],
+		options: [{ id: 'a', text: 'A', correct: true }]
+	});
+	assert.equal(exercise.description, undefined);
+	assert.deepEqual(exercise.blocks, [
+		{
+			type: 'markdown',
+			text: ['Choose an answer.']
+		}
+	]);
+});
+test('markdown blocks retain multi-row text arrays', () => {
+	const exercise = normalizeQuestion('multirow-block', {
+		type: 'multiple-choice',
+		title: 'Multi-row block',
+		question: 'Question text.',
+		blocks: [
+			{
+				type: 'markdown',
+				text: ['First row.', '```html\n<p>Second row</p>\n```']
+			}
+		],
+		options: [{ id: 'a', text: 'A', correct: true }]
+	});
+	assert.deepEqual(exercise.description, ['Question text.']);
+	assert.deepEqual(exercise.blocks, [
+		{
+			type: 'markdown',
+			text: ['First row.', '```html\n<p>Second row</p>\n```']
+		}
+	]);
+});
+test('every exercise type accepts block-only content', () => {
+	const blocks = [
+		{
+			type: 'markdown',
+			text: 'Shared block content.'
+		}
+	];
+	const definitions = [
+		{
+			type: 'multiple-choice',
+			title: 'MCQ',
+			blocks,
+			options: [{ id: 'a', text: 'A', correct: true }]
+		},
+		{
+			type: 'input',
+			title: 'Input',
+			blocks,
+			fields: [{ id: 'answer', label: 'Answer' }]
+		},
+		{
+			type: 'drag-n-drop',
+			title: 'Drag and drop',
+			blocks,
+			items: [{ id: 'item', text: 'Item' }],
+			targets: [{ id: 'target', label: 'Target' }],
+			answerKey: { item: 'target' }
+		},
+		{
+			type: 'sort',
+			title: 'Sort',
+			blocks,
+			items: [{ id: 'item', text: 'Item' }],
+			targets: [{ id: 'target', label: 'Target' }],
+			answerKey: { item: 'target' }
+		}
+	];
+	for (const [index, definition] of definitions.entries()) {
+		const exercise = normalizeQuestion(`block-only-${index}`, definition);
+		assert.deepEqual(exercise.blocks, [
+			{
+				type: 'markdown',
+				text: ['Shared block content.']
+			}
+		]);
+		if (exercise.type === 'drag-n-drop' || exercise.type === 'sort') {
+			assert.equal(exercise.instructions, undefined);
+		} else {
+			assert.equal(exercise.description, undefined);
+		}
+	}
 });
 test('all exercise types preserve Markdown bodies, feedback and linked bonuses', () => {
 	const blocks = ['First paragraph.', '```html\n<p>Code</p>\n```', 'Last paragraph.'];

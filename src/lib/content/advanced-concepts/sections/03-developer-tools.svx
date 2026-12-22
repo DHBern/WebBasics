@@ -1,0 +1,19 @@
+<script>
+	import ExerciseBridge from '#lib/components/ExerciseBridge.svelte';
+</script>
+
+<ExerciseBridge title="Next up:" size="wide">
+
+# Developer Tools
+
+Developer Tools exist in all major browsers. Here we focus on Firefox:
+
+- Video Dev Tools 1: [Debugging](https://www.youtube.com/watch?v=2awepiNoaZI)
+- Video Dev-Tools 2: [3 Dev-Tools Features](https://www.youtube.com/watch?v=N6aMLUZ-v3w)
+- Video Dev-Tools 3: [Keep Track of Changes](https://www.youtube.com/watch?v=vlsSesdhn84)
+
+> **Further Reading:**
+> - [MDN Documentation on Dev-Tools](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools#how_to_open_the_devtools_in_your_browser)
+> - [MDN Documentation on Debugging CSS](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Debugging_CSS)
+
+</ExerciseBridge>

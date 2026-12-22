@@ -46,8 +46,8 @@
 			status = '';
 		}}></textarea>
 	<p class="mt-2 text-xs text-slate-600">
-		Bugs, suggestions, and comments on difficulty are welcome. Please do not include personal
-		information. Save an empty comment to remove a previously saved one.
+		Saved comments stay in this browser and are included in your JSON export. You can edit them at
+		any time. Save an empty comment to remove a previously saved one.
 	</p>
 	<button type="submit" class="button-secondary mt-3"
 		>{saved ? 'Save changes' : 'Save comment'}</button

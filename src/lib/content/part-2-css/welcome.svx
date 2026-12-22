@@ -10,14 +10,9 @@
 <ul>
 	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'css', section: 'basic-syntax-and-placement' })}/`}>Basic Syntax and Placement</a></li>
 	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'css', section: 'selectors-and-combinators' })}/`}>Selectors and Combinators</a></li>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'css', section: 'specificity-inheritance-cascade' })}/`}>Handling Conflicts: Specificity, Inheritance and Cascade</a></li>
+	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'css', section: 'specificity-inheritance-cascade' })}/`}>Handling Conflicts: the Cascade</a></li>
 	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'css', section: 'values-and-units' })}/`}>Values and units</a></li>
 	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'css', section: 'box-model' })}/`}>Box Model</a></li>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'css', section: 'images' })}/`}>Images</a></li>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'css', section: 'text' })}/`}>Text</a></li>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'css', section: 'advanced-flow' })}/`}>Advanced Concepts: Flow</a></li>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'css', section: 'advanced-grid-and-flexbox' })}/`}>Advanced Concepts: Grid and Flexbox</a></li>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'css', section: 'advanced-pseudo-objects' })}/`}>Advanced Concepts: Pseudo-Objects</a></li>
 </ul>
 
 ## Exercises
@@ -28,7 +23,7 @@ The sections build from CSS basics to layout and more advanced concepts. Exercis
 
 ## Help improve this course
 
-We welcome bug reports and any other comments, including whether an exercise felt too easy or too difficult. Your feedback helps us improve the course for next year's students.
+We welcome bug reports and any other comments, including whether an exercise felt too easy or too difficult. Your feedback helps us improve the course for future students.
 
 Use the round **!** button at the bottom right of any exercise, or the comment field at the end of each section. Both are optional. Save your comment to keep it in this browser; you can edit it later, and the latest saved version is included in your JSON export. Comments are not sent immediately.
 

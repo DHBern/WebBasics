@@ -6,9 +6,7 @@ export const prerender = true;
 
 export const entries: EntryGenerator = () =>
 	courses.flatMap((course) =>
-		course.id === 'html' || course.id === 'css'
-			? course.sections.map((section) => ({ course: course.id, section: section.id }))
-			: []
+		course.sections.map((section) => ({ course: course.id, section: section.id }))
 	);
 
 export const load: PageLoad = ({ params }) => {

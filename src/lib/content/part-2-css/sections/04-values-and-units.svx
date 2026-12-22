@@ -5,31 +5,31 @@
 
 <ExerciseBridge title="Next up:" size="wide">
 
-# Values and units
+# Properties, values and units
 
-Next, compare absolute and relative units and see how CSS values describe visual properties.
-
-</ExerciseBridge>
-
-<ExerciseBridge title="CSS units" size="wide">
-
-CSS values have units when a property needs a length or percentage. Different units are useful for print, text, the surrounding container, or the viewport.
+In this section you learn how to use basics properties and their values and units to style elements like text. Also we'll cover some shorthands that help you group properties together.
 
 </ExerciseBridge>
 
 <ExerciseCard question="css-unit-matching" targetWidth="wide" />
 
-<ExerciseBridge title="CSS colors" size="wide">
+<ExerciseCard question="css-colors" />
 
-Color is one CSS value with several notations. These names and numbers describe the same idea: choose a color, and optionally choose how transparent it is.
+<ExerciseBridge title="Color Pickers">
+
+There exist many nice websites that help you select color that match each other. For example, check out the palette generator on [coolors.co](https://coolors.co).
 
 </ExerciseBridge>
 
-<ExerciseCard question="css-colors" />
+<ExerciseCard question="text-spacing" />
 
-<ExerciseBridge title="Combined values" size="wide">
+<ExerciseCard question="image-sizing" />
 
-Some declarations use shorthand: they combine several related values into one concise declaration.
+<ExerciseCard question="image-sizing-strategies" targetWidth="wide" />
+
+<ExerciseBridge title="Shorthands" size="wide">
+
+Some declarations provide shorthands that combine several related values into one concise declaration. Here, we cover two of the most common shorthands.
 
 </ExerciseBridge>
 
@@ -37,10 +37,3 @@ Some declarations use shorthand: they combine several related values into one co
 
 <ExerciseCard question="padding-shorthand" />
 
-<ExerciseBridge title="Padding and margin" size="wide">
-
-Before sizing and spacing layouts, remember whether a space belongs inside an element or outside it.
-
-</ExerciseBridge>
-
-<ExerciseCard question="padding-margin-choice" />

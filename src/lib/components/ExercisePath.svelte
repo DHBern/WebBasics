@@ -150,7 +150,6 @@
 	<div bind:this={content} class="exercise-path-content prose max-w-none">
 		{@render children()}
 		<ExerciseBridge title={navigationTitle}>
-			<p>Continue when you are ready.</p>
 			<div class="bridge-navigation">{@render navigation()}</div>
 		</ExerciseBridge>
 	</div>

@@ -66,7 +66,9 @@ function serializeQuestionAnswer(
 		...base,
 		description: Array.isArray(question.instructions)
 			? question.instructions
-			: [question.instructions],
+			: question.instructions
+				? [question.instructions]
+				: [],
 		response: { placements },
 		correctResponse: { placements: question.answerKey },
 		targets: question.targets,

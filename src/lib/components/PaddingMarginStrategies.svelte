@@ -1,10 +1,15 @@
+<script lang="ts">
+	import { renderCodeBlock } from '#lib/content/markdown.js';
+</script>
+
 <div class="not-prose">
-	<p>In practice you always have to choose between different spacing strategies. Often the question comes down to whether to use padding or margin for spacing. Which spacing strategy do you think is the clearest in this multi-paragraph layout?</p>
-	<pre class="mt-3 overflow-x-auto rounded-lg bg-slate-900 p-4 text-sm text-slate-50"><code>{`<section>
+	<div class="padding-margin-code">
+		{@html renderCodeBlock(`<section>
   <p>First paragraph</p>
   <p>Second paragraph</p>
   <p>Third paragraph</p>
-</section>`}</code></pre>
+</section>`, 'html')}
+	</div>
 	<p class="mt-3">In the visualisations padding is shown in <strong>purple</strong> and margin in <strong>yellow</strong>.</p>
 	<div class="mt-3 grid grid-cols-1 gap-3 min-[1100px]:grid-cols-3" aria-label="Three padding and margin strategies">
 		<div class="min-w-0">
@@ -21,7 +26,8 @@
 					</div>
 				</div>
 			</div>
-			<pre class="mt-3 overflow-x-auto rounded-lg bg-slate-900 p-4 text-sm text-slate-50"><code>{`section {
+			<div class="padding-margin-code">
+				{@html renderCodeBlock(`section {
   padding: 2rem 3rem;
   margin-block: 1rem;
 }
@@ -32,7 +38,8 @@ section p {
 
 section p + p {
   margin-top: 1rem;
-}`}</code></pre>
+}`, 'css')}
+			</div>
 		</div>
 		<div class="min-w-0">
 			<div class="mb-2 font-bold">Strategy 2</div>
@@ -49,14 +56,16 @@ section p + p {
 					</div>
 				</div>
 			</div>
-			<pre class="mt-3 overflow-x-auto rounded-lg bg-slate-900 p-4 text-sm text-slate-50"><code>{`section {
+			<div class="padding-margin-code">
+				{@html renderCodeBlock(`section {
   padding: 1rem 3rem;
   margin-block: 1rem;
 }
 
 section p {
   margin: 1rem 0rem;
-}`}</code></pre>
+}`, 'css')}
+			</div>
 		</div>
 		<div class="min-w-0">
 			<div class="mb-2 font-bold">Strategy 3</div>
@@ -81,7 +90,8 @@ section p {
 					</div>
 				</div>
 			</div>
-			<pre class="mt-3 overflow-x-auto rounded-lg bg-slate-900 p-4 text-sm text-slate-50"><code>{`section {
+			<div class="padding-margin-code">
+				{@html renderCodeBlock(`section {
   padding: 2rem 3rem;
   margin-block: 1rem;
 }
@@ -97,7 +107,8 @@ section p:first-child {
 
 section p:last-child {
   padding-bottom: 0;
-}`}</code></pre>
+}`, 'css')}
+			</div>
 		</div>
 	</div>
 </div>

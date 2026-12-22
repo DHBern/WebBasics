@@ -1,0 +1,11 @@
+<script>
+	import ExerciseBridge from '#lib/components/ExerciseBridge.svelte';
+</script>
+
+<ExerciseBridge title="Next up:" size="wide">
+
+# Advanced CSS Selectors
+
+Learn and practise selectors such as `>`, `+`, `:nth-child()`, `:not()` and more. [CSS Diner](https://flukeout.github.io/) is useful for practice, starting at the higher levels.
+
+</ExerciseBridge>

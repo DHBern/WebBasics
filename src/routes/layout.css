@@ -219,7 +219,23 @@ a {
 	padding: 0.45rem 0.65rem;
 	color: #334155;
 	font-size: 0.875rem;
+	text-align: left;
 	cursor: grab;
+}
+
+.drag-label {
+	display: block;
+	max-width: none;
+	overflow: visible;
+	text-overflow: clip;
+	white-space: normal;
+}
+
+#dnd-action-dragged-el .drag-label {
+	max-width: none;
+	overflow: visible;
+	text-overflow: clip;
+	white-space: normal;
 }
 
 .sort-chip code {
@@ -234,6 +250,21 @@ a {
 #dnd-action-dragged-el,
 #dnd-action-dragged-el code {
 	opacity: 1 !important;
+}
+
+#dnd-action-dragged-el {
+	height: auto !important;
+	min-height: 3.25rem;
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	overflow: visible;
+	padding: 0.65rem 0.85rem;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	word-break: normal;
+	line-height: 1.35;
+	transition: none !important;
 }
 
 #dnd-action-dragged-el code {
@@ -492,6 +523,25 @@ a {
 	overflow-wrap: anywhere;
 }
 
+.selector-html-code pre {
+	overflow-x: auto;
+	margin: 0.75rem 0 0;
+	border-radius: 0.75rem;
+	background: #0f172a;
+	padding: 1rem;
+	color: #f8fafc;
+	font-size: 0.78rem;
+}
+
+.selector-html-code pre:first-child {
+	margin-top: 0;
+}
+
+.selector-html-code pre code {
+	background: transparent;
+	color: inherit;
+}
+
 .selector-html-dropzone {
 	min-width: 0;
 }
@@ -532,6 +582,45 @@ a {
 	overflow: auto;
 	margin: 0.75rem 0 0;
 	font-size: 0.78rem;
+}
+
+.padding-margin-code {
+	margin-top: 0.75rem;
+}
+
+.padding-margin-code pre {
+	overflow-x: auto;
+	margin: 0;
+	border-radius: 0.5rem;
+	background: #0f172a;
+	padding: 1rem;
+	color: #f8fafc;
+	font-size: 0.875rem;
+}
+
+.padding-margin-code pre code {
+	background: transparent;
+	color: inherit;
+}
+
+.padding-margin-code .token.tag,
+.padding-margin-code .token.selector {
+	color: #fb7185;
+}
+
+.padding-margin-code .token.attr-name,
+.padding-margin-code .token.property {
+	color: #c4b5fd;
+}
+
+.padding-margin-code .token.attr-value,
+.padding-margin-code .token.string {
+	color: #6ee7b7;
+}
+
+.padding-margin-code .token.punctuation,
+.padding-margin-code .token.operator {
+	color: #cbd5e1;
 }
 
 

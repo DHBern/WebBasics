@@ -29,7 +29,7 @@ It is a deliberate choice that some of the following exercise questions go beyon
 
 ## Help improve this course
 
-We welcome bug reports and any other comments, including whether an exercise felt too easy or too difficult. Your feedback helps us improve the course for next year's students.
+We welcome bug reports and any other comments, including whether an exercise felt too easy or too difficult. Your feedback helps us improve the course for future students.
 
 Use the round **!** button at the bottom right of any exercise, or the comment field at the end of each section. Both are optional. Save your comment to keep it in this browser; you can edit it later, and the latest saved version is included in your JSON export. Comments are not sent immediately.
 

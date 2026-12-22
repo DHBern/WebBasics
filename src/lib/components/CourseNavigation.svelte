@@ -10,7 +10,7 @@
 	let {
 		activeCourse = 'html',
 		activeSection = ''
-	}: { activeCourse?: 'html' | 'css'; activeSection?: string } = $props();
+	}: { activeCourse?: 'html' | 'css' | 'advanced-concepts'; activeSection?: string } = $props();
 	let navigationOpen = $state(false);
 	let navigationCollapsed = $state(false);
 	const debug = createDebugMode();

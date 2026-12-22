@@ -6,7 +6,7 @@ export const basicSyntaxAndPlacementSection: CourseSectionDefinition = {
 	title: 'Basic Syntax and Placement',
 	questions: {
 		'placement': dragAndDrop({
-			title: 'Placing CSS in HTML //!OK',
+			title: 'Placing CSS in HTML',
 			question: 'CSS can be placed in different ways within an HTML document: inline, internal, and external. Match the three code examples with their placement types.',
 			items: [
 				{ id: 'inline', text: 'Inline styling' },
@@ -71,7 +71,7 @@ h1 {
 		}),
 
 		'basic-syntax': dragAndDrop({
-			title: 'Basic Syntax //!TODO',
+			title: 'Basic Syntax',
 			question: 'CSS consists of a selector, atttributes and values. In newer versions of CSS selectors can be nested.',
 			items: [
 				{ id: 'selector', text: 'selector' },

@@ -1,4 +1,5 @@
 import type {
+	ContentBlock,
 	CourseSection,
 	CourseSectionDefinition,
 	DragAndDropQuestion,
@@ -54,12 +55,24 @@ function descriptionBlocks(question: string | string[] | undefined): string[] | 
 	return typeof question === 'string' ? [question] : question;
 }
 
+function normalizeBlocks(blocks: ContentBlock[] | undefined): ContentBlock[] | undefined {
+	if (blocks === undefined) return undefined;
+	return blocks.map((block) =>
+		block.type === 'markdown'
+			? {
+					type: 'markdown',
+					text: typeof block.text === 'string' ? [block.text] : block.text
+				}
+			: block
+	);
+}
+
 export function normalizeQuestion(slug: string, definition: QuestionDefinition): Question {
 	const base = {
 		id: slug,
 		prompt: titleText(definition.title),
 		feedback: definition.feedback,
-		...(definition.blocks ? { blocks: definition.blocks } : {})
+		...(definition.blocks ? { blocks: normalizeBlocks(definition.blocks) } : {})
 	};
 
 	if (definition.type === 'multiple-choice') {
@@ -84,7 +97,9 @@ export function normalizeQuestion(slug: string, definition: QuestionDefinition):
 		const question: DragAndDropQuestion = {
 			...base,
 			type: 'drag-n-drop',
-			instructions: definition.question,
+			...(definition.question !== undefined
+				? { instructions: descriptionBlocks(definition.question) }
+				: {}),
 			items: definition.items,
 			targets: definition.targets,
 			answerKey: definition.answerKey,
@@ -95,7 +110,9 @@ export function normalizeQuestion(slug: string, definition: QuestionDefinition):
 	const question: SortQuestion = {
 		...base,
 		type: 'sort',
-		instructions: definition.question,
+		...(definition.question !== undefined
+			? { instructions: descriptionBlocks(definition.question) }
+			: {}),
 		items: definition.items,
 		targets: definition.targets,
 		answerKey: definition.answerKey

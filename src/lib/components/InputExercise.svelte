@@ -90,14 +90,16 @@
 			}
 		}}
 	/>
-	{#if question.description?.length}
+	{#if question.description?.length || question.blocks?.length}
 		<div class="exercise-description prose max-w-none">
+			{#if question.description?.length}
+				{#each question.description as block}
+					{@html renderMarkdown(block)}
+				{/each}
+			{/if}
 			{#if question.blocks?.length}
 				<ContentBlockRenderer blocks={question.blocks} />
 			{/if}
-			{#each question.description as block}
-				{@html renderMarkdown(block)}
-			{/each}
 		</div>
 	{/if}
 	<ExerciseChangeAlert {changed} />

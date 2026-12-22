@@ -1,0 +1,11 @@
+<script>
+	import ExerciseBridge from '#lib/components/ExerciseBridge.svelte';
+</script>
+
+<ExerciseBridge title="Next up:" size="wide">
+
+# Static Websites
+
+A static website is served as fixed HTML, CSS and JavaScript files. It does not require an application server to generate each page at request time, although hosting and build tools may still be used to prepare or publish the files.
+
+</ExerciseBridge>

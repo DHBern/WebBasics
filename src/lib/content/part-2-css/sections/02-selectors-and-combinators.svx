@@ -27,7 +27,8 @@ To strengthen your selecting-skills, let's play a game!
 
 There are many more, nice things about data-attributes worth knowing. For example:
 
-- Without the `data-`prefix you get invalid HTML
+- With data-attributes you can store any custom data on HTML elements. This includes entire data objects, as long as they are [stringified](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify).
+- Without the `data-`prefix you get invalid HTML.
 - With `[data-intro-type*="editor"]` you can select for substrings.
 - When you later learn Javascript, you can access data-attributes with `el.dataset.introType`.
 
@@ -37,7 +38,7 @@ If you want to learn more, check out the [documentation on MDN](https://develope
 
 <ExerciseBridge title="Reading recommendation" size="wide">
 
-The material on [https://css-tricks.com](https://css-tricks.com) is extremely useful in general and very well written. Even (or especially!) if you find yourself mostly vibe-coding most of your CSS, you should probably read some of their content.
+The material on [https://css-tricks.com](https://css-tricks.com) is extremely useful in general and very well written. Even (or even more so) if you find yourself vibe-coding most of your CSS, you should probably read some of their content.
 
 </ExerciseBridge>
 

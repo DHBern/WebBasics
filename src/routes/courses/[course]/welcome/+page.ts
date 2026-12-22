@@ -6,7 +6,6 @@ export const prerender = true;
 
 export const entries: EntryGenerator = () =>
 	courses
-		.filter((course) => course.id === 'html' || course.id === 'css')
 		.map((course) => ({ course: course.id }));
 
 export const load: PageLoad = ({ params }) => {

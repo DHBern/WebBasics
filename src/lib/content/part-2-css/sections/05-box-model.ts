@@ -6,7 +6,7 @@ export const boxModelSection: CourseSectionDefinition = {
 	title: 'Box Model',
 	questions: {
 		'box-model-layers': sort({
-			title: 'Order the box-model layers //!OK',
+			title: 'Order the box-model layers',
 			question:
 				'The CSS box model has four main areas. Place them in the correct order from the inside of an element to the outside.',
 			items: [
@@ -73,7 +73,10 @@ export const boxModelSection: CourseSectionDefinition = {
 		}),
 		'padding-margin-choice': mcq({
 			title: 'Padding or margin?',
-			question: '',
+			question: [
+				'In practice you always have to choose between different spacing strategies. Often the question comes down to whether to use padding or margin for spacing.',
+				'Which spacing strategy do you think is the clearest in this multi-paragraph layout?'
+			],
 			blocks: [
 				{
 					type: 'component',
