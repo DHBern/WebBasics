@@ -9,15 +9,15 @@
 
 # Lists and Tables
 
-Some information is easier to understand as a group of items or a grid of related values. Lists and tables give these relationships an explicit structure.
+Styling lists and tables could be a course on its own. Here, we just cover the basics, so you know what HTML elements to reach out to.
 
 </ExerciseBridge>
 
 <ExerciseCard question="list-table-elements" />
 
-<ExerciseBridge title="Further reading:" size="wide">
+<ExerciseBridge title="Further Reading:" size="wide">
 
-## Further reading:
+## Further Reading:
 
 - [Learning Ressources on Lists](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Lists) by MDN.
 - [Learning Ressources on Tables](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics) by MDN.

@@ -33,7 +33,7 @@ export const linksSection: CourseSectionDefinition = {
 				},
 				{
 					id: 'heading-anchor',
-					text: '4: Anchor tag around a heading',
+					text: '4: Anchor tag inside a heading',
 					correct: true
 				},
 				{
@@ -42,8 +42,10 @@ export const linksSection: CourseSectionDefinition = {
 					correct: true
 				}
 			],
-			feedback:
-				'All five examples are valid. Wrapping an image in a link is common for a [logo that links to the homepage](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links#image_links).'
+			feedback: [
+				'All five examples are valid HTML.',
+				'Wrapping an image in a link is common for a [logo that links to the homepage](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links#image_links).'
+			]
 		}),
 		'link-target-blank': mcq({
 			title: 'Link targets',

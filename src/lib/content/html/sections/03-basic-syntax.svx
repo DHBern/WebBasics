@@ -55,9 +55,9 @@ The next exercise is very similar. This time there's only one element-type &mdas
 
 <ExerciseCard question="html-indentation" />
 
-<ExerciseBridge title="Further reading" size="wide">
+<ExerciseBridge title="Further Reading" size="wide">
 
-## Further reading
+## Further Reading
 
 - [List of all HTML-Elements](https://www.w3schools.com/tags/ref_byfunc.asp) by W3Schools.
 - [List of all Attributes](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax#attributes) by MDN.

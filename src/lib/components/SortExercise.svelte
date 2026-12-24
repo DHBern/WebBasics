@@ -94,15 +94,25 @@
 			dragging = false;
 			return;
 		}
+		if (info.trigger === TRIGGERS.DROPPED_OUTSIDE_OF_ANY) {
+			if (zone === 'order') {
+				orderedItems = orderBeforeDrag;
+			} else if (zone === 'invalid') {
+				invalidItems = invalidItems.filter((item) => item.id !== info.id);
+				poolItems = initialItems.filter(
+					(item) =>
+						!orderedItems.some((ordered) => ordered.id === item.id) &&
+						!invalidItems.some((invalid) => invalid.id === item.id)
+				);
+			} else {
+				poolItems = items.filter((item) => item.id !== info.id);
+			}
+			dragging = false;
+			return;
+		}
 		if (zone === 'order') orderedItems = items;
 		else if (zone === 'invalid') invalidItems = items;
 		else poolItems = items;
-		if (info.trigger === TRIGGERS.DROPPED_OUTSIDE_OF_ANY) {
-			orderedItems = orderedItems.filter((item) => item.id !== info.id);
-			invalidItems = invalidItems.filter((item) => item.id !== info.id);
-			const poolIds = new Set([...poolItems.map((item) => item.id), info.id]);
-			poolItems = initialItems.filter((item) => poolIds.has(item.id));
-		}
 		dragging = info.source === SOURCES.KEYBOARD;
 	}
 

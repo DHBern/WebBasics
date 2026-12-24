@@ -1102,13 +1102,24 @@ a {
 	font-size: 1.05rem;
 }
 
+.prose blockquote,
+.prose cite {
+	margin: 0.5rem 1.25rem 0;
+	font-style: italic;
+}
+.prose blockquote::before {
+	content: '“';
+}
+.prose blockquote::after {
+	content: '”';
+}
+
 .prose p,
 .prose ul,
 .prose ol,
-.prose blockquote,
 .prose pre,
 .prose table {
-	margin: 0;
+	margin-top: 16px;
 }
 
 .prose p + p,

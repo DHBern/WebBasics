@@ -40,10 +40,13 @@ It is not always straight forward what element is the right choice for your webs
 - For humans, with their different needs and interests.
 - And for machines, be it screen readers, printers, web crawlers, search engines, ...
 
-**Your core take-away should be:**
-<q>HTML tags must be used for their semantic value, not their appearance. It's always possible to totally change the look and feel of a given tag using CSS so, when using HTML, take the time to focus on the meaning rather than the appearance.</q>
+**This should be your take-away:**
+<blockquote>HTML tags must be used for their semantic value, not their appearance. It's always possible to totally change the look and feel of a given tag using CSS so, when using HTML, take the time to focus on the meaning rather than the appearance.</blockquote>
 
-[&mdash; MDN Guide on HTML](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Cheatsheet)
+<cite>
+
+[MDN Guide on HTML](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Cheatsheet)
+</cite>
 
 </ExerciseBridge>
 

@@ -33,9 +33,9 @@ Using `<main>` gives assistive technologies a clear way to identify the primary 
 
 </ExerciseBridge>
 
-<ExerciseBridge title="Further reading", size="wide">
+<ExerciseBridge title="Further Reading", size="wide">
 
-## Further reading
+## Further Reading
 
 - MDN Learning module: ["How to plan a basic website structure"](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents)
 - MDN Learning module: ["What's in the head? Web page metadata"](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata)

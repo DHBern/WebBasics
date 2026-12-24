@@ -9,15 +9,15 @@
 
 # Links and Anchors
 
-Links connect sources and places within a page. The `<a>` element turns part of your content into a hyperlink readers can follow.
+Links connect sources and places within a page. The `<a>` element turns text into a hyperlink readers can follow.
 
 </ExerciseBridge>
 
-<ExerciseBridge title="Why Anchor?" size="wide">
+<ExerciseBridge title="Why the name Anchor?" size="wide">
 
-## Why Anchor?
+## Why the name *Anchor*?
 
-The term **anchor** specifically refers to the `<a>` element's ability to mark a precise location in a webpage that can be jumped to, like bookmarking a spot within the same document. This is related with the `#`-fragment as part of the URL in an earlier exercise.
+The term *anchor* specifically refers to the `<a>` element's ability to mark a precise location in a webpage that can be jumped to, like bookmarking a spot within the same document. This is related with the `#`-fragment in the URL, which we touched upon in the first section of this course.
 
 Learn more about anchors and fragments in the [MDN Leraning Center](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links#document_fragments), since you will use this in the _Mini project_.
 
@@ -66,9 +66,9 @@ Unfortunately, buttons are often misused as anchors, and it's important to know 
 
 <ExerciseCard question="buttons-vs-anchors" />
 
-<ExerciseBridge title="Further reading">
+<ExerciseBridge title="Further Reading">
 
-## Further reading
+## Further Reading
 
 - [Creating links](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links) by MDN
 

@@ -3,10 +3,10 @@ import { dragAndDrop, sort } from '../../exercise-normalization.ts';
 
 export const formattingTextSection: CourseSectionDefinition = {
 	id: 'formatting-text',
-	title: 'Formatting Text (Headings, paragraphs, strong, emphasis)',
+	title: 'Formatting Text',
 	questions: {
 		'heading-order': sort({
-			title: 'Sort the headings from smallest to largest.',
+			title: 'Headings',
 			question: 'Reorder the valid headings and move invalid elements into the discard area.',
 			items: [
 				{ id: 'h0', text: '<h0>' },
@@ -45,29 +45,30 @@ export const formattingTextSection: CourseSectionDefinition = {
 		'text-elements': dragAndDrop({
 			title: 'Elements for textual mark-up',
 			question: [
-				'Match each element with its meaning. Focus on what it communicates, not just how the browser displays it.'
+				'There are **many** HTML elements for formatting text and you don\'t need to memorize all of them. Still, it is important that you know they exist and what they mean; this is what this exercise is about.',
+				'Match each element with its meaning. **Focus on what it communicates, not just how the browser displays it.**'
 			],
 			items: [
-				{ id: 'p', text: '<p>' },
-				{ id: 'strong', text: '<strong>' },
-				{ id: 'em', text: '<em>' },
-				{ id: 'b', text: '<b>' },
-				{ id: 'i', text: '<i>' },
-				{ id: 'br', text: '<br>' },
-				{ id: 'hr', text: '<hr>' },
-				{ id: 'q', text: '<q>' },
-				{ id: 'blockquote', text: '<blockquote>' },
-				{ id: 'cite', text: '<cite>' },
-				{ id: 'pre', text: '<pre>' },
-				{ id: 'span', text: '<span>' },
-				{ id: 'mark', text: '<mark>' },
-				{ id: 'small', text: '<small>' },
-				{ id: 'sub', text: '<sub>' },
-				{ id: 'sup', text: '<sup>' },
-				{ id: 'abbr', text: '<abbr>' },
-				{ id: 'code', text: '<code>' },
-				{ id: 'del', text: '<del>' },
-				{ id: 'ins', text: '<ins>' }
+				{ id: 'p', text: '`<p>`' },
+				{ id: 'strong', text: '`<strong>`' },
+				{ id: 'em', text: '`<em>`' },
+				{ id: 'b', text: '`<b>`' },
+				{ id: 'i', text: '`<i>`' },
+				{ id: 'br', text: '`<br>`' },
+				{ id: 'hr', text: '`<hr>`' },
+				{ id: 'q', text: '`<q>`' },
+				{ id: 'blockquote', text: '`<blockquote>`' },
+				{ id: 'cite', text: '`<cite>`' },
+				{ id: 'pre', text: '`<pre>`' },
+				{ id: 'span', text: '`<span>`' },
+				{ id: 'mark', text: '`<mark>`' },
+				{ id: 'small', text: '`<small>`' },
+				{ id: 'sub', text: '`<sub>`' },
+				{ id: 'sup', text: '`<sup>`' },
+				{ id: 'abbr', text: '`<abbr>`' },
+				{ id: 'code', text: '`<code>`' },
+				{ id: 'del', text: '`<del>`' },
+				{ id: 'ins', text: '`<ins>`' }
 			],
 			targets: [
 				{ id: 'p', label: 'A paragraph' },
@@ -119,31 +120,31 @@ export const formattingTextSection: CourseSectionDefinition = {
 				'**Attention and alternate voices.** `<b>` draws attention without adding importance, for example to a keyword in a summary. `<i>` marks text set apart by convention or voice, such as a technical term, a taxonomic name, or a thought. Neither is merely a request for a font style, eventhough their naming hints that they once were created for formatting, and later repurposed.',
 				'**Paragraphs and breaks.** `<p>` groups a paragraph. `<br>` breaks a line within text, useful for verse or an address; do not pile up line breaks to create paragraph margins. `<hr>` marks a thematic break, often displayed as a horizontal line. Both `<br>` and `<hr>` are void elements, so they have no closing tags.',
 				'**Quotations and sources.** `<q>` marks a short inline quotation; browsers normally supply quotation marks. `<blockquote>` marks a quotation in a separate block, often indented. `<cite>` identifies the title of a work, not the name of its author. The optional `cite` *attribute* on `<q>` or `<blockquote>` can hold a source URL, but does not create a visible reference.',
-				'**Preserving text and showing code.** `<pre>` preserves spaces and line breaks, useful when spacing matters in a transcription. `<code>` identifies computer code; combine `<pre><code>…</code></pre>` for a code block. To display literal HTML tags, escape angle brackets as `&lt;` and `&gt;` rather than letting the browser interpret them as elements.',
-				'**Abbreviations and titles.** `<abbr>` marks an abbreviation; `title` can supply its expansion. Explain unfamiliar abbreviations in the visible text too, since a hover hint is not accessible to everyone.',
+				'**Preserving text and showing code.** `<pre>` preserves spaces and line breaks, useful when spacing matters in a transcription. `<code>` identifies computer code; combine `<pre><code>…</code></pre>` for a code block. To display literal HTML tags, escape angle brackets as `&lt;` and `&gt;`, which prevents the browser from interpreting them as elements.',
+				'**Abbreviations and titles.** `<abbr>` marks an abbreviation; the element takes an argument `title` which can supply its expansion, which is shown as a hover hint. Explain unfamiliar abbreviations in the visible text too, since tooltips are not accessible to everyone.',
 				'**Raised or lowered text.** `<sub>` and `<sup>` represent conventional subscripts and superscripts, such as H₂O and x², rather than arbitrary visual positioning.',
 				'**Annotations.** `<mark>` highlights text relevant to the current context, such as a search match. `<small>` marks side comments or small print.',
 				'**Document changes.** `<del>` marks a deletion and `<ins>` an insertion. They can help communicate an editorial correction, often shown with a strike-through and an underline. For scholarly transcriptions, explain your editorial conventions: HTML alone does not distinguish every kind of correction or uncertainty.'
 			]
 		}),
 		'block-inline-elements': dragAndDrop({
-			title: 'Block and inline Elements',
+			title: 'Block and Inline Elements',
 			question: ['Place each element in its usual display category: block or inline.'],
 			items: [
-				{ id: 'p', text: '<p>' },
-				{ id: 'h1', text: '<h1>' },
-				{ id: 'h4', text: '<h4>' },
-				{ id: 'strong', text: '<strong>' },
-				{ id: 'em', text: '<em>' },
-				{ id: 'b', text: '<b>' },
-				{ id: 'i', text: '<i>' },
-				{ id: 'q', text: '<q>' },
-				{ id: 'blockquote', text: '<blockquote>' },
-				{ id: 'span', text: '<span>' },
-				{ id: 'div', text: '<div>' },
-				{ id: 'a', text: '<a>' },
-				{ id: 'img', text: '<img>' },
-				{ id: 'main', text: '<main>' }
+				{ id: 'p', text: '`<p>`' },
+				{ id: 'h1', text: '`<h1>`' },
+				{ id: 'h4', text: '`<h4>`' },
+				{ id: 'strong', text: '`<strong>`' },
+				{ id: 'em', text: '`<em>`' },
+				{ id: 'b', text: '`<b>`' },
+				{ id: 'i', text: '`<i>`' },
+				{ id: 'q', text: '`<q>`' },
+				{ id: 'blockquote', text: '`<blockquote>`' },
+				{ id: 'span', text: '`<span>`' },
+				{ id: 'div', text: '`<div>`' },
+				{ id: 'a', text: '`<a>`' },
+				{ id: 'img', text: '`<img>`' },
+				{ id: 'main', text: '`<main>`' }
 			],
 			targets: [
 				{ id: 'block', label: 'Block' },
