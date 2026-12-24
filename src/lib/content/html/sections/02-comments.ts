@@ -15,8 +15,8 @@ export const commentsSection: CourseSectionDefinition = {
 					correct: true
 				},
 				{
-					id: 'multiline-html-comment',
-					text: '`<!-- A multiline comment -->`',
+					id: 'html-comment-after-text',
+					text: '`<p>Text</p> <!-- A comment -->`',
 					correct: true
 				},
 				{

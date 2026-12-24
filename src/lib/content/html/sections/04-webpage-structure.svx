@@ -4,6 +4,7 @@
 </script>
 
 <ExerciseBridge title="Next up:" size="wide">
+
 ## Next up:
 
 # Webpage Structure
@@ -17,6 +18,7 @@ Explore how these parts form a complete document.
 <ExerciseCard question="head-header-nav" />
 
 <ExerciseBridge title="And now...">
+
 ## And now...
 
  Let's build a full page!
@@ -26,6 +28,7 @@ Explore how these parts form a complete document.
 <ExerciseCard question="body-element-tree" targetWidth="short" />
 
 <ExerciseBridge title="Further reading", size="wide">
+
 ## Further reading
 
 - ["How to plan a basic website structure"](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents) by MDN.

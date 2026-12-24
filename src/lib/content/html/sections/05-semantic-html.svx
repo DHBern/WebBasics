@@ -4,6 +4,7 @@
 </script>
 
 <ExerciseBridge title="Next up:" size="wide">
+
 ## Next up:
 
 # Semantic HTML
@@ -22,7 +23,8 @@ In the previous section on the basic webpage structure we already got a glimpse 
 
 
 <ExerciseBridge title="It's about accessibility" size="wide">
-## It&#x27;s about accessibility
+
+## It's about accessibility
 
 Consider, what a website communicates even without its visual styling. After all, semantic HTML is an important **key element for making a website accessible**. 
 
@@ -33,6 +35,7 @@ Consider, what a website communicates even without its visual styling. After all
 
 
 <ExerciseBridge title="How Mozilla puts it:" size="wide">
+
 ## How Mozilla puts it:
 
 <q>HTML tags must be used for their semantic value, not their appearance. It's always possible to totally change the look and feel of a given tag using CSS so, when using HTML, take the time to focus on the meaning rather than the appearance.</q> 
@@ -43,6 +46,7 @@ Consider, what a website communicates even without its visual styling. After all
 
 
 <ExerciseBridge title="This is a core take away. Please memorise!">
+
 ## This is a core take away. Please memorise!
 
 But now, let's turn to visual styling once again. If you carefully read the feedbacks above, you should already know the answer.
@@ -55,6 +59,7 @@ But now, let's turn to visual styling once again. If you carefully read the feed
 
 
 <ExerciseBridge title="DH Focus: Semantic Dates and Times", size="wide">
+
 ## DH Focus: Semantic Dates and Times
 
 With semantic markup you can go really deep. Highly relevant, especially for DH related matters, is how to mark up dates and times.
@@ -66,6 +71,7 @@ Imagine you want to publish a heterogenous dataset where dates and times occur i
 
 
 <ExerciseBridge title="Further Reading", size="wide">
+
 ## Further Reading
 
 - [MDN on Semantic HTML](https://developer.mozilla.org/en-US/curriculum/core/semantic-html/)

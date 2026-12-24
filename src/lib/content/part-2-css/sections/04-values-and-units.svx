@@ -4,6 +4,7 @@
 </script>
 
 <ExerciseBridge title="Next up:" size="wide">
+
 ## Next up:
 
 # Properties, values and units
@@ -17,6 +18,7 @@ In this section you learn how to use basics properties and their values and unit
 <ExerciseCard question="css-colors" />
 
 <ExerciseBridge title="Color Pickers">
+
 ## Color Pickers
 
 There exist many nice websites that help you select color that match each other. For example, check out the palette generator on [coolors.co](https://coolors.co).
@@ -30,6 +32,7 @@ There exist many nice websites that help you select color that match each other.
 <ExerciseCard question="image-sizing-strategies" targetWidth="wide" />
 
 <ExerciseBridge title="Shorthands" size="wide">
+
 ## Shorthands
 
 Some declarations provide shorthands that combine several related values into one concise declaration. Here, we cover two of the most common shorthands.

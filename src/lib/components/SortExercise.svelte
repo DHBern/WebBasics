@@ -325,7 +325,7 @@
 		<p class="mt-3 text-sm text-rose-800" role="alert">{submitError}</p>
 	{/if}
 </section>
-{#if saved && (question.feedback || bonusId)}
+{#if firstAttempt && (question.feedback || bonusId)}
 	<ExerciseFeedback feedback={question.feedback} id={question.id} {bonusId}>
 		{#if question.id === 'box-model-layers'}
 			<figure

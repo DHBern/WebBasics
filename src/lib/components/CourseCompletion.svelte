@@ -136,7 +136,7 @@
 </script>
 
 <ExerciseBridge title="Course completion" size="wide" noReporting showInToc={false}>
-	## Course completion
+	<h2>Course completion</h2>
 	{#if courseId === 'html'}
 		{#if answered}
 			<p>You've completed all exercises. Download your answers JSON and upload it on Ilias.</p>
@@ -160,7 +160,6 @@
 			<p class="font-bold text-[#c2410c]">
 				To finish the course, you must first solve all exercises.
 			</p>
-			<p>Once you have completed them, return here to reset or review your progress.</p>
 			<button
 				class="button-secondary mt-3"
 				disabled={downloadingComments}
@@ -175,7 +174,7 @@
 </ExerciseBridge>
 
 <ExerciseBridge title="Reset course data" noReporting showInToc={false}>
-	## Reset course data
+	<h2>Reset course data</h2>
 	<p>If you want to start over, you can reset exercises or comments separately for this course.</p>
 	<div class="flex flex-wrap gap-2">
 		<button class="button-secondary" onclick={resetExercises}>Reset exercises</button>

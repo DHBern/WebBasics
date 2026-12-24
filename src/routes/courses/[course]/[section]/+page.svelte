@@ -67,7 +67,11 @@
 			{:else}
 				<ExercisePath
 					navigation={sectionNavigation}
-					navigationTitle={nextSection ? 'Next section' : 'Course end'}
+					navigationTitle={nextSection
+						? nextSection.id === 'course-completion'
+							? 'Continue to course completion'
+							: 'Continue when you are ready'
+						: 'Course end'}
 				>
 					<Content />
 					<SectionReport
@@ -82,13 +86,15 @@
 
 {#snippet sectionNavigation()}
 	{#if nextSection}
-		<p>Continue when you are ready.</p>
 		<a
-			class="button-primary"
+			class="mt-4 button-primary"
 			href={`${resolve('/courses/[course]/[section]', {
 				course: data.course.id,
 				section: nextSection.id
-			})}/${debug.query}`}>Next section →</a
+			})}/${debug.query}`}
+		>
+			{nextSection.id === 'course-completion' ? 'Course completion →' : 'Next section →'}
+		</a
 		>
 	{:else if data.course.id === 'html'}
 			<p>Course completion options are available in the final section.</p>

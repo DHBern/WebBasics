@@ -4,7 +4,8 @@
 </script>
 
 <ExerciseBridge title="Let's start with..." size="wide">
-## Let&#x27;s start with...
+
+## Let's start with...
 
 # URLs
 
@@ -14,9 +15,9 @@ Web addresses appear before the browser sees any HTML. This is why we start with
 
 <ExerciseCard question="url-parts" />
 
-<ExerciseBridge title="There is more!" showInToc={false}>
+<ExerciseBridge title="" showInToc={false}>
 
-## There's more parts!
+## These are not all parts, yet!
 
 </ExerciseBridge>
 

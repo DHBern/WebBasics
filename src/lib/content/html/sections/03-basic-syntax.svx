@@ -4,6 +4,7 @@
 </script>
 
 <ExerciseBridge title="Next up:" size="wide">
+
 ## Next up:
 
 # Basic Syntax
@@ -17,6 +18,7 @@ Start by identifying the parts of an element, then explore how elements fit toge
 <ExerciseCard question="html-parts" />
 
 <ExerciseBridge title="With these basics in mind...">
+
 ## With these basics in mind...
 
     Let's do some debugging!
@@ -26,6 +28,7 @@ Start by identifying the parts of an element, then explore how elements fit toge
 <ExerciseCard question="img-void-element" />
 
 <ExerciseBridge title="Nesting elements">
+
 ## Nesting elements
 
     Elements can also contain other elements. But you have to be careful, since not every element can be a child or parent of any other element.
@@ -37,6 +40,7 @@ Start by identifying the parts of an element, then explore how elements fit toge
 <ExerciseCard question="overlapping-tags" />
 
 <ExerciseBridge title="Another trap is ahead!">
+
 ## Another trap is ahead!
 
 The next one is very similar. But this time we have **only one element-type**&mdash;but twice in a row.
@@ -46,6 +50,7 @@ The next one is very similar. But this time we have **only one element-type**&md
 <ExerciseCard question="overlapping-marks" bonusId="overlapping-marks-bonus" />
 
 <ExerciseBridge title="Readable code">
+
 ## Readable code
 
     Finally, consider how formatting helps people read HTML.
@@ -55,6 +60,7 @@ The next one is very similar. But this time we have **only one element-type**&md
 <ExerciseCard question="html-indentation" />
 
 <ExerciseBridge title="Further reading" size="wide">
+
 ## Further reading
 
 - [List of all HTML-Elements](https://www.w3schools.com/tags/ref_byfunc.asp) by W3Schools.

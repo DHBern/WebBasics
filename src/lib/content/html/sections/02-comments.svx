@@ -4,13 +4,12 @@
 </script>
 
 <ExerciseBridge title="Next up:" size="wide">
+
 ## Next up:
 
 # Comments
 
-HTML files can contain notes that do not appear as page content. Comments help people explain code or leave reminders for later.
-
-Explore how comments are written and who can still read them.
+HTML files can contain notes that do not appear as page content. Comments help developers document their code or leave reminders for later.
 
 </ExerciseBridge>
 

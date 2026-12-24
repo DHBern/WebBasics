@@ -99,8 +99,9 @@ export const urlStructureSection: CourseSectionDefinition = {
 				'date-filter': 'query-date-filter',
 				'search-type': 'query-search-type'
 			},
-			feedback:
-				'Each query parameter is a name/value pair. `q=Digital%20Humanities` uses the name `q` for the search term, whose value decodes to “Digital Humanities.” `df=d` uses `df` to request results from the past day. `ia=web` selects web results. The `?` starts the query string, `=` separates a name from its value, and `&` separates one parameter pair from the next. These are URL query parameters, not HTML attributes.'
+			feedback: [
+				'Each query parameter is a name/value pair. `q=Digital%20Humanities` encodes the search term, `df=d` requests results from the past day and `ia=web` selects web results.'
+			]
 		}),
 		'url-encoding': dragAndDrop({
 			title: 'URL Encodings.',
@@ -128,8 +129,10 @@ export const urlStructureSection: CourseSectionDefinition = {
 				'encoded-ampersand': 'decoded-ampersand',
 				'encoded-equals': 'decoded-equals'
 			},
-			feedback:
-				'In `Digital%20Humanities`, `%20` decodes to a space, producing “Digital Humanities.” Other useful examples are `%2F` for `/`, `%3F` for `?`, `%26` for `&`, and `%3D` for `=`. These percent-encoded forms represent a byte using `%` followed by two hexadecimal digits. Encoding reserved characters inside a value keeps them from being mistaken for URL separators: for example, `&` separates query parameters and `=` separates each name from its value.'
+			feedback: [
+				'The five strings decode as follows: `%2F` as `/`, `%3F` as `?`, `%26` as `&`, `%3D` as `=` and `%20` as a space. ',
+				'Encoding reserved characters inside a value keeps them from being mistaken for URL separators: for example, `&` separates query parameters and `=` separates each name from its value.'
+			]
 		})
 	}
 };

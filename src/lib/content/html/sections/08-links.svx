@@ -4,6 +4,7 @@
 </script>
 
 <ExerciseBridge title="Next up:" size="wide">
+
 ## Next up:
 
 # Links and Anchors
@@ -13,6 +14,7 @@ Links connect sources and places within a page. The `<a>` element turns part of 
 </ExerciseBridge>
 
 <ExerciseBridge title="Why Anchor?" size="wide">
+
 ## Why Anchor?
 
 The term **anchor** specifically refers to the `<a>` element's ability to mark a precise location in a webpage that can be jumped to, like bookmarking a spot within the same document. This is related with the `#`-fragment as part of the URL in an earlier exercise.
@@ -24,7 +26,8 @@ Learn more about anchors and fragments in the [MDN Leraning Center](https://deve
 <ExerciseCard question="nesting-anchors" />
 
 <ExerciseBridge title="Now, let's follow a link!">
-## Now, let&#x27;s follow a link!
+
+## Now, let's follow a link!
 
 But first some theory: Check out the [target attribute for anchors](https://www.w3schools.com/tags/att_a_target.asp).
 
@@ -33,6 +36,7 @@ But first some theory: Check out the [target attribute for anchors](https://www.
 <ExerciseCard question="link-target-blank" />
 
 <ExerciseBridge title="Pause!">
+
 ## Pause!
 
 How was this again with this title attribute?
@@ -45,6 +49,7 @@ bonusId="meaningful-link-bonus"
 />
 
 <ExerciseBridge title="Anchors vs. Buttons" size="wide">
+
 ## Anchors vs. Buttons
 
 There is an important distinction to make between anchors (`<a>`) and buttons (`<button>`): Anchors should be used for _navigation_ whereas buttons are intended for _actions_, like e.g. opening an accordion or submitting a form.
@@ -62,6 +67,7 @@ Unfortunately, buttons are often misused as anchors, and it's important to know 
 <ExerciseCard question="buttons-vs-anchors" />
 
 <ExerciseBridge title="Further reading">
+
 ## Further reading
 
 - [Creating links](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links) by MDN

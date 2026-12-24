@@ -4,6 +4,7 @@
 </script>
 
 <ExerciseBridge title="Next up:" size="wide">
+
 ## Next up:
 
 # Forms and Buttons
@@ -23,6 +24,7 @@ Forms let users take part: search a collection, enter information, or send a req
 <ExerciseCard question="label-input-association" />
 
 <ExerciseBridge title="Further reading">
+
 ## Further reading
 
 [MDN: Forms and buttons](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_forms)

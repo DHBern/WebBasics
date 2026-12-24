@@ -21,7 +21,8 @@
 	let fieldDraft = $state<Record<string, string>>({});
 	let editing = $state(false);
 	let submitError = $state('');
-	let saved = $derived($progress.answers[storageKey]);
+	let firstAttempt = $derived($progress.answers[storageKey]);
+	let saved = $derived(editing ? undefined : firstAttempt);
 	let changed = $derived($progress.changeNotices.includes(storageKey));
 
 	function edit() {
@@ -70,7 +71,7 @@
 <section
 	id={question.id}
 	class="exercise-card"
-	class:exercise-submitted={Boolean(saved)}
+	class:exercise-submitted={Boolean(firstAttempt)}
 	data-question-id={question.id}
 	aria-labelledby={`${question.id}-prompt`}
 >
@@ -154,6 +155,6 @@
 	{#if submitError}<p class="mt-2 text-sm text-rose-800" role="alert">{submitError}</p>{/if}
 </section>
 
-{#if saved && (question.feedback || bonusId)}
+{#if firstAttempt && (question.feedback || bonusId)}
 	<ExerciseFeedback feedback={question.feedback} id={question.id} {bonusId} />
 {/if}

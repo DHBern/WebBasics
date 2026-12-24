@@ -160,8 +160,8 @@
 	<div bind:this={content} class="exercise-path-content prose max-w-none">
 		{@render children()}
 		{#if navigation}
-			<ExerciseBridge title={navigationTitle ?? 'Continue'} noReporting>
-				## {navigationTitle ?? 'Continue'}
+			<ExerciseBridge title={navigationTitle ?? 'Continue'} noReporting showInToc={false}>
+				<h2>{navigationTitle ?? 'Continue'}</h2>
 				<div class="bridge-navigation">{@render navigation()}</div>
 			</ExerciseBridge>
 		{/if}

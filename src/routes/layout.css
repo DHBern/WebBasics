@@ -266,6 +266,18 @@ a {
 	white-space: pre-wrap;
 }
 
+.answer-code-block {
+	display: block;
+	min-width: 0;
+}
+
+.answer-code-block pre {
+	margin: 0;
+	border-radius: 0.5rem;
+	padding: 0.65rem 0.75rem;
+	white-space: pre;
+}
+
 .answer-correct {
 	border-color: #86efac !important;
 	background: #f0fdf4 !important;
@@ -775,12 +787,12 @@ a {
 .url-drop-slot .sort-target {
 	display: grid;
 	min-height: 2.5rem;
-	width: max-content;
-	align-items: center;
-	justify-content: center;
-	border-color: #94a3b8;
-	background: #f8fafc;
-	padding: 0.15rem;
+}
+
+.exercise-dnd-zone.exercise-dropzone-hover {
+	border-color: #ea580c !important;
+	background: #fff7ed;
+	box-shadow: 0 0 0 3px rgb(234 88 12 / 14%);
 }
 
 .url-drop-slot .exercise-dnd-zone {

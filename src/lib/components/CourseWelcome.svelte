@@ -42,12 +42,12 @@
 </script>
 
 <ExerciseBridge title={courseTitle} size="wide" noReporting>
-## {courseTitle}
+	<h2>{courseTitle}</h2>
 	<p>{courseDescription}</p>
 </ExerciseBridge>
 
 <ExerciseBridge title="Handing in answers" size="wide" noReporting>
-	## Handing in answers
+	<h2>Handing in answers</h2>
 	<p>
 		Your answers are saved in this browser and can be exported when the course is complete.
 	</p>
@@ -61,7 +61,7 @@
 </ExerciseBridge>
 
 <ExerciseBridge title="You'll get Feedback!" size="wide" noReporting>
-	## You'll get Feedback!
+	<h2>You'll get Feedback!</h2>
 	<p>
 		After you submit an exercise a feedback block will pop up with explanations and further material you are expected to learn.
 	</p>
@@ -86,19 +86,20 @@
 {/if}
 
 <ExerciseBridge title="Help improve this course" size="wide" demo>
-	## Help improve this course
-	<p>
-		We welcome bug reports and any other comments, for example if you think an exercise felt too easy or
-		too difficult. Your feedback helps us improve the course for future students.
-	</p>
-	<p>
-		Use the <strong class="inline-grid aspect-square h-7 place-items-center rounded-full border px-1 leading-none">!</strong>
-		button at the bottom of exercise and text blocks or the form at the end of each section. Saved comments stay in the browser and are included in your JSON export.
-	</p>
+	<h2>Help improve this course</h2>
+
+<p>
+	We welcome bug reports and any other comments, for example if you think an exercise felt too easy or
+	too difficult. Your feedback helps us improve the course for future students.
+</p>
+<p>
+	Use the <strong class="inline-grid aspect-square h-7 place-items-center rounded-full border px-1 leading-none">!</strong>
+	button at the bottom of exercise and text blocks or the form at the end of each section. Saved comments stay in the browser and are included in your JSON export.
+</p>
 </ExerciseBridge>
 
 <ExerciseBridge title="Ready?" compact noReporting>
-	## Ready?
+	<h2>Ready?</h2>
 <a
 		class="button-primary"
 		href={`${resolve('/courses/[course]/[section]', {
