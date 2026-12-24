@@ -9,9 +9,18 @@
 
 # Semantic HTML
 
-In short, semantic HTML is all about the **right choice of HTML elements.** 
+In short, semantic HTML is all about the choice of HTML elements.
 
-In the previous section on the basic webpage structure we already got a glimpse of what's possible with semantic HTML (remember the browser's reading mode?). Here, we revise some other important aspects of semantic HTML.
+**Choosing the right semantic HTML elements you...**
+
+- increase the readability of your code,
+- optimise search engine results,
+- allow screen readers to navigate the site,
+- help reading modes to tell content from clutter (see previous section),
+- enhance functionality of web forms,
+- and much more...
+
+Here, we revise just a few important aspects of semantic HTML.
 
 </ExerciseBridge>
 
@@ -22,34 +31,26 @@ In the previous section on the basic webpage structure we already got a glimpse 
 <ExerciseCard question="html-full-of-divs" />
 
 
-<ExerciseBridge title="It's about accessibility" size="wide">
+<ExerciseBridge title="How to choose?" size="wide">
 
-## It's about accessibility
+## So, how should I choose?
 
-Consider, what a website communicates even without its visual styling. After all, semantic HTML is an important **key element for making a website accessible**. 
+It is not always straight forward what element is the right choice for your website. If you are unsure, **consider what a website communicates even *without* its visual styling.** After all, semantic HTML is an important key element for making a website accessible:
 
 - For humans, with their different needs and interests.
 - And for machines, be it screen readers, printers, web crawlers, search engines, ...
 
-</ExerciseBridge>
-
-
-<ExerciseBridge title="How Mozilla puts it:" size="wide">
-
-## How Mozilla puts it:
-
-<q>HTML tags must be used for their semantic value, not their appearance. It's always possible to totally change the look and feel of a given tag using CSS so, when using HTML, take the time to focus on the meaning rather than the appearance.</q> 
+**Your core take-away should be:**
+<q>HTML tags must be used for their semantic value, not their appearance. It's always possible to totally change the look and feel of a given tag using CSS so, when using HTML, take the time to focus on the meaning rather than the appearance.</q>
 
 [&mdash; MDN Guide on HTML](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Cheatsheet)
 
 </ExerciseBridge>
 
 
-<ExerciseBridge title="This is a core take away. Please memorise!">
+<ExerciseBridge title="" showInToc={false}>
 
-## This is a core take away. Please memorise!
-
-But now, let's turn to visual styling once again. If you carefully read the feedbacks above, you should already know the answer.
+Let us return to the visual appearance of websites, once more. If you carefully read the feedbacks above, you should already know the answer.
 
 </ExerciseBridge>
 
@@ -60,11 +61,12 @@ But now, let's turn to visual styling once again. If you carefully read the feed
 
 <ExerciseBridge title="DH Focus: Semantic Dates and Times", size="wide">
 
-## DH Focus: Semantic Dates and Times
+## DH Focus: Editions, Dates and Times
 
-With semantic markup you can go really deep. Highly relevant, especially for DH related matters, is how to mark up dates and times.
+With semantic markup you can go really deep. In Digital Humanities contexts you will soon learn **TEI**, which is another variant of XML heavily used in digital scholarly editions. Its structure is very similar to HTML &mdash; but it's not the same!
 
-Imagine you want to publish a heterogenous dataset where dates and times occur in various formats. [This is](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Advanced_text_features#marking_up_times_and_dates) how you would encode the dates as unambiguous, semantic HTML, while preserving the source formatting in the displayed text.
+Staying in the scope of HTML, you might, however, find yourself in a situation, where your goal is to mark up dates and times. Imagine you want to publish a heterogenous dataset where dates and times occur in various formats. 
+[This is how you would encode the dates as unambiguous semantic HTML](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Advanced_text_features#marking_up_times_and_dates), while preserving the source formatting in the displayed text.
 
 </ExerciseBridge>
 

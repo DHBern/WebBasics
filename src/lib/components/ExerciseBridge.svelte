@@ -110,10 +110,6 @@
 		margin-bottom: 0;
 	}
 
-	.bridge-box :global(h1 + p),
-	.bridge-box :global(h2 + p) {
-		margin-top: 0.75rem;
-	}
 
 	.bridge-box :global(a.button-primary) {
 		display: inline-block;

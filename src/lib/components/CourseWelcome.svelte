@@ -46,17 +46,17 @@
 	<p>{courseDescription}</p>
 </ExerciseBridge>
 
-<ExerciseBridge title="Handing in answers" size="wide" noReporting>
-	<h2>Handing in answers</h2>
+<ExerciseBridge title="Learning by doing" size="wide" noReporting>
+	<h2>Don't worry if you don't know every answer</h2>
 	<p>
-		Your answers are saved in this browser and can be exported when the course is complete.
+		The videos should give you a good basis to answer most exercises.
+		However, some exercises are deliberately designed so that they teach you important concepts. Hence, you do not need to know the answer beforehand. 
+		<strong>Instead, try out what you think is plausible and learn from the feedback.
+		It is completely okay to have wrong answers.</strong>
 	</p>
-	<p>
-		To finish a course, <strong>download the JSON file</strong> with your answers in the Course completion section at the end of this course.
-		Then, <strong>upload it to Ilias.</strong>
-	</p>
-	<p>
-		If you want to start over, in the Course completion section, you can also reset your progress as well as your comments.
+	<p> If your answers are incorrect, you can hit "try again" until you get it right.
+		This feature is there for you to learn.
+		Note, however, that this won't change the answers written to your JSON export, as this will only contain your first answers. <strong>Please don't try to tweak them.</strong> The reason why we store what you answer first is to help us identify common mistakes across the class when preparing the consultation hour.
 	</p>
 </ExerciseBridge>
 
@@ -77,13 +77,28 @@
 {#if feedbackVisible}
 	<ExerciseFeedback
 		id="feedback-demo"
-		feedback="Unless explicitly marked as bonus, all feedback is a mandatory part of the course."
+		feedback="The feedback is the same for everyone, irrespective of your answers. Unless explicitly marked as bonus, all feedback is a **mandatory** part of the course."
 		width={feedbackWidth}
 		marginLeft={feedbackOffset}
 		demo
 		noReporting
 	/>
 {/if}
+
+
+<ExerciseBridge title="Handing in answers" size="wide" noReporting>
+	<h2>Handing in answers</h2>
+	<p>
+		Your answers are saved in this browser and can be exported when the course is complete.
+	</p>
+	<p>
+		To finish a course, <strong>download the JSON file</strong> with your answers in the Course completion section at the end of this course.
+		Then, <strong>upload it to Ilias.</strong>
+	</p>
+	<p>
+		If you want to start over, in the Course completion section, you can also reset your progress as well as your comments.
+	</p>
+</ExerciseBridge>
 
 <ExerciseBridge title="Help improve this course" size="wide" demo>
 	<h2>Help improve this course</h2>
@@ -99,7 +114,7 @@
 </ExerciseBridge>
 
 <ExerciseBridge title="Ready?" compact noReporting>
-	<h2>Ready?</h2>
+	<h2 class="pb-2">Ready?</h2>
 <a
 		class="button-primary"
 		href={`${resolve('/courses/[course]/[section]', {

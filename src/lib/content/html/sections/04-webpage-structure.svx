@@ -9,7 +9,7 @@
 
 # Webpage Structure
 
-An HTML document contains not just content, but structural information for example on the navigation, the main text, or supporting material. The correct choice of HTML elements helps identify semantic meaning, which is the key to accessible websites.
+An HTML document contains not just content, but structural information. For example it tells the browser where to find the main text, navigation elements or supporting material. Here we repeat the basic structural elements that make up almost every website.
 
 </ExerciseBridge>
 
@@ -23,11 +23,21 @@ And now, let's build a full page!
 
 <ExerciseCard question="body-element-tree" targetWidth="short" />
 
+<ExerciseBridge title="Why you should use <main>", size="wide">
+
+## Why you should use `<main>`
+
+Using `<main>` gives assistive technologies a clear way to identify the primary content of a page. For example, this is exactly **the information that drives your browser's reading mode.**
+
+**Try it yourself:** visit this [article by SRF Meteo](https://www.srf.ch/radio-srf-1/sieben-fakten-warum-nebel-hohe-toene-schluckt-und-gespenster-erscheinen-laesst) and toggle on the reading mode of your browser. The navigation elements, and other clutter disappear, leaving only the article, and that's thanks to `<main>`.
+
+</ExerciseBridge>
+
 <ExerciseBridge title="Further reading", size="wide">
 
 ## Further reading
 
-- ["How to plan a basic website structure"](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents) by MDN.
-- ["What's in the head? Web page metadata"](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata) by MDN.
+- MDN Learning module: ["How to plan a basic website structure"](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents)
+- MDN Learning module: ["What's in the head? Web page metadata"](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata)
 
 </ExerciseBridge>

@@ -82,9 +82,7 @@ export const webpageStructureSection: CourseSectionDefinition = {
 			},
 			feedback: [
 				'The `<head>` and its child element `<title>` are not displayed in the page. A `<header>` contains the site navigation; `<main>` contains one or multiple `<article>` elements, each of which can be devided into sections using `<section>`. Related material like cross-references and related links belong inside the `<aside>` or `<footer>` block.',
-				'Note that `<aside>` will not automatically appear visually beside the article. By default it just sits below like any other element in the document flow. Placing it on the side is the job of CSS, not HTML.',
-				'**What semantic elements give you instead is meaning:** screen readers for users with vision impairment can navigate by landmarks, and browser reading modes can tell content from clutter.',
-				"**Try it yourself:** visit this [article by SRF Meteo](https://www.srf.ch/radio-srf-1/sieben-fakten-warum-nebel-hohe-toene-schluckt-und-gespenster-erscheinen-laesst) and toggle on the **Reading mode** of your browser. The ads, navigation, and asides disappear, leaving only the article — and that's thanks to `<main>`."
+				'Note that `<aside>` will not automatically appear visually beside the article. By default it just sits below like any other element in the document flow. Placing it on the side is the job of CSS, not HTML. What semantic elements give you instead is meaning, which we will explore in the next section.'
 			]
 		})
 	}

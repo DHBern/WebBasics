@@ -9,7 +9,7 @@
 
 # Basic Syntax
 
-In HTML content is wrapped in tags, which are described by attributes. Let's identify the basic structure of HTML and learn how elements fit together.
+In HTML content is wrapped in tags, which are described by attributes. Let's repeat the basic structure of HTML and learn how elements fit together.
 
 </ExerciseBridge>
 

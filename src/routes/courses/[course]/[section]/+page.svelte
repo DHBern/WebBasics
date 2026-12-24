@@ -70,7 +70,7 @@
 					navigationTitle={nextSection
 						? nextSection.id === 'course-completion'
 							? 'Continue to course completion'
-							: 'Continue when you are ready'
+							: 'Ready to continue?'
 						: 'Course end'}
 				>
 					<Content />

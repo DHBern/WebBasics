@@ -17,7 +17,7 @@ Web addresses appear before the browser sees any HTML. This is why we start with
 
 <ExerciseBridge title="" showInToc={false}>
 
-## These are not all parts, yet!
+These are not all parts, yet!
 
 </ExerciseBridge>
 
