@@ -1,4 +1,4 @@
-import type { Course, CourseSection, Question } from './types';
+import type { Course, CourseSection, CourseSectionDefinition, Question } from './types';
 import { urlStructureSection } from './html/sections/01-url-structure.ts';
 import { commentsSection } from './html/sections/02-comments.ts';
 import { basicSyntaxSection } from './html/sections/03-basic-syntax.ts';
@@ -39,6 +39,12 @@ export {
 	sort
 } from './exercise-normalization.ts';
 
+export const completionSection: CourseSectionDefinition = {
+	id: 'course-completion',
+	title: 'Course completion',
+	questions: {}
+};
+
 export const htmlSections: CourseSection[] = [
 	normalizeSection(urlStructureSection),
 	normalizeSection(commentsSection),
@@ -50,14 +56,15 @@ export const htmlSections: CourseSection[] = [
 	normalizeSection(linksSection),
 	normalizeSection(imagesSection),
 	normalizeSection(formsButtonsSection),
-	normalizeSection(embeddingsSection)
+	normalizeSection(embeddingsSection),
+	normalizeSection(completionSection)
 ];
 
 export const htmlCourse: Course = {
 	id: 'html',
-	title: 'HTML Questions',
+	title: 'HTML Basics',
 	description:
-		'Review HTML syntax, document and URL structure, comments, semantics, text, lists, links, images, forms, and embedded content.',
+		'In this course you will review the structure and meaning of HTML documents, from URLs and basic syntax through semantics, text, lists, links, images, forms and embedded content.',
 	sections: htmlSections
 };
 
@@ -66,7 +73,8 @@ export const cssSections: CourseSection[] = [
 	normalizeSection(selectorsAndCombinatorsSection),
 	normalizeSection(specificityInheritanceCascadeSection),
 	normalizeSection(valuesAndUnitsSection),
-	normalizeSection(boxModelSection)
+	normalizeSection(boxModelSection),
+	normalizeSection(completionSection)
 ];
 
 export const advancedConceptsSections: CourseSection[] = [
@@ -80,14 +88,16 @@ export const advancedConceptsSections: CourseSection[] = [
 	normalizeSection(frameworksSection),
 	normalizeSection(componentLibrariesSection),
 	normalizeSection(accessibilitySection),
-	normalizeSection(staticWebsitesSection)
+	normalizeSection(staticWebsitesSection),
+	normalizeSection(completionSection)
 ];
+
 
 export const cssCourse: Course = {
 	id: 'css',
-	title: 'CSS Questions',
+	title: 'CSS Basics',
 	description:
-		'Review CSS syntax and placement, selectors, the box model, cascade, values and units, images, typography, positioning, Flexbox and Grid, and pseudo-elements.',
+		'In this course you will review CSS syntax and placement, selectors, cascade and specificity, values and units, and the box model.',
 	sections: cssSections
 };
 
@@ -98,7 +108,7 @@ export const courses: Course[] = [
 		id: 'advanced-concepts',
 		title: 'Advanced Concepts',
 		description:
-			'Explore flow and layout, generated content, browser tools, compatibility, selectors, naming, frameworks, accessibility, and static websites.',
+			'In this course you will explore advanced layout, browser tooling, compatibility, selectors, naming, frameworks, component libraries, accessibility and static websites.',
 		sections: advancedConceptsSections
 	}
 ];

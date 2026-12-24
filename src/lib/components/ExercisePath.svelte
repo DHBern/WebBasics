@@ -9,17 +9,20 @@
 		elements: HTMLElement[];
 		questionId?: string;
 		bridgeBox?: HTMLElement;
+		feedback?: boolean;
 	};
 	type PathLine = { d: string; questionId?: string };
 
 	let {
 		children,
 		navigation,
-		navigationTitle
+		navigationTitle,
+		plain = false
 	}: {
 		children: Snippet;
-		navigation: Snippet;
-		navigationTitle: string;
+		navigation?: Snippet;
+		navigationTitle?: string;
+		plain?: boolean;
 	} = $props();
 	let root: HTMLDivElement;
 	let content: HTMLDivElement;
@@ -45,8 +48,9 @@
 				nodes.push({ elements: [element], questionId: element.dataset.questionId });
 				previousQuestionId = element.dataset.questionId;
 				loose = undefined;
-			} else if (element.matches('.exercise-feedback') && nodes.at(-1)?.questionId) {
-				nodes.at(-1)?.elements.push(element);
+			} else if (element.matches('.exercise-feedback')) {
+				nodes.push({ elements: [element], questionId: previousQuestionId, feedback: true });
+				loose = undefined;
 			} else if (element.matches('.exercise-bridge')) {
 				const bridgeBox = element.querySelector<HTMLElement>('.bridge-box') ?? element;
 				nodes.push({ elements: [element], bridgeBox, questionId: previousQuestionId });
@@ -79,59 +83,65 @@
 		return `M ${x1} ${y1} C ${x1} ${middle}, ${x2} ${middle}, ${x2} ${y2}`;
 	}
 
+	function feedbackCurve(x1: number, y1: number, x2: number, y2: number) {
+		const middle = (y1 + y2) / 2;
+		const xOffset = 12;
+		return `M ${x1} ${y1} C ${x1 + xOffset} ${middle}, ${x2 - xOffset} ${middle}, ${x2} ${y2}`;
+	}
+
 	function updateLines() {
 		const origin = root.getBoundingClientRect();
 		const nodes = pathNodes();
 		lines = nodes.slice(0, -1).map((source, index) => {
 			const target = nodes[index + 1];
+			if (target.feedback) {
+				return { questionId: undefined, d: '' };
+			}
 			const from = bounds(source);
 			const to = bounds(target);
 			const fromRatio = source.bridgeBox ? 0.5 : attachment(source.elements[0], 'bottom');
 			const toRatio = target.bridgeBox ? 0.5 : attachment(target.elements[0], 'top');
 			return {
 				questionId: source.questionId ?? target.questionId,
-				d: curve(
-					from.left + from.width * fromRatio - origin.left,
-					from.bottom - origin.top,
-					to.left + to.width * toRatio - origin.left,
-					to.top - origin.top
-				)
+				d: source.feedback || target.feedback
+					? feedbackCurve(
+							from.left + from.width * fromRatio - origin.left,
+							from.bottom - origin.top,
+							to.left + to.width * toRatio - origin.left,
+							to.top - origin.top
+						)
+					: curve(
+							from.left + from.width * fromRatio - origin.left,
+							from.bottom - origin.top,
+							to.left + to.width * toRatio - origin.left,
+							to.top - origin.top
+						)
 			};
 		});
 	}
 
 	onMount(() => {
 		let frame = 0;
-		const scheduleUpdate = () => {
+		frame = requestAnimationFrame(updateLines);
+		const updateOnFeedbackDemo = () => {
 			cancelAnimationFrame(frame);
 			frame = requestAnimationFrame(updateLines);
 		};
-		const resizeObserver = new ResizeObserver(scheduleUpdate);
-		const observeChildren = () => {
-			resizeObserver.disconnect();
-			resizeObserver.observe(root);
-			for (const element of content.children) resizeObserver.observe(element);
-			for (const box of content.querySelectorAll(':scope > .exercise-bridge .bridge-box')) {
-				resizeObserver.observe(box);
-			}
-			scheduleUpdate();
-		};
-		const mutationObserver = new MutationObserver(observeChildren);
-		mutationObserver.observe(content, { childList: true });
-		window.addEventListener('resize', scheduleUpdate);
-		observeChildren();
-
+		window.addEventListener('exercise-path-update', updateOnFeedbackDemo);
 		return () => {
 			cancelAnimationFrame(frame);
-			resizeObserver.disconnect();
-			mutationObserver.disconnect();
-			window.removeEventListener('resize', scheduleUpdate);
+			window.removeEventListener('exercise-path-update', updateOnFeedbackDemo);
 		};
 	});
 </script>
 
-<div bind:this={root} class="exercise-path">
-	<svg class="exercise-path-lines" width="100%" height="100%" aria-hidden="true">
+<div bind:this={root} class="exercise-path" class:exercise-path-plain={plain}>
+	<svg
+		class="exercise-path-lines"
+		width="100%"
+		height="100%"
+		aria-hidden="true"
+	>
 		{#each lines as line}
 			{@const course = line.questionId ? courseByQuestionId.get(line.questionId) : undefined}
 			{@const answerKey =
@@ -149,8 +159,11 @@
 	</svg>
 	<div bind:this={content} class="exercise-path-content prose max-w-none">
 		{@render children()}
-		<ExerciseBridge title={navigationTitle}>
-			<div class="bridge-navigation">{@render navigation()}</div>
-		</ExerciseBridge>
+		{#if navigation}
+			<ExerciseBridge title={navigationTitle ?? 'Continue'} noReporting>
+				## {navigationTitle ?? 'Continue'}
+				<div class="bridge-navigation">{@render navigation()}</div>
+			</ExerciseBridge>
+		{/if}
 	</div>
 </div>

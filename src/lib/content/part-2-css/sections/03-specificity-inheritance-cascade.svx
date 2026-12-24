@@ -4,6 +4,7 @@
 </script>
 
 <ExerciseBridge title="Next up:" size="wide">
+## Next up:
 
 # Handling Conflicts: the Cascade
 
@@ -16,10 +17,12 @@ When loading a website the browser compares all applicable style declarations in
 <ExerciseCard question="cascading-origin" />
 
 <ExerciseBridge title="You can actually try this out..." />
+## You can actually try this out...
 
 <ExerciseCard question="overpowering-css" />
 
 <ExerciseBridge title="Ok, back to the conflict handling." size="wide">
+## Ok, back to the conflict handling.
 
 Let's return to what happens when multiple styles come from the same origin level, so they tie in the cascade. This is where we have to consider *specificity* of the four selector types.
 
@@ -28,6 +31,7 @@ Let's return to what happens when multiple styles come from the same origin leve
 <ExerciseCard question="selector-specificity" />
 
 <ExerciseBridge title="And the cascade goes on..." size="wide">
+## And the cascade goes on...
 
 What happens if two style definitions have the same specificity? For example, assume two class selectors or a class and an attribute selector. In such a case, we have to consider the order in which the definitions appear in the HTML.
 
@@ -36,6 +40,7 @@ What happens if two style definitions have the same specificity? For example, as
 <ExerciseCard question="cascade-order" targetWidth="wide" />
 
 <ExerciseBridge title="Practical advice" size="wide">
+## Practical advice
 
 When you write your stylesheets, it's advisable to order your rules from least specific to most specific. This helps maintain a predictable cascade and makes it easier to override styles when necessary.
 
@@ -44,6 +49,7 @@ When you write your stylesheets, it's advisable to order your rules from least s
 <ExerciseCard question="last-wins" />
 
 <ExerciseBridge title="An important warning" size="wide">
+## An important warning
 
 Adding `!important` after any declaration (e.g. `color: blue !important`) will overpower any other declarations in your script, including inline style overrides in the DevTools.
 
@@ -52,6 +58,7 @@ Please use this trick only as a last resort, or for debugging. Over-useage of im
 </ExerciseBridge>
 
 <ExerciseBridge title="Inheritance" size="wide">
+## Inheritance
 
 One last thing to discuss is inheritance: certain properties, like color and font-family, pass from an element down to its children, so a color set on `<body>` reaches every paragraph without extra declarations. Likewise, a `<span>` inherits the font-family from it's parent `<p>` element.
 
@@ -64,6 +71,7 @@ Importantly, inheritance is not a competitor in the cascade. It's the fallback t
 
 
 <ExerciseBridge title="Inspecting the cascade" size="wide">
+## Inspecting the cascade
 
 When styling a website it's actually pretty easy to forget about the Cascade &mdash; until something stopps working as expected. This is when you need to understand how to inspect the cascade in the browser's developer tools. In this [video by W3C CSS Working group member Miriam Suzanne (8')](https://www.youtube.com/watch?v=Sp9ZfSvpf7A&list=PLgjjGlfBflIRRWuCXnSTU1-35EcDc5Jwf&index=4) you learn how to do this. 
 
@@ -72,6 +80,7 @@ While not expected, we highly recommend you to learn this skill, as it not only 
 </ExerciseBridge>
 
 <ExerciseBridge title="Time to shine" size="wide">
+## Time to shine
 
 Now, apply all you've learnt to solve this debugging exercise.
 

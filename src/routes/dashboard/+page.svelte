@@ -9,6 +9,7 @@
 
 	type ImportedFile = {
 		name: string;
+		label: string;
 		payload: SubmissionPayload | null;
 		checksum: string;
 		checksumValid: boolean;
@@ -39,6 +40,14 @@
 		return isObject(value) && Object.values(value).every((item) => typeof item === 'string');
 	}
 
+	function uploadLabel(index: number): string {
+		let label = '';
+		for (let value = index + 1; value > 0; value = Math.floor((value - 1) / 26)) {
+			label = String.fromCharCode(65 + ((value - 1) % 26)) + label;
+		}
+		return label;
+	}
+
 	function isQuestionAnswer(value: unknown): value is SubmissionPayload['answers'][number] {
 		if (!isObject(value) || !isObject(value.response) || !isObject(value.correctResponse))
 			return false;
@@ -52,7 +61,9 @@
 				value.type !== 'drag-n-drop' &&
 				value.type !== 'sort' &&
 				value.type !== 'input') ||
-			(value.type === 'input' ? value.isCorrect !== null : typeof value.isCorrect !== 'boolean')
+			(value.type === 'input'
+				? value.isCorrect !== null && typeof value.isCorrect !== 'boolean'
+				: typeof value.isCorrect !== 'boolean')
 		) {
 			return false;
 		}
@@ -123,9 +134,16 @@
 		}
 		if (value.type === 'input') {
 			return (
-				typeof value.response.text === 'string' &&
-				typeof value.response.submittedAt === 'string' &&
-				Number.isFinite(Date.parse(value.response.submittedAt))
+				(value.response.text === undefined || typeof value.response.text === 'string') &&
+				(value.response.textResponses === undefined ||
+					(isObject(value.response.textResponses) &&
+						Object.values(value.response.textResponses).every(
+							(response) => typeof response === 'string'
+						))) &&
+				(value.response.text !== undefined || isObject(value.response.textResponses)) &&
+				(value.response.submittedAt === undefined ||
+					(typeof value.response.submittedAt === 'string' &&
+						Number.isFinite(Date.parse(value.response.submittedAt))))
 			);
 		}
 		return (
@@ -179,6 +197,7 @@
 					if (!isSubmissionFile(parsed)) {
 						added.push({
 							name: file.name,
+							label: '',
 							payload: null,
 							checksum: '',
 							checksumValid: false,
@@ -192,6 +211,7 @@
 					const actual = await sha256(JSON.stringify(parsed.payload));
 					added.push({
 						name: file.name,
+						label: '',
 						payload: parsed.payload,
 						checksum: parsed.checksum.value,
 						checksumValid: actual === parsed.checksum.value.toLowerCase(),
@@ -202,6 +222,7 @@
 				} catch (error) {
 					added.push({
 						name: file.name,
+						label: '',
 						payload: null,
 						checksum: '',
 						checksumValid: false,
@@ -223,7 +244,16 @@
 					seen.add(file.checksum.toLowerCase());
 				}
 			}
-			files = [...files, ...added];
+			const combined = [...files, ...added];
+			let validIndex = 0;
+			for (const imported of combined) {
+				if (imported.payload && imported.checksumValid && !imported.duplicate) {
+					imported.label = uploadLabel(validIndex++);
+				} else {
+					imported.label = '';
+				}
+			}
+			files = combined;
 		} finally {
 			importing = false;
 			input.value = '';
@@ -257,7 +287,9 @@
 			(file.payload?.exerciseComments ?? []).map((comment) => ({
 				...comment,
 				file: file.name,
-				course: file.payload?.courseTitle ?? file.payload?.strandTitle
+				fileLabel: file.label,
+				course: file.payload?.courseTitle ?? file.payload?.strandTitle,
+				courseId: file.payload?.courseId ?? file.payload?.strandId ?? ''
 			}))
 		)
 	);
@@ -266,10 +298,51 @@
 			(file.payload?.sectionComments ?? []).map((comment) => ({
 				...comment,
 				file: file.name,
-				course: file.payload?.courseTitle ?? file.payload?.strandTitle
+				fileLabel: file.label,
+				course: file.payload?.courseTitle ?? file.payload?.strandTitle,
+				courseId: file.payload?.courseId ?? file.payload?.strandId ?? ''
 			}))
 		)
 	);
+
+	let exerciseCommentGroups = $derived.by(() => {
+		const groups = new Map<
+			string,
+			Map<string, (typeof exerciseComments)[number][]>
+		>();
+		for (const comment of exerciseComments) {
+			const courseName = comment.course ?? 'Unknown course';
+			let sections = groups.get(courseName);
+			if (!sections) {
+				sections = new Map();
+				groups.set(courseName, sections);
+			}
+			const sectionName = comment.sectionTitle || 'Unknown section';
+			const comments = sections.get(sectionName) ?? [];
+			comments.push(comment);
+			sections.set(sectionName, comments);
+		}
+		return groups;
+	});
+
+	let sectionCommentGroups = $derived.by(() => {
+		const groups = new Map<string, (typeof sectionComments)[number][]>();
+		for (const comment of sectionComments) {
+			const courseName = comment.course ?? 'Unknown course';
+			const comments = groups.get(courseName) ?? [];
+			comments.push(comment);
+			groups.set(courseName, comments);
+		}
+		return groups;
+	});
+
+	function commentUrl(courseId: string, sectionId: string, targetId: string) {
+		if (!courseId || !sectionId) return '#';
+		return `${resolve('/courses/[course]/[section]', {
+			course: courseId,
+			section: sectionId
+		})}/#${encodeURIComponent(targetId)}`;
+	}
 
 	function currentQuestion(courseId: string, questionId: string) {
 		const item = courses
@@ -370,17 +443,36 @@
 		<section class="mt-8" aria-labelledby="section-comments-title">
 			<h2 id="section-comments-title" class="text-2xl font-bold">Section comments</h2>
 			{#if sectionComments.length}
-				<ul class="mt-3 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white px-4">
-					{#each sectionComments as comment, index (index)}
-						<li class="py-4">
-							<h3 class="font-semibold">{comment.title}</h3>
-							<p class="mt-2 whitespace-pre-wrap break-words">{comment.text}</p>
-							<p class="mt-2 text-xs text-slate-500">
-								{comment.course} · {comment.file} · Updated: {comment.updatedAt} · ID: {comment.targetId}
-							</p>
-						</li>
+				<div class="mt-3 space-y-5">
+					{#each sectionCommentGroups as [courseName, comments]}
+						<section>
+							<h3 class="text-lg font-bold">{courseName}</h3>
+							<ul class="mt-2 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white px-4">
+								{#each comments as comment, index (index)}
+									<li class="py-4">
+										<a
+											class="block"
+											href={commentUrl(comment.courseId, comment.targetId, comment.targetId)}
+											target="_blank"
+											rel="noopener noreferrer"
+										>
+											<div class="flex items-start justify-between gap-4">
+												<div class="min-w-0 flex-1">
+													<h4 class="font-semibold">{comment.title}</h4>
+													<p class="mt-2 whitespace-pre-wrap break-words">{comment.text}</p>
+												</div>
+												<span
+													class="flex-none text-sm font-bold text-slate-700"
+													title={`Updated: ${comment.updatedAt}`}
+												>{comment.fileLabel}</span>
+											</div>
+										</a>
+									</li>
+								{/each}
+							</ul>
+						</section>
 					{/each}
-				</ul>
+				</div>
 			{:else}
 				<p class="mt-3 text-sm text-slate-600">No section comments in the included submissions.</p>
 			{/if}
@@ -389,20 +481,45 @@
 		<section class="mt-8" aria-labelledby="exercise-comments-title">
 			<h2 id="exercise-comments-title" class="text-2xl font-bold">Exercise comments</h2>
 			{#if exerciseComments.length}
-				<ul class="mt-3 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white px-4">
-					{#each exerciseComments as comment, index (index)}
-						<li class="py-4">
-							<div class="prose max-w-none font-semibold">
-								{@html renderDashboardMarkdown(comment.title)}
+				<div class="mt-3 space-y-5">
+					{#each exerciseCommentGroups as [courseName, sections]}
+						<section>
+							<h3 class="text-lg font-bold">{courseName}</h3>
+							<div class="mt-2 space-y-4">
+								{#each sections as [sectionName, comments]}
+									<section>
+										<h4 class="text-sm font-semibold text-slate-700">{sectionName}</h4>
+										<ul class="mt-2 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white px-4">
+											{#each comments as comment, index (index)}
+												<li class="py-4">
+													<a
+														class="block"
+														href={commentUrl(comment.courseId, comment.sectionId, comment.targetId)}
+														target="_blank"
+														rel="noopener noreferrer"
+													>
+														<div class="flex items-start justify-between gap-4">
+															<div class="min-w-0 flex-1">
+																<div class="prose max-w-none font-semibold">
+																	{@html renderDashboardMarkdown(comment.title)}
+																</div>
+																<p class="mt-2 whitespace-pre-wrap break-words">{comment.text}</p>
+															</div>
+															<span
+																class="flex-none text-sm font-bold text-slate-700"
+																title={`Updated: ${comment.updatedAt}`}
+															>{comment.fileLabel}</span>
+														</div>
+													</a>
+												</li>
+											{/each}
+										</ul>
+									</section>
+								{/each}
 							</div>
-							<p class="mt-2 whitespace-pre-wrap break-words">{comment.text}</p>
-							<p class="mt-2 text-xs text-slate-500">
-								{comment.course} · {comment.sectionTitle} · {comment.file} · Updated: {comment.updatedAt}
-								· ID: {comment.targetId} · Revision: {comment.revision}
-							</p>
-						</li>
+						</section>
 					{/each}
-				</ul>
+				</div>
 			{:else}
 				<p class="mt-3 text-sm text-slate-600">No exercise comments in the included submissions.</p>
 			{/if}

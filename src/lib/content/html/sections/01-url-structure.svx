@@ -4,22 +4,21 @@
 </script>
 
 <ExerciseBridge title="Let's start with..." size="wide">
+## Let&#x27;s start with...
 
 # URLs
 
-Web addresses appear before you begin writing HTML: a URL can point to a page and, sometimes, to a more specific place or search context.
-
-This is why we start with URLs and their structure.
-
-</ExerciseBridge>
-
-<ExerciseBridge title="You'll get Feedback!" size="wide">
-
-After you submit an exercise a feedback block will pop up with explanations about the correct answers, as well as further material you are expected to learn. **These feedbacks are an integral part of this course, so please read them carefully!**
+Web addresses appear before the browser sees any HTML. This is why we start with URLs and their structure.
 
 </ExerciseBridge>
 
 <ExerciseCard question="url-parts" />
+
+<ExerciseBridge title="There is more!" showInToc={false}>
+
+## There's more parts!
+
+</ExerciseBridge>
 
 <ExerciseCard question="url-query-params" />
 

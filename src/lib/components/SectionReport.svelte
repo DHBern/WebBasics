@@ -8,7 +8,8 @@
 	let commentKey = $derived(sectionCommentStorageKey(courseId, sectionId));
 </script>
 
-<ExerciseBridge title="Help improve this section" size="wide">
+<ExerciseBridge title="Help improve this section" size="wide" noReporting>
+	## Help improve this section
 	<p>
 		Tell us what you liked most, what you found difficult. Is there something you think we should change?
 	</p>

@@ -60,7 +60,7 @@ function isSubmittedAnswer(value: unknown): value is SubmittedAnswer {
 			value.type === 'sort' ||
 			value.type === 'input') &&
 		(value.type === 'input'
-			? value.isCorrect === null &&
+			? (value.isCorrect === null || typeof value.isCorrect === 'boolean') &&
 				(typeof value.textResponse === 'string' ||
 					(isRecord(value.textResponses) &&
 						Object.values(value.textResponses).every((response) => typeof response === 'string')))
@@ -336,13 +336,72 @@ export function resetProgress() {
 	progressError.set('');
 }
 
-export function saveExerciseComment(questionId: string, text: string) {
+export function resetCourseExercises(courseId: string) {
+	const current = get(progress);
+	const next: SavedProgress = {
+		...current,
+		answers: Object.fromEntries(
+			Object.entries(current.answers).filter(([key]) => !key.startsWith(`${courseId}:`))
+		),
+		changeNotices: current.changeNotices.filter((key) => !key.startsWith(`${courseId}:`))
+	};
+	persist(next);
+	progress.set(next);
+	progressError.set('');
+}
+
+export function resetCourseComments(courseId: string) {
+	const current = get(progress);
+	const next: SavedProgress = {
+		...current,
+		exerciseComments: Object.fromEntries(
+			Object.entries(current.exerciseComments).filter(
+				([key, comment]) =>
+					(comment.courseId ?? (key.startsWith(`${courseId}:`) ? courseId : '')) !== courseId
+			)
+		),
+		sectionComments: Object.fromEntries(
+			Object.entries(current.sectionComments).filter(
+				([key, comment]) =>
+					(comment.courseId ?? (key.startsWith(`${courseId}:`) ? courseId : '')) !== courseId
+			)
+		)
+	};
+	persist(next);
+	progress.set(next);
+	progressError.set('');
+}
+
+export function saveExerciseComment(questionId: string, text: string, targetTitle?: string) {
 	const question = getQuestion(questionId);
 	const section = questionSection(questionId);
 	const course = courseByQuestionId.get(questionId);
-	if (!question || !section) throw new Error('The exercise for this comment could not be found.');
+	if (!question && !targetTitle) {
+		throw new Error('The exercise for this comment could not be found.');
+	}
 	const current = get(progress);
 	const key = course ? exerciseCommentStorageKey(course.id, questionId) : questionId;
+	if (!question || !section) {
+		const next = {
+			...current,
+			exerciseComments: updateComment(
+				current.exerciseComments,
+				{
+					targetId: questionId,
+					title: targetTitle ?? questionId,
+					sectionId: '',
+					sectionTitle: '',
+					revision: '',
+					text,
+					updatedAt: new Date().toISOString()
+				},
+				key
+			)
+		};
+		persist(next);
+		progress.set(next);
+		return;
+	}
 	const next = {
 		...current,
 		exerciseComments: updateComment(

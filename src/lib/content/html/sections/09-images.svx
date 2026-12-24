@@ -4,6 +4,7 @@
 </script>
 
 <ExerciseBridge title="Next up:" size="wide">
+## Next up:
 
 # Images
 
@@ -19,6 +20,7 @@ Images can illustrate an argument or bring a digital collection to life. A brows
 <ExerciseCard question="image-dimensions" />
 
 <ExerciseBridge title="Further reading">
+## Further reading
 
 [MDN: Images](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images) · [Bonus: Audio and video](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_video_and_audio)
 

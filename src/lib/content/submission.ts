@@ -136,3 +136,45 @@ export async function downloadSubmission(courseId = 'html') {
 	link.click();
 	URL.revokeObjectURL(url);
 }
+
+export async function makeCommentsSubmission(courseId = 'html'): Promise<SubmissionFile> {
+	const course = getCourse(courseId);
+	if (!course) throw new Error(`Unknown course "${courseId}".`);
+	const saved = get(progress);
+
+	const exerciseComments = Object.values(saved.exerciseComments).filter(
+		(comment) => comment.courseId === courseId
+	);
+	const sectionComments = Object.values(saved.sectionComments).filter(
+		(comment) => comment.courseId === courseId
+	);
+
+	const payload: SubmissionPayload = {
+		format: 'webbasics-submission',
+		formatVersion: 1,
+		courseId: course.id,
+		courseTitle: course.title,
+		createdAt: new Date().toISOString(),
+		exerciseComments,
+		sectionComments,
+		answers: []
+	};
+
+	const canonicalPayload = JSON.stringify(payload);
+	const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonicalPayload));
+	const checksum = Array.from(new Uint8Array(digest), (byte) =>
+		byte.toString(16).padStart(2, '0')
+	).join('');
+	return { payload, checksum: { algorithm: 'SHA-256', value: checksum } };
+}
+
+export async function downloadCommentsSubmission(courseId = 'html') {
+	const submission = await makeCommentsSubmission(courseId);
+	const blob = new Blob([JSON.stringify(submission, null, 2)], { type: 'application/json' });
+	const url = URL.createObjectURL(blob);
+	const link = document.createElement('a');
+	link.href = url;
+	link.download = `${courseId}-comments-${new Date().toISOString().slice(0, 10)}.json`;
+	link.click();
+	URL.revokeObjectURL(url);
+}

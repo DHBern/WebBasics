@@ -33,6 +33,7 @@
 	let zones = $state<Record<string, SortItem[]>>({});
 	let submitError = $state('');
 	let dragging = $state(false);
+	let hoveringTargets = $state<Set<string>>(new Set());
 	let practicing = $state(false);
 	let practiceAnswer = $state<SubmittedAnswer>();
 	let firstAttempt = $derived($progress.answers[storageKey]);
@@ -127,9 +128,23 @@
 	function consider(event: CustomEvent<DndEvent<SortItem>>, targetId: string) {
 		zones = { ...zones, [targetId]: event.detail.items };
 		dragging = event.detail.info.trigger !== TRIGGERS.DRAG_STOPPED;
+		if (event.detail.info.trigger === TRIGGERS.DRAG_STARTED) {
+			hoveringTargets = new Set();
+		} else if (event.detail.items.some((item) =>
+			(item as SortItem & { isDndShadowItem?: boolean }).isDndShadowItem
+		)) {
+			hoveringTargets = new Set([...hoveringTargets, targetId]);
+		} else if (event.detail.items.every((item) =>
+			!(item as SortItem & { isDndShadowItem?: boolean }).isDndShadowItem
+		)) {
+			hoveringTargets = new Set(
+				[...hoveringTargets].filter((id) => id !== targetId)
+			);
+		}
 	}
 
 	function finalize(event: CustomEvent<DndEvent<SortItem>>, targetId: string) {
+		hoveringTargets = new Set([...hoveringTargets].filter((id) => id !== targetId));
 		if (
 			!saved &&
 			[TRIGGERS.DROPPED_INTO_ZONE, TRIGGERS.DROPPED_OUTSIDE_OF_ANY].includes(
@@ -213,6 +228,9 @@
 {#snippet targetSlot(targetId: string)}
 	{@const target = question.targets.find((candidate) => candidate.id === targetId)}
 	{@const placedItems = zones[targetId] ?? []}
+	{@const realPlacedItems = placedItems.filter(
+		(item) => !(item as SortItem & { isDndShadowItem?: boolean }).isDndShadowItem
+	)}
 	<div
 		class={['sort-target', targetWidth === 'short' && 'sort-target-short']}
 		role="group"
@@ -252,7 +270,7 @@
 				</button>
 			{/each}
 		</div>
-		{#if !placedItems.length}
+		{#if !realPlacedItems.length && (hoveringTargets.has(targetId) || !dragging)}
 			<button
 				type="button"
 				class="drop-placeholder dnd-placeholder"
@@ -274,6 +292,7 @@
 {/snippet}
 
 <section
+	id={question.id}
 	class="exercise-card drag-and-drop-card"
 	class:exercise-submitted={Boolean(firstAttempt)}
 	data-question-id={question.id}

@@ -4,6 +4,7 @@
 </script>
 
 <ExerciseBridge title="Next up:" size="wide">
+## Next up:
 
 # Selectors and Combinators
 
@@ -14,6 +15,7 @@ Next, explore how selectors target elements and combinators describe relationshi
 <ExerciseCard question="paragraph-selector-matching" />
 
 <ExerciseBridge title="This was just a warm-up!">
+## This was just a warm-up!
 
 To strengthen your selecting-skills, let's play a game!
 
@@ -24,6 +26,7 @@ To strengthen your selecting-skills, let's play a game!
 <ExerciseCard question="class-selector-reuse" />
 
 <ExerciseBridge title="More on data-attributes" size="wide">
+## More on data-attributes
 
 There are many more, nice things about data-attributes worth knowing. For example:
 
@@ -37,6 +40,7 @@ If you want to learn more, check out the [documentation on MDN](https://develope
 </ExerciseBridge>
 
 <ExerciseBridge title="Reading recommendation" size="wide">
+## Reading recommendation
 
 The material on [https://css-tricks.com](https://css-tricks.com) is extremely useful in general and very well written. Even (or even more so) if you find yourself vibe-coding most of your CSS, you should probably read some of their content.
 

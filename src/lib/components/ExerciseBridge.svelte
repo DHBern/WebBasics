@@ -2,35 +2,74 @@
 	import { onMount, type Snippet } from 'svelte';
 	import type { ContentBlock } from '#lib/content/types.js';
 	import ContentBlockRenderer from './ContentBlockRenderer.svelte';
+	import ExerciseReport from './ExerciseReport.svelte';
 
 	let {
 		children,
 		title,
 		size = 'small',
-		blocks
+		blocks,
+		id,
+		showInToc = true,
+		demo = false,
+		compact = false,
+		noReporting = false
 	}: {
 		children?: Snippet;
 		title: string;
 		size?: 'small' | 'wide';
 		blocks?: ContentBlock[];
+		id?: string;
+		showInToc?: boolean;
+		demo?: boolean;
+		compact?: boolean;
+		noReporting?: boolean;
 	} = $props();
 	let alignment = $state(0.5);
+	let bridgeId = $derived(
+		id ??
+			(title
+				.toLowerCase()
+				.normalize('NFKD')
+				.replace(/[^a-z0-9]+/g, '-')
+				.replace(/^-|-$/g, '') || 'bridge')
+	);
 
 	onMount(() => {
 		alignment = Math.random();
 	});
 </script>
 
-<div class="exercise-bridge" style:--alignment={alignment}>
-	<div class="bridge-box" class:bridge-box-wide={size === 'wide'}>
-		<h4>{title}</h4>
+<div
+	class="exercise-bridge"
+	id={bridgeId}
+	data-show-in-toc={showInToc ? 'true' : 'false'}
+	data-toc-title={title}
+	style:--alignment={alignment}
+>
+	<div
+		class="bridge-box"
+		class:bridge-box-wide={size === 'wide'}
+		class:bridge-box-compact={compact}
+	>
 		{#if blocks?.length}<ContentBlockRenderer {blocks} />{/if}
 		{#if children}{@render children()}{/if}
+		{#if !noReporting}
+			<ExerciseReport
+				questionId={bridgeId}
+				targetTitle={title}
+				{demo}
+			/>
+		{/if}
 	</div>
 </div>
 
 <style>
 	.bridge-box {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
 		--bridge-width: max(33.333%, min(16rem, 100%));
 		width: var(--bridge-width);
 		margin-left: calc((100% - var(--bridge-width)) * var(--alignment));
@@ -44,12 +83,35 @@
 		--bridge-width: max(70%, min(16rem, 100%));
 	}
 
+	.bridge-box-compact {
+		width: fit-content;
+		max-width: 100%;
+		margin-inline: auto;
+		text-align: center;
+		padding: 0.85rem 1rem;
+	}
+
 	.bridge-box > :global(:first-child) {
 		margin-top: 0;
 	}
 
 	.bridge-box > :global(:last-child) {
 		margin-bottom: 0;
+	}
+
+	.bridge-box :global(h2) {
+		margin: 0;
+		font-size: 1.05rem;
+	}
+
+	.bridge-box :global(h1),
+	.bridge-box :global(h2) {
+		margin-bottom: 0;
+	}
+
+	.bridge-box :global(h1 + p),
+	.bridge-box :global(h2 + p) {
+		margin-top: 0.75rem;
 	}
 
 	.bridge-box :global(a.button-primary) {

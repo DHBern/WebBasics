@@ -1,36 +1,8 @@
 <script>
-	import { resolve } from '$app/paths';
-	import ExerciseReport from '#lib/components/ExerciseReport.svelte';
+	import CourseWelcome from '#lib/components/CourseWelcome.svelte';
 </script>
 
-# Repetitorium CSS
-
-## Table of Content
-
-<ul>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'css', section: 'basic-syntax-and-placement' })}/`}>Basic Syntax and Placement</a></li>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'css', section: 'selectors-and-combinators' })}/`}>Selectors and Combinators</a></li>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'css', section: 'specificity-inheritance-cascade' })}/`}>Handling Conflicts: the Cascade</a></li>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'css', section: 'values-and-units' })}/`}>Values and units</a></li>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'css', section: 'box-model' })}/`}>Box Model</a></li>
-</ul>
-
-## Exercises
-
-The following exercises will repeat what you've learnt in the introductory videos and deepen your understanding of important CSS concepts.
-
-The sections build from CSS basics to layout and more advanced concepts. Exercises will be added to each section as the course develops.
-
-## Help improve this course
-
-We welcome bug reports and any other comments, including whether an exercise felt too easy or too difficult. Your feedback helps us improve the course for future students.
-
-Use the round **!** button at the bottom right of any exercise, or the comment field at the end of each section. Both are optional. Save your comment to keep it in this browser; you can edit it later, and the latest saved version is included in your JSON export. Comments are not sent immediately.
-
-<div class="exercise-card">
-	<h3>Example: reporting an issue</h3>
-	<p>For example: "I found the instructions unclear, and the task felt harder than the video examples." Try the button below; this demonstration does not save or export anything.</p>
-	<ExerciseReport demo />
-</div>
-
-<a href={`${resolve('/courses/[course]/[section]', { course: 'css', section: 'basic-syntax-and-placement' })}/`}>Begin CSS Questions</a>
+<CourseWelcome
+	courseId="css"
+	firstSectionId="basic-syntax-and-placement"
+/>

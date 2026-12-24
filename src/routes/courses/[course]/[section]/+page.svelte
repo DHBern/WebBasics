@@ -1,17 +1,15 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import type { ComponentType, SvelteComponent } from 'svelte';
+	import { onMount, type ComponentType, type SvelteComponent } from 'svelte';
 	import { createDebugMode } from '#lib/debug.svelte.js';
 	import CourseNavigation from '#lib/components/CourseNavigation.svelte';
+	import CourseCompletion from '#lib/components/CourseCompletion.svelte';
 	import ExercisePath from '#lib/components/ExercisePath.svelte';
 	import SectionReport from '#lib/components/SectionReport.svelte';
 	import { courseComponents } from '#lib/content/course-components.js';
-	import { downloadSubmission } from '#lib/content/submission.js';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
-	let downloadError = $state('');
-	let downloading = $state(false);
 	const debug = createDebugMode();
 	let sectionComponents = $derived(
 		courseComponents[data.course.id as keyof typeof courseComponents].sections
@@ -27,19 +25,26 @@
 	let nextSection = $derived(data.course.sections[currentIndex + 1]);
 	let previousSection = $derived(data.course.sections[currentIndex - 1]);
 
-	async function exportResults() {
-		if (data.course.id !== 'html') return;
-		downloading = true;
-		downloadError = '';
-		try {
-			await downloadSubmission(data.course.id);
-		} catch (error) {
-			downloadError =
-				error instanceof Error ? error.message : 'The submission could not be exported.';
-		} finally {
-			downloading = false;
+	$effect(() => {
+		data.section.id;
+		if (typeof window !== 'undefined' && !window.location.hash) {
+			queueMicrotask(() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' }));
 		}
-	}
+	});
+
+	onMount(() => {
+		if (!window.location.hash) {
+			window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+			return;
+		}
+		requestAnimationFrame(() => {
+			document.getElementById(window.location.hash.slice(1))?.scrollIntoView({
+				behavior: 'smooth',
+				block: 'start'
+			});
+		});
+	});
+
 </script>
 
 <svelte:head>
@@ -53,25 +58,25 @@
 	/>
 	<main class="course-content">
 		{#key data.section.id}
-			<ExercisePath
-				navigation={sectionNavigation}
-				navigationTitle={nextSection ? 'Next section' : 'Course end'}
-			>
-				<Content />
-				<SectionReport sectionId={data.section.id} courseId={data.course.id} />
-			</ExercisePath>
-		{/key}
-		{#if previousSection}
-			<div class="mt-10 border-t border-slate-200 pt-6">
-				<a
-					class="button-secondary"
-					href={`${resolve('/courses/[course]/[section]', {
-						course: data.course.id,
-						section: previousSection.id
-					})}/${debug.query}`}>← Previous section</a
+			{#if data.section.id === 'course-completion'}
+				<ExercisePath plain>
+					<CourseCompletion
+						courseId={data.course.id as 'html' | 'css' | 'advanced-concepts'}
+					/>
+				</ExercisePath>
+			{:else}
+				<ExercisePath
+					navigation={sectionNavigation}
+					navigationTitle={nextSection ? 'Next section' : 'Course end'}
 				>
-			</div>
-		{/if}
+					<Content />
+					<SectionReport
+						sectionId={data.section.id}
+						courseId={data.course.id}
+					/>
+				</ExercisePath>
+			{/if}
+		{/key}
 	</main>
 </div>
 
@@ -86,12 +91,8 @@
 			})}/${debug.query}`}>Next section →</a
 		>
 	{:else if data.course.id === 'html'}
-		<p>You've completed all exercises. Download your answers JSON and upload them on Ilias.</p>
-		<button class="button-primary" onclick={exportResults}
-			>Download answers JSON</button
-		>
+			<p>Course completion options are available in the final section.</p>
 		{:else}
-		<p class="text-[#c2410c] font-bold">To finish the course, you must first solve all exercises.</p>
-		<p>Once you have completed them, return here to download the JSON with your answers.</p>
+			<p>Course completion options are available in the final section.</p>
 	{/if}
 {/snippet}

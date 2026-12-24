@@ -151,7 +151,7 @@ submit an answer; submitting still saves it in browser storage. Already submitte
 answers remain locked: use **Try again** or **Edit answer** where available, or
 **Reset progress** to debug a fresh first attempt.
 
-Answers are saved in the current browser's local storage. At the end of HTML Questions, students can
+Answers are saved in the current browser's local storage. At the end of HTML Basics, students can
 download an anonymous JSON submission. `/dashboard/` analyzes multiple JSON
 files locally in the browser; it does not upload or retain them.
 

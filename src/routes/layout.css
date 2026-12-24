@@ -11,6 +11,10 @@
 		'Segoe UI',
 		sans-serif;
 	color: #0f172a;
+	scroll-behavior: auto;
+}
+
+html {
 	background: #f8fafc;
 	font-synthesis: none;
 	text-rendering: optimizeLegibility;
@@ -118,6 +122,66 @@ a {
 	font-weight: 650;
 }
 
+.section-toc h3 {
+	margin: 0 0 0.75rem;
+	color: #334155;
+	font-size: 0.75rem;
+	font-weight: 800;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+.section-toc-list {
+	position: relative;
+	min-height: 2rem;
+}
+
+.section-toc-lines {
+	position: absolute;
+	left: 0;
+	top: 0;
+	overflow: visible;
+	pointer-events: none;
+}
+
+.section-toc-list ol {
+	margin: 0;
+	padding: 0 0 0 1.85rem;
+	list-style: none;
+}
+
+.section-toc-list li {
+	position: relative;
+	height: 2.25rem;
+	display: flex;
+	align-items: center;
+	padding: 0;
+	color: #64748b;
+	font-size: 0.72rem;
+	line-height: 1.25;
+}
+
+.exercise-card,
+.exercise-bridge {
+	scroll-margin-top: 2rem;
+}
+
+.section-toc-list li.section-toc-exercise {
+	color: #334155;
+}
+
+.section-toc-list li a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.section-toc-list li a:hover,
+.section-toc-list li a:focus-visible {
+	color: #9a3412;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
 .exercise-card {
 	position: relative;
 	margin: 1.5rem 0 0;
@@ -154,22 +218,32 @@ a {
 
 .exercise-feedback {
 	position: relative;
-	margin: 2.75rem 0 1.5rem 1.25rem;
+	width: 100%;
+	margin: 2.75rem 0 1.5rem;
 	border: 1px solid #a5f3fc;
 	border-radius: 0.9rem;
 	background: #ecfeff;
 	padding: clamp(0.9rem, 2.5vw, 1.25rem);
 	box-shadow: 0 2px 6px rgb(8 145 178 / 8%);
+	animation: feedback-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+	transform-origin: var(--feedback-origin-x, 50%) var(--feedback-origin-y, 0%);
 }
 
-.exercise-feedback::before {
-	position: absolute;
-	top: -2.75rem;
-	left: 50%;
-	transform: translateX(-50%);
-	height: 2.75rem;
-	border-left: 2px solid black;
-	content: '';
+@keyframes feedback-enter {
+	from {
+		opacity: 0;
+		transform: scale(0.96);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.exercise-feedback {
+		animation: none;
+	}
 }
 
 .answer-option {
@@ -1020,6 +1094,26 @@ a {
 	pointer-events: none;
 }
 
+.exercise-path-plain .exercise-path-lines {
+	display: none;
+}
+
+.exercise-path-plain .exercise-path-content
+	> :is(.exercise-card, .exercise-feedback, .exercise-bridge) {
+	margin-top: 1.25rem;
+	margin-inline: 0;
+}
+
+.exercise-path-plain .exercise-path-content > .exercise-bridge .bridge-box,
+.exercise-path-plain .exercise-path-content > .exercise-bridge .bridge-box-wide {
+	--bridge-width: 70%;
+	width: var(--bridge-width);
+	max-width: 100%;
+	margin-left: 0;
+	margin-right: auto;
+	text-align: left;
+}
+
 .exercise-path-content
 	> :is(.exercise-card, .exercise-feedback, .exercise-bridge)
 	+ :not(.exercise-feedback),
@@ -1093,6 +1187,12 @@ a {
 .feedback-content p {
 	margin: 0.75rem 0;
 }
+
+.feedback-demo-submit {
+	margin-top: 0.75rem;
+}
+
+
 
 .feedback-content .feedback-bonus {
 	border: 1px solid #fcd34d;

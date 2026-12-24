@@ -176,6 +176,7 @@
 </script>
 
 <section
+	id={question.id}
 	class="exercise-card"
 	class:exercise-submitted={Boolean(firstAttempt)}
 	data-question-id={question.id}

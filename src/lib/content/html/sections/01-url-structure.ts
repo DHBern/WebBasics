@@ -59,14 +59,15 @@ export const urlStructureSection: CourseSectionDefinition = {
 			],
 			feedback: [
 				'The complete answer, from left to right, is `https` (protocol), `en` (subdomain), `wikipedia` (domain), `org` (top-level domain), `/wiki/Digital_humanities` (path), and `Digital_archives` (fragment).',
-				'Formally, `https` is the URL scheme, often called its protocol. The path is one URL component; its `wiki` and `Digital_humanities` segments can be described as a route and subroute. The `#` symbol starts the fragment, and `Digital_archives` is its value. A fragment can identify a location within a page.'
+				'The segments of the path are often described as a **route** and **subroute**.',
+				'A **fragment** can identify a location within a page, so the browser directly scrolls to the correct section of the wiki article.'
 			]
 		}),
 		'url-query-params': dragAndDrop({
 			title: 'Query parameters',
 			question: [
-				'Consider the following URL for a simple web search: `https://duckduckgo.com/?q=Digital%20Humanities&df=d&ia=web`',
-				'After the `?` it contains three so called *query parameters*, separated by an `&`. Each of them carries information about the search. Read each query parameter as a name/value pair (written `name=value`). Can you guess the meaning of each query parameter?'
+				'Consider the following URL for a simple web search: [https://duckduckgo.com/?q=Digital%20Humanities&df=d&ia=web](https://duckduckgo.com/?q=Digital%20Humanities&df=d&ia=web)',
+				'After the `?` it contains three so called **query parameters**, separated by an `&`. Each of them carries information about the search. Read each query parameter as a name/value pair (written `name=value`). Can you guess the meaning of each query parameter?'
 			],
 			items: [
 				{ id: 'search-term', text: 'Search term' },

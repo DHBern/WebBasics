@@ -63,6 +63,7 @@
 </script>
 
 <section
+	id={question.id}
 	class="exercise-card"
 	class:exercise-card-wide={targetWidth === 'wide'}
 	class:exercise-submitted={Boolean(saved)}

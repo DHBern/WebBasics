@@ -4,6 +4,7 @@
 </script>
 
 <ExerciseBridge title="Next up:" size="wide">
+## Next up:
 
 # Lists and Tables
 
@@ -14,6 +15,7 @@ Some information is easier to understand as a group of items or a grid of relate
 <ExerciseCard question="list-table-elements" />
 
 <ExerciseBridge title="Further reading:" size="wide">
+## Further reading:
 
 - [Learning Ressources on Lists](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Lists) by MDN.
 - [Learning Ressources on Tables](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics) by MDN.

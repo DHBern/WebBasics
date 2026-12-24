@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { ComponentType, SvelteComponent } from 'svelte';
 	import CourseNavigation from '#lib/components/CourseNavigation.svelte';
+	import ExercisePath from '#lib/components/ExercisePath.svelte';
 	import { courseComponents } from '#lib/content/course-components.js';
 	import type { PageData } from './$types';
 
@@ -21,8 +22,8 @@
 		activeSection=""
 	/>
 	<main class="course-content">
-		<div class="prose max-w-none">
+		<ExercisePath>
 			<Welcome />
-		</div>
+		</ExercisePath>
 	</main>
 </div>

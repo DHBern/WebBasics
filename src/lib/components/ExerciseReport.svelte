@@ -4,7 +4,15 @@
 	import { exerciseCommentStorageKey } from '#lib/storage-keys.js';
 	import ReportEditor from './ReportEditor.svelte';
 
-	let { questionId, demo = false }: { questionId?: string; demo?: boolean } = $props();
+	let {
+		questionId,
+		demo = false,
+		targetTitle
+	}: {
+		questionId?: string;
+		demo?: boolean;
+		targetTitle?: string;
+	} = $props();
 	let dialog: HTMLDialogElement;
 	const id = $props.id();
 	let opened = $state(false);
@@ -19,7 +27,7 @@
 	class="exercise-report-trigger"
 	aria-label={demo
 		? 'Try reporting an issue (example)'
-		: 'Report an issue or comment on this exercise'}
+		: 'Report an issue or leave a comment'}
 	title="Report an issue or leave a comment"
 	aria-haspopup="dialog"
 	onclick={() => {
@@ -36,7 +44,9 @@
 
 <dialog bind:this={dialog} aria-labelledby={`${id}-title`} onclose={() => (opened = false)}>
 	<div class="flex items-start justify-between gap-3">
-		<h2 id={`${id}-title`} class="text-lg font-bold">Help improve this exercise</h2>
+		<h2 id={`${id}-title`} class="text-lg font-bold">
+			Help improve this block
+		</h2>
 		<button
 			type="button"
 			class="button-secondary"
@@ -46,16 +56,16 @@
 	</div>
 	<p class="mt-3 text-sm text-slate-600">
 		{demo
-			? 'Try this example. Nothing entered here will be stored or exported.'
-			: 'It stays in this browser and is included in your JSON export, not sent immediately. You can reopen this dialog to edit it.'}
+			? 'This is for demo only. Nothing entered here will be stored or exported.'
+			: 'Your feedback stays in this browser and is included in your JSON export, not sent immediately. You can reopen this dialog to edit it.'}
 	</p>
 	{#if opened}
 		<ReportEditor
 			saved={questionId ? $progress.exerciseComments[commentKey]?.text : ''}
 			{demo}
 			save={(text) => {
-				if (!questionId) throw new Error('No exercise was specified for this comment.');
-				saveExerciseComment(questionId, text);
+				if (!questionId) throw new Error('No target was specified for this comment.');
+				saveExerciseComment(questionId, text, targetTitle);
 			}}
 		/>
 	{/if}
@@ -97,9 +107,13 @@
 		background: #0f766e;
 	}
 	dialog {
+		position: fixed;
+		top: 50%;
+		left: 50%;
 		width: min(34rem, calc(100vw - 2rem));
 		max-height: calc(100dvh - 2rem);
-		margin: auto;
+		margin: 0;
+		transform: translate(-50%, -50%);
 		overflow-y: auto;
 		border: 1px solid #dbe3ec;
 		border-radius: 1rem;

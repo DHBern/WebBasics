@@ -3,6 +3,7 @@
 </script>
 
 <ExerciseBridge title="Next up:" size="wide">
+## Next up:
 
 # TailwindCSS
 

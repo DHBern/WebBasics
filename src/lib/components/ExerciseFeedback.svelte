@@ -2,16 +2,35 @@
 	import type { Snippet } from 'svelte';
 	import { renderMarkdown } from '#lib/content/markdown.js';
 	import ExerciseCard from './ExerciseCard.svelte';
+	import ExerciseReport from './ExerciseReport.svelte';
 
 	let {
 		feedback,
 		id,
 		bonusId,
-		children
-	}: { feedback?: string | string[]; id: string; bonusId?: string; children?: Snippet } = $props();
+		children,
+		width,
+		marginLeft,
+		demo = false,
+		noReporting = false
+	}: {
+		feedback?: string | string[];
+		id: string;
+		bonusId?: string;
+		children?: Snippet;
+		width?: string;
+		marginLeft?: string;
+		demo?: boolean;
+		noReporting?: boolean;
+	} = $props();
 </script>
 
-<aside class="exercise-feedback" aria-labelledby={`${id}-feedback-title`}>
+<aside
+	class="exercise-feedback"
+	aria-labelledby={`${id}-feedback-title`}
+	style:width={width}
+	style:margin-left={marginLeft}
+>
 	<h4
 		id={`${id}-feedback-title`}
 		class="mb-2 text-sm font-bold uppercase tracking-wide text-cyan-950"
@@ -31,5 +50,12 @@
 			{#if feedback}<h5 class="font-bold">Bonus</h5>{/if}
 			<ExerciseCard question={bonusId} />
 		</div>
+	{/if}
+	{#if !noReporting}
+		<ExerciseReport
+			questionId={id}
+			targetTitle={feedback ? 'Feedback' : 'Bonus'}
+			{demo}
+		/>
 	{/if}
 </aside>

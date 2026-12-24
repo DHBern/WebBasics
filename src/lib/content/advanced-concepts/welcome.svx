@@ -1,23 +1,8 @@
 <script>
-	import { resolve } from '$app/paths';
+	import CourseWelcome from '#lib/components/CourseWelcome.svelte';
 </script>
 
-# Advanced Concepts
-
-These sections extend the core HTML and CSS courses with workflow, layout, tooling, compatibility, accessibility, and modern web development topics.
-
-## Table of Contents
-
-<ul>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'advanced-concepts', section: 'flow-grid-and-flexbox' })}/`}>Flow, Grid and Flexbox</a></li>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'advanced-concepts', section: 'pseudo-objects' })}/`}>Pseudo-Objects</a></li>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'advanced-concepts', section: 'developer-tools' })}/`}>Developer Tools</a></li>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'advanced-concepts', section: 'browser-compatibility' })}/`}>Browser Compatibility</a></li>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'advanced-concepts', section: 'advanced-css-selectors' })}/`}>Advanced CSS Selectors</a></li>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'advanced-concepts', section: 'naming-classes' })}/`}>Naming Classes</a></li>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'advanced-concepts', section: 'tailwind-css' })}/`}>TailwindCSS</a></li>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'advanced-concepts', section: 'frameworks' })}/`}>Frameworks</a></li>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'advanced-concepts', section: 'component-libraries' })}/`}>Component Libraries</a></li>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'advanced-concepts', section: 'accessibility' })}/`}>Accessibility</a></li>
-	<li><a href={`${resolve('/courses/[course]/[section]', { course: 'advanced-concepts', section: 'static-websites' })}/`}>Static Websites</a></li>
-</ul>
+<CourseWelcome
+	courseId="advanced-concepts"
+	firstSectionId="flow-grid-and-flexbox"
+/>

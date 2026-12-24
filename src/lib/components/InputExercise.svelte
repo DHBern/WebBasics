@@ -68,6 +68,7 @@
 </script>
 
 <section
+	id={question.id}
 	class="exercise-card"
 	class:exercise-submitted={Boolean(saved)}
 	data-question-id={question.id}

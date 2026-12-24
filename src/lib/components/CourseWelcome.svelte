@@ -1,0 +1,109 @@
+<script lang="ts">
+	import { resolve } from '$app/paths';
+	import { tick } from 'svelte';
+	import { getCourse } from '#lib/content/course.js';
+	import ExerciseBridge from './ExerciseBridge.svelte';
+	import ExerciseFeedback from './ExerciseFeedback.svelte';
+
+	let {
+		courseId,
+		firstSectionId
+	}: {
+		courseId: 'html' | 'css' | 'advanced-concepts';
+		firstSectionId: string;
+	} = $props();
+	let courseTitle = $derived(getCourse(courseId)?.title ?? courseId);
+	let courseDescription = $derived(getCourse(courseId)?.description ?? '');
+	let feedbackVisible = $state(false);
+	let feedbackWidth = $state('100%');
+	let feedbackOffset = $state('0');
+
+	async function toggleFeedbackDemo() {
+		feedbackVisible = !feedbackVisible;
+		await tick();
+		requestAnimationFrame(() => {
+			const feedbackBridge = Array.from(
+				document.querySelectorAll<HTMLElement>('.exercise-bridge')
+			).find((bridge) =>
+				bridge.querySelector('.feedback-demo-submit')
+			);
+			const bridge = feedbackBridge?.querySelector<HTMLElement>('.bridge-box');
+			const content = document.querySelector<HTMLElement>('.exercise-path-content');
+			if (!bridge || !content) return;
+			const bridgeRect = bridge.getBoundingClientRect();
+			const contentRect = content.getBoundingClientRect();
+			feedbackWidth = `${bridgeRect.width}px`;
+			feedbackOffset = `${bridgeRect.left - contentRect.left}px`;
+			requestAnimationFrame(() => {
+				window.dispatchEvent(new CustomEvent('exercise-path-update'));
+			});
+		});
+	}
+</script>
+
+<ExerciseBridge title={courseTitle} size="wide" noReporting>
+## {courseTitle}
+	<p>{courseDescription}</p>
+</ExerciseBridge>
+
+<ExerciseBridge title="Handing in answers" size="wide" noReporting>
+	## Handing in answers
+	<p>
+		Your answers are saved in this browser and can be exported when the course is complete.
+	</p>
+	<p>
+		To finish a course, <strong>download the JSON file</strong> with your answers in the Course completion section at the end of this course.
+		Then, <strong>upload it to Ilias.</strong>
+	</p>
+	<p>
+		If you want to start over, in the Course completion section, you can also reset your progress as well as your comments.
+	</p>
+</ExerciseBridge>
+
+<ExerciseBridge title="You'll get Feedback!" size="wide" noReporting>
+	## You'll get Feedback!
+	<p>
+		After you submit an exercise a feedback block will pop up with explanations and further material you are expected to learn.
+	</p>
+	<button
+		type="button"
+		class="button-primary feedback-demo-submit"
+		aria-expanded={feedbackVisible}
+		onclick={toggleFeedbackDemo}
+	>
+		Submit
+	</button>
+</ExerciseBridge>
+{#if feedbackVisible}
+	<ExerciseFeedback
+		id="feedback-demo"
+		feedback="Unless explicitly marked as bonus, all feedback is a mandatory part of the course."
+		width={feedbackWidth}
+		marginLeft={feedbackOffset}
+		demo
+		noReporting
+	/>
+{/if}
+
+<ExerciseBridge title="Help improve this course" size="wide" demo>
+	## Help improve this course
+	<p>
+		We welcome bug reports and any other comments, for example if you think an exercise felt too easy or
+		too difficult. Your feedback helps us improve the course for future students.
+	</p>
+	<p>
+		Use the <strong class="inline-grid aspect-square h-7 place-items-center rounded-full border px-1 leading-none">!</strong>
+		button at the bottom of exercise and text blocks or the form at the end of each section. Saved comments stay in the browser and are included in your JSON export.
+	</p>
+</ExerciseBridge>
+
+<ExerciseBridge title="Ready?" compact noReporting>
+	## Ready?
+<a
+		class="button-primary"
+		href={`${resolve('/courses/[course]/[section]', {
+			course: courseId,
+			section: firstSectionId
+		})}/`}
+	>Start the course</a>
+</ExerciseBridge>

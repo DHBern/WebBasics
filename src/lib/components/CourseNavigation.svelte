@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { createDebugMode } from '#lib/debug.svelte.js';
-	import { resetProgress, progress, progressError } from '#lib/progress.js';
+	import { progress, progressError } from '#lib/progress.js';
 	import { getCourse } from '#lib/content/course.js';
 	import { bonusQuestionIds } from '#lib/content/course-flow.js';
 	import { answerStorageKey } from '#lib/storage-keys.js';
@@ -13,6 +14,17 @@
 	}: { activeCourse?: 'html' | 'css' | 'advanced-concepts'; activeSection?: string } = $props();
 	let navigationOpen = $state(false);
 	let navigationCollapsed = $state(false);
+	type SectionTocEntry = {
+		label: string;
+		kind: 'exercise' | 'bridge';
+		questionId?: string;
+		id: string;
+		solved?: boolean;
+		y: number;
+	};
+	let sectionToc = $state<SectionTocEntry[]>([]);
+	let sectionTocHeight = $state(0);
+	let sectionTocLineElement = $state<HTMLDivElement>();
 	const debug = createDebugMode();
 	let course = $derived(getCourse(activeCourse));
 	let courseSections = $derived(course?.sections ?? []);
@@ -35,20 +47,131 @@
 		return section?.questions.filter((item) => !bonusQuestionIds.has(item.id)) ?? [];
 	}
 
-	function reset() {
-		if (
-			window.confirm(
-				'Reset all answers saved in this browser? You will be able to answer every question again.'
-			)
-		) {
-			resetProgress();
-		}
-	}
-
 	function toggleCollapsed() {
 		navigationCollapsed = !navigationCollapsed;
 		const layout = document.querySelector('.course-page-layout');
 		layout?.classList.toggle('course-page-layout-collapsed', navigationCollapsed);
+	}
+
+	function updateSectionToc() {
+		if (!activeSection || !sectionTocLineElement) {
+			sectionToc = [];
+			sectionTocHeight = 0;
+			return;
+		}
+		const content = document.querySelector('.exercise-path-content');
+		if (!content) return;
+		const elements = Array.from(
+			content.querySelectorAll(':scope > .exercise-card, :scope > .exercise-bridge')
+		).filter((element, index) => {
+			if (!(element instanceof HTMLElement)) return false;
+			if (element.classList.contains('exercise-bridge')) {
+				const title = element.dataset.tocTitle?.trim();
+				if (index === 0 || title === 'Next section' || title === 'Course end') return false;
+				if (element.dataset.showInToc === 'false') return false;
+			}
+			return true;
+		});
+		const usedIds = new Set<string>();
+		sectionToc = elements
+			.map((element, index) => {
+				const card = element as HTMLElement;
+				const exerciseTitle = card.querySelector('h3')?.textContent?.trim();
+				const bridgeTitle =
+					card.dataset.tocTitle?.trim() ||
+					card.querySelector('h4')?.textContent?.trim();
+				const questionId = card.dataset.questionId;
+				const baseId =
+					card.id ||
+					questionId ||
+					(bridgeTitle
+						? bridgeTitle
+								.toLowerCase()
+								.normalize('NFKD')
+								.replace(/[^a-z0-9]+/g, '-')
+								.replace(/^-|-$/g, '') || 'bridge'
+						: `section-block-${index + 1}`);
+				let id = baseId;
+				let suffix = 2;
+				while (usedIds.has(id)) id = `${baseId}-${suffix++}`;
+				usedIds.add(id);
+				card.id = id;
+				const course = questionId ? getCourse(activeCourse) : undefined;
+				const solved =
+					questionId && course
+						? Boolean($progress.answers[answerStorageKey(course.id, questionId)])
+						: undefined;
+				return {
+					label: exerciseTitle ?? bridgeTitle ?? '',
+					kind: exerciseTitle ? ('exercise' as const) : ('bridge' as const),
+					questionId,
+						id,
+					solved,
+						y: index * 36 + 18
+				};
+			})
+			.filter((entry) => entry.label);
+		sectionTocHeight = Math.max(sectionToc.length * 36, 36);
+		requestAnimationFrame(() => {
+			if (!sectionTocLineElement) return;
+			const listRect = sectionTocLineElement.getBoundingClientRect();
+			const rows = sectionTocLineElement.querySelectorAll('li');
+			sectionToc = sectionToc.map((entry, index) => {
+				const row = rows[index] as HTMLElement | undefined;
+				if (!row) return entry;
+				const rowRect = row.getBoundingClientRect();
+				return { ...entry, y: rowRect.top - listRect.top + rowRect.height / 2 };
+			});
+		});
+	}
+
+	function tocHref(entry: SectionTocEntry) {
+		const sectionUrl = `${resolve('/courses/[course]/[section]', {
+			course: activeCourse,
+			section: activeSection
+		})}/${debug.query}`;
+		return `${sectionUrl}#${entry.id}`;
+	}
+
+	function navigateToTocEntry(event: MouseEvent, entry: SectionTocEntry) {
+		event.preventDefault();
+		history.pushState(null, '', tocHref(entry));
+		document.getElementById(entry.id)?.scrollIntoView({
+			behavior: 'smooth',
+			block: 'start'
+		});
+	}
+
+	$effect(() => {
+		activeCourse;
+		activeSection;
+		sectionTocLineElement;
+		let frame = 0;
+		void tick().then(() => {
+			frame = requestAnimationFrame(updateSectionToc);
+		});
+		return () => cancelAnimationFrame(frame);
+	});
+
+	function tocCurve() {
+		if (sectionToc.length < 2) return '';
+		let d = `M 14 ${sectionToc[0].y}`;
+		let previousSecondSide = 0;
+		for (let index = 1; index < sectionToc.length; index++) {
+			const previous = sectionToc[index - 1].y;
+			const current = sectionToc[index].y;
+			const middle = (previous + current) / 2;
+			const firstSide =
+				index === 1
+					? (Math.random() < 0.5 ? -1 : 1)
+					: -previousSecondSide;
+			const secondSide = Math.random() < 0.5 ? -1 : 1;
+			const firstX = 14 + firstSide * (4 + Math.random() * 10);
+			const secondX = 14 + secondSide * (4 + Math.random() * 10);
+			d += ` C ${firstX} ${middle}, ${secondX} ${middle}, 14 ${current}`;
+			previousSecondSide = secondSide;
+		}
+		return d;
 	}
 </script>
 
@@ -124,15 +247,50 @@
 						>
 					</span>
 				</a>
+				{#if activeSection === section.id}
+					<div class="section-toc">
+						<div bind:this={sectionTocLineElement} class="section-toc-list">
+							<svg
+								class="section-toc-lines"
+								width="28"
+								height={sectionTocHeight}
+								aria-hidden="true"
+							>
+								<path d={tocCurve()} fill="none" stroke="#94a3b8" stroke-width="2" />
+								{#each sectionToc as entry}
+									<circle
+										cx="14"
+										cy={entry.y}
+										r={entry.kind === 'exercise' ? 5 : 4}
+										fill={entry.kind === 'exercise'
+											? entry.solved
+												? '#9a3412'
+												: '#ffffff'
+											: '#cbd5e1'}
+										stroke={entry.kind === 'exercise'
+											? entry.solved
+												? '#9a3412'
+												: '#94a3b8'
+											: '#94a3b8'}
+										stroke-width="2"
+									/>
+								{/each}
+							</svg>
+							<ol>
+								{#each sectionToc as entry}
+									<li class:section-toc-exercise={entry.kind === 'exercise'}>
+										<a
+											href={tocHref(entry)}
+											onclick={(event) => navigateToTocEntry(event, entry)}
+										>{entry.label}</a>
+									</li>
+								{/each}
+							</ol>
+						</div>
+					</div>
+				{/if}
 			{/each}
 		</nav>
-		<a
-			class="mt-5 block text-sm font-medium text-slate-600 underline underline-offset-4 hover:text-slate-950"
-			href={resolve('dashboard/')}
-		>
-			Instructor analysis
-		</a>
-		<button class="button-secondary mt-4 w-full text-sm" onclick={reset}>Reset progress</button>
 		{#if $progressError}
 			<p class="mt-3 text-xs text-rose-800" role="alert">{$progressError}</p>
 		{/if}
