@@ -7,7 +7,7 @@ export const commentsSection: CourseSectionDefinition = {
 	questions: {
 		'valid-html-comments': mcq({
 			title: 'HTML Comment Syntax',
-			question: ['What are valid ways to wrap a comment in HTML?'],
+			question: ['What are valid ways to write a comment in HTML?'],
 			options: [
 				{
 					id: 'html-comment',
@@ -16,7 +16,7 @@ export const commentsSection: CourseSectionDefinition = {
 				},
 				{
 					id: 'html-comment-after-text',
-					text: '`<p>Text</p> <!-- A comment -->`',
+					text: '`<p>Text</p> <!-- A comment on the same line as regular HTML -->`',
 					correct: true
 				},
 				{
@@ -37,12 +37,12 @@ export const commentsSection: CourseSectionDefinition = {
 		}),
 		'comment-visibility': mcq({
 			title: 'Comments Visibility',
-			question: ['"Comments in HTML are invisible to the user." True or false?'],
+			question: ['So, comments in HTML are invisible to the user of a website?'],
 			options: [
 				{
 					id: 'true',
 					text: 'True',
-					correct: true
+					correct: false
 				},
 				{
 					id: 'false',
@@ -51,12 +51,12 @@ export const commentsSection: CourseSectionDefinition = {
 				}
 			],
 			feedback:
-				'Well, this was a tricky one: HTML comments are not displayed on the rendered page, but they remain visible in the HTML source. This means that anyone can inspect the source and read them. So NEVER put passwords or other secrets in comments.'
+				'This is quite important: HTML comments are not displayed on the rendered page, but they remain visible in the HTML source. This means that anyone can inspect the source and read them. So **NEVER** put passwords or other secrets as comments in your code.'
 		}),
-		'comment-visibility-bonus': input({
+		'comment-visibility-activity': input({
 			title: "Let's test this on a real page!",
 			question: [
-				'Inspect the source code of [Wikipedia](https://www.wikipedia.org/) and look for HTML comments. Try Ctrl+U (Windows/Linux) or Cmd+U (macOS; the shortcut may vary by browser) to view the source. Alternatively, press F12 or right-click and choose Inspect to open developer tools. Search for `<!--` and report your findings below.'
+				'Inspect the source code of [Wikipedia](https://www.wikipedia.org/) and look for HTML comments. Try Ctrl+U (Windows/Linux) or Cmd+U (macOS; the shortcut may vary by browser) to view the source. Alternatively, press F12 or right-click and choose *Inspect* to open developer tools. Search for `<!--` and report your findings below.'
 			]
 		})
 	}

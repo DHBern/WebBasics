@@ -834,6 +834,23 @@ a {
 	padding: clamp(0.75rem, 2.5vw, 1.25rem);
 }
 
+.syntax-diagram foreignObject .sort-target,
+.syntax-diagram foreignObject .exercise-dnd-zone {
+	display: flex;
+	width: 100%;
+	height: 80px;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	margin: 0;
+}
+
+.syntax-diagram foreignObject .sort-chip,
+.syntax-diagram foreignObject .dnd-placeholder {
+	margin-inline: auto;
+	text-align: center;
+}
+
 .webpage-diagram {
 	border: 1px solid #e2e8f0;
 	border-radius: 1rem;

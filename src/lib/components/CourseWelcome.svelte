@@ -42,7 +42,7 @@
 </script>
 
 <ExerciseBridge title={courseTitle} size="wide" noReporting>
-	<h2>{courseTitle}</h2>
+	<h1>{courseTitle}</h1>
 	<p>{courseDescription}</p>
 </ExerciseBridge>
 

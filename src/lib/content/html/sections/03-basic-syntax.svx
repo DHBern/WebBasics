@@ -9,51 +9,47 @@
 
 # Basic Syntax
 
-HTML uses elements and attributes to describe a page. Tags mark its parts, while attributes provide additional information.
-
-Start by identifying the parts of an element, then explore how elements fit together.
+In HTML content is wrapped in tags, which are described by attributes. Let's identify the basic structure of HTML and learn how elements fit together.
 
 </ExerciseBridge>
 
 <ExerciseCard question="html-parts" />
 
-<ExerciseBridge title="With these basics in mind...">
+<ExerciseBridge title="" showInToc={false}>
 
-## With these basics in mind...
-
-    Let's do some debugging!
+With these basics in mind, let's do some debugging!
 
 </ExerciseBridge>
 
 <ExerciseCard question="img-void-element" />
 
-<ExerciseBridge title="Nesting elements">
+<ExerciseBridge title="Nesting elements" size="wide" showInToc={false}>
 
 ## Nesting elements
 
-    Elements can also contain other elements. But you have to be careful, since not every element can be a child or parent of any other element.
+Elements can contain other elements, for example `<p><strong>...</strong><p>`, or `<html><body>...</body></html>`.
 
-    And there is another important trap, you should be aware of...
+But you have to be careful, as not every element can be a child or parent of any other element. For example, you cannot nest multiple paragraphs, i.e. ~~`<p><p></p></p>`~~. This simply does not make sense.
+
+The next exercise teaches you another important trap, you should be aware of.
 
 </ExerciseBridge>
 
 <ExerciseCard question="overlapping-tags" />
 
-<ExerciseBridge title="Another trap is ahead!">
+<ExerciseBridge title="Another trap is ahead!" showInToc={false}>
 
-## Another trap is ahead!
-
-The next one is very similar. But this time we have **only one element-type**&mdash;but twice in a row.
+The next exercise is very similar. This time there's only one element-type &mdash; but twice in a row.
 
 </ExerciseBridge>
 
 <ExerciseCard question="overlapping-marks" bonusId="overlapping-marks-bonus" />
 
-<ExerciseBridge title="Readable code">
+<ExerciseBridge title="Readable code" showInToc={false}>
 
-## Readable code
+## Just as important: Readable code
 
-    Finally, consider how formatting helps people read HTML.
+    Finally, consider how formatting helps you and others read your HTML.
 
 </ExerciseBridge>
 

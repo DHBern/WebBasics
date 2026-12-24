@@ -101,7 +101,8 @@
 
 	.bridge-box :global(h2) {
 		margin: 0;
-		font-size: 1.05rem;
+		font-size: 1.25rem;
+		line-height: 1.25;
 	}
 
 	.bridge-box :global(h1),

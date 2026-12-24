@@ -191,7 +191,7 @@ export function hydrateProgress() {
 				sectionId: section?.id
 			};
 			if (id === 'comment-visibility' && question.type === 'multiple-choice') {
-				const bonus = getQuestion('comment-visibility-bonus');
+				const bonus = getQuestion('comment-visibility-activity');
 				if (
 					bonus?.type === 'input' &&
 					value.revision === legacyCommentVisibilityRevision(question, bonus)

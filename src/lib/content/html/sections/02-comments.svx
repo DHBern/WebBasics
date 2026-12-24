@@ -15,4 +15,4 @@ HTML files can contain notes that do not appear as page content. Comments help d
 
 <ExerciseCard question="valid-html-comments" />
 
-<ExerciseCard question="comment-visibility" bonusId="comment-visibility-bonus" />
+<ExerciseCard question="comment-visibility" bonusId="comment-visibility-activity" />

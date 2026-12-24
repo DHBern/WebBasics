@@ -229,7 +229,7 @@ test('analysis preserves the exported description for historical revisions', () 
 });
 test('comment visibility links to a standalone input with the edited Markdown body', () => {
 	const question = getQuestion('comment-visibility');
-	const bonus = getQuestion('comment-visibility-bonus');
+	const bonus = getQuestion('comment-visibility-activity');
 	assert.equal(bonus.type, 'input');
 	assert.ok(Array.isArray(bonus.description));
 	assert.match(

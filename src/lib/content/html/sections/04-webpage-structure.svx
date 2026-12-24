@@ -9,19 +9,15 @@
 
 # Webpage Structure
 
-An HTML document contains both information about the page and the content readers encounter. Within that content, elements can identify navigation, a main text, or supporting material.
-
-Explore how these parts form a complete document.
+An HTML document contains not just content, but structural information for example on the navigation, the main text, or supporting material. The correct choice of HTML elements helps identify semantic meaning, which is the key to accessible websites.
 
 </ExerciseBridge>
 
 <ExerciseCard question="head-header-nav" />
 
-<ExerciseBridge title="And now...">
+<ExerciseBridge title="" showInToc={false}>
 
-## And now...
-
- Let's build a full page!
+And now, let's build a full page!
 
 </ExerciseBridge>
 
