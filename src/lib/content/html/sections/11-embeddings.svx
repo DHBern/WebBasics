@@ -9,7 +9,7 @@
 
 # Embeddings
 
-A page can display content from another page using an `<iframe>`. This brings outside material into your document, but it does not make the two pages one.
+A page can display content from another page using an `<iframe>`. This allows you for example to embedd an externally hosted video or an interactive chart on your website.
 
 </ExerciseBridge>
 

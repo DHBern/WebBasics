@@ -97,7 +97,7 @@ export const cssCourse: Course = {
 	id: 'css',
 	title: 'CSS Basics',
 	description:
-		'In this course you will review CSS syntax and placement, selectors, cascade and specificity, values and units, and the box model.',
+		'In this course you will review CSS syntax and placement, selectors, the cascade, values, units, and the box model.',
 	sections: cssSections
 };
 

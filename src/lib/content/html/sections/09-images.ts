@@ -8,7 +8,7 @@ export const imagesSection: CourseSectionDefinition = {
 		'image-relative-absolute-paths': mcq({
 			title: 'Relative vs. absolute paths',
 			question:
-				'On a deeply nested sub-route `/about/team/teachers/index.html` you want to add an image which lives in your `/img` folder. Which paths work?',
+				'Imagine, you find yourself on a deeply nested sub-route `/about/team/teachers/index.html`. On this page you want to add an image which lives in your `/img` folder. Which paths work?',
 			options: [
 				{
 					id: 'deep-relative',
@@ -27,8 +27,8 @@ export const imagesSection: CourseSectionDefinition = {
 				}
 			],
 			feedback: [
-				'The long relative path works, but is easy to break. A path beginning with `/` starts at the site root. `img/cat.webp`, however, looks for an `img` folder inside `teachers`.',
-				'Please note, that all of this also applies to linking stylesheets and other assets.'
+				'The long relative path works, but is easy to break. A path beginning with `/` starts at the site root, so it will find your `/img` folder. In turn, `img/cat.webp`, without the leading `/`, looks for an `img` folder inside `teachers`.',
+				'Note, that all of this also applies to linking stylesheets and other assets.'
 			]
 		}),
 		'image-alt-title': mcq({
@@ -100,7 +100,6 @@ export const imagesSection: CourseSectionDefinition = {
 			feedback: [
 				'HTML width and height values are CSS-pixel dimensions and affect the displayed size. If only one dimension is set, the browser can preserve the intrinsic aspect ratio; if both are set inconsistently, the image can be distorted.',
 				"Width and height won\'t affect the resolution of the downloaded image. To make sure images load fast in your browser, you should optimize the image files for the web. This includes reducing its resolution to what is actually needed on the page.",
-				'Besides image resolution, there are also different formats to be considered. A useful format for the web is `.webp`.'
 			]
 		})
 	}

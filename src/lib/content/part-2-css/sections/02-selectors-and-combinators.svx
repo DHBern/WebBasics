@@ -7,18 +7,17 @@
 
 ## Next up:
 
-# Selectors and Combinators
+# Selectors
 
-Next, explore how selectors target elements and combinators describe relationships between them.
+To style an element with CSS you have to match it with a selector. Let's have a closer look at the many ways, you can achieve this.
 
 </ExerciseBridge>
 
 <ExerciseCard question="paragraph-selector-matching" />
 
-<ExerciseBridge title="This was just a warm-up!">
+<ExerciseBridge title="This was just a warm-up!" showInToc={false}>
 
-## This was just a warm-up!
-
+**This was just the warm-up.**
 To strengthen your selecting-skills, let's play a game!
 
 </ExerciseBridge>
@@ -31,7 +30,7 @@ To strengthen your selecting-skills, let's play a game!
 
 ## More on data-attributes
 
-There are many more, nice things about data-attributes worth knowing. For example:
+There are many more nice things about data-attributes worth knowing. For example:
 
 - With data-attributes you can store any custom data on HTML elements. This includes entire data objects, as long as they are [stringified](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify).
 - Without the `data-`prefix you get invalid HTML.

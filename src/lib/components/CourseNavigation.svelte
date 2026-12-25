@@ -20,6 +20,7 @@
 		questionId?: string;
 		id: string;
 		solved?: boolean;
+		correct?: boolean;
 		y: number;
 	};
 	let sectionToc = $state<SectionTocEntry[]>([]);
@@ -97,16 +98,19 @@
 				usedIds.add(id);
 				card.id = id;
 				const course = questionId ? getCourse(activeCourse) : undefined;
-				const solved =
+				const answer =
 					questionId && course
-						? Boolean($progress.answers[answerStorageKey(course.id, questionId)])
+						? $progress.answers[answerStorageKey(course.id, questionId)]
 						: undefined;
+				const solved = Boolean(answer);
+				const correct = answer?.isCorrect === true;
 				return {
 					label: exerciseTitle ?? bridgeTitle ?? '',
 					kind: exerciseTitle ? ('exercise' as const) : ('bridge' as const),
 					questionId,
 						id,
 					solved,
+						correct,
 						y: index * 36 + 18
 				};
 			})
@@ -146,6 +150,7 @@
 		activeCourse;
 		activeSection;
 		sectionTocLineElement;
+		$progress;
 		let frame = 0;
 		void tick().then(() => {
 			frame = requestAnimationFrame(updateSectionToc);

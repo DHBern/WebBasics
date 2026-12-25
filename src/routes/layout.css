@@ -278,6 +278,19 @@ a {
 	white-space: pre;
 }
 
+.answer-option-content {
+	display: block;
+	min-width: 0;
+}
+
+.answer-option-content p {
+	margin: 0;
+}
+
+.answer-option-content pre {
+	margin: 16px 0 0;
+}
+
 .answer-correct {
 	border-color: #86efac !important;
 	background: #f0fdf4 !important;
@@ -1229,6 +1242,26 @@ a {
 .prose pre code {
 	background: transparent;
 	color: inherit;
+}
+
+.prose pre code .token.tag,
+.answer-option-content code .token.tag {
+	color: #fb7185;
+}
+
+.prose pre code .token.attr-name,
+.answer-option-content code .token.attr-name {
+	color: #c4b5fd;
+}
+
+.prose pre code .token.attr-value,
+.answer-option-content code .token.attr-value {
+	color: #6ee7b7;
+}
+
+.prose pre code .token.punctuation,
+.answer-option-content code .token.punctuation {
+	color: #cbd5e1;
 }
 
 .prose table {

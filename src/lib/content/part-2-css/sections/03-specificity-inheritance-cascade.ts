@@ -113,15 +113,15 @@ export const specificityInheritanceCascadeSection: CourseSectionDefinition = {
 				}
 			],
 			options: [
-				{ id: 'variant-1-green', text: '**1:** `green`', correct: true },
-				{ id: 'variant-1-blue', text: '**1:** `blue`', correct: false },
-				{ id: 'variant-1-red', text: '**1:** `red`', correct: false },
-				{ id: 'variant-2-green', text: '**2:** `green`', correct: true },
-				{ id: 'variant-2-blue', text: '**2:** `blue`', correct: false },
-				{ id: 'variant-2-red', text: '**2:** `red`', correct: false },
-				{ id: 'variant-3-green', text: '**3:** `green`', correct: false },
-				{ id: 'variant-3-blue', text: '**3:** `blue`', correct: false },
-				{ id: 'variant-3-red', text: '**3:** `red`', correct: true }
+				{ id: 'variant-1-green', text: '**1:** green', correct: true },
+				{ id: 'variant-1-blue', text: '**1:** blue', correct: false },
+				{ id: 'variant-1-red', text: '**1:** red', correct: false },
+				{ id: 'variant-2-green', text: '**2:** green', correct: true },
+				{ id: 'variant-2-blue', text: '**2:** blue', correct: false },
+				{ id: 'variant-2-red', text: '**2:** red', correct: false },
+				{ id: 'variant-3-green', text: '**3:** green', correct: false },
+				{ id: 'variant-3-blue', text: '**3:** blue', correct: false },
+				{ id: 'variant-3-red', text: '**3:** red', correct: true }
 			],
 			feedback: [
 
@@ -148,7 +148,7 @@ export const specificityInheritanceCascadeSection: CourseSectionDefinition = {
 			]
 		}),
 		'inheritance-inline-examples': mcq({
-			title: 'Inheritance 1',
+			title: 'Inheritance',
 			question: [
 				'Select all matching text colors for the paragraph elements in each code block.',
 				'**1:**\n```html\n<div style="color: red\">\n  <p>This text is a paragraph.</p>\n</div>\n```',

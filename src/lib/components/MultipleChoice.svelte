@@ -128,6 +128,10 @@
 					<span class="answer-code-block">
 						{@html renderCodeBlock(match?.[2] ?? '', match?.[1] === 'css' ? 'css' : 'html')}
 					</span>
+				{:else if /```(html|css)\n/.test(option.text)}
+					<span class="answer-option-content">
+						{@html renderMarkdown(option.text)}
+					</span>
 				{:else}
 					<span>{@html renderInline(option.text)}</span>
 				{/if}

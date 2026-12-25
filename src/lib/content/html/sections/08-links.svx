@@ -15,9 +15,9 @@ Links connect sources and places within a page. The `<a>` element turns text int
 
 <ExerciseBridge title="Why the name Anchor?" size="wide">
 
-## Why the name *Anchor*?
+## Why the name _Anchor_?
 
-The term *anchor* specifically refers to the `<a>` element's ability to mark a precise location in a webpage that can be jumped to, like bookmarking a spot within the same document. This is related with the `#`-fragment in the URL, which we touched upon in the first section of this course.
+The term _anchor_ specifically refers to the `<a>` element's ability to mark a precise location in a webpage that can be jumped to, like bookmarking a spot within the same document. This is related with the `#`-fragment in the URL, which we touched upon in the first section of this course.
 
 Learn more about anchors and fragments in the [MDN Leraning Center](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links#document_fragments), since you will use this in the _Mini project_.
 
@@ -25,28 +25,23 @@ Learn more about anchors and fragments in the [MDN Leraning Center](https://deve
 
 <ExerciseCard question="nesting-anchors" />
 
-<ExerciseBridge title="Now, let's follow a link!">
+<ExerciseBridge title="Link Targets Theory">
 
-## Now, let's follow a link!
-
-But first some theory: Check out the [target attribute for anchors](https://www.w3schools.com/tags/att_a_target.asp).
+Let's follow a link and [read about the anchor's target attribute](https://www.w3schools.com/tags/att_a_target.asp). Then return to the following exercise.
 
 </ExerciseBridge>
 
 <ExerciseCard question="link-target-blank" />
 
-<ExerciseBridge title="Pause!">
+<ExerciseCard question="meaningful-link-bonus" />
 
-## Pause!
+<ExerciseBridge title="" showInToc={false}>
 
-How was this again with this title attribute?
+Did you click the option with the `title` attribute in the *Link Targets* exercise? Let's have a closer look.
 
 </ExerciseBridge>
 
-<ExerciseCard
-question="link-title-accessibility"
-bonusId="meaningful-link-bonus"
-/>
+<ExerciseCard question="link-title-accessibility" />
 
 <ExerciseBridge title="Anchors vs. Buttons" size="wide">
 
@@ -54,13 +49,11 @@ bonusId="meaningful-link-bonus"
 
 There is an important distinction to make between anchors (`<a>`) and buttons (`<button>`): Anchors should be used for _navigation_ whereas buttons are intended for _actions_, like e.g. opening an accordion or submitting a form.
 
-Unfortunately, buttons are often misused as anchors, and it's important to know this distinction early. Later, when you will learn Svelte or javascript it's very tempting to use a button for navigation, like so:
+Unfortunately, buttons are often misused as anchors, and it's important to know this distinction early. Later, when you will learn Javascript or a framework like Svelte it's very tempting to use a `<button>` for navigation, like so:
 
-```html
-<button onclick={goto("/foo/bar")}>
-```
+{@html '<pre class="language-html"><code class="language-html"><span class="token tag">&lt;button</span> <span class="token attr-name">onclick</span><span class="token punctuation">=</span><span class="token attr-value">&#123;goto(&quot;/foo/bar&quot;)&#125;</span><span class="token punctuation">&gt;</span></code></pre>'}
 
-**This is problematic,** since a button does not carry the same semantic meaning. Accordingly, this misuse comes with major accessibility issues.
+**This is problematic,** since a button does not carry the same semantic meaning. As a consequence, this misuse leads to [major accessibility issues](https://a11yphant.com/challenges/buttons-vs-links).
 
 </ExerciseBridge>
 

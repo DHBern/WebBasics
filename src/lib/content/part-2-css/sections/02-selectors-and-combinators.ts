@@ -3,7 +3,7 @@ import { dragAndDrop, input, mcq } from '../../exercise-normalization.ts';
 
 export const selectorsAndCombinatorsSection: CourseSectionDefinition = {
 	id: 'selectors-and-combinators',
-	title: 'Selectors and Combinators',
+	title: 'Selectors',
 	questions: {
 		'paragraph-selector-matching': dragAndDrop({
 			title: 'Selectors',

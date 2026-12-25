@@ -8,8 +8,7 @@ export type CourseSectionFlow = Record<string, SectionQuestionFlow[]>;
 export const courseSectionFlows: Record<string, CourseSectionFlow> = {
 	html: {
 		comments: [{ questionId: 'comment-visibility', bonusId: 'comment-visibility-activity' }],
-		'basic-syntax': [{ questionId: 'overlapping-marks', bonusId: 'overlapping-marks-bonus' }],
-		links: [{ questionId: 'link-title-accessibility', bonusId: 'meaningful-link-bonus' }]
+		'basic-syntax': [{ questionId: 'overlapping-marks', bonusId: 'overlapping-marks-bonus' }]
 	},
 	css: {
 		'specificity-inheritance-cascade': [
