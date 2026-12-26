@@ -3,6 +3,7 @@
 	import type { SortTarget } from '#lib/content/types.js';
 	import { renderHighlightedInline, renderMarkdown } from '#lib/content/markdown.js';
 	import HtmlSyntaxDiagram from './HtmlSyntaxDiagram.svelte';
+	import CssSyntaxDiagram from './CssSyntaxDiagram.svelte';
 
 	let {
 		questionId,
@@ -74,6 +75,8 @@
 	</div>
 {:else if questionId === 'html-parts'}
 	<HtmlSyntaxDiagram {targetSlot} />
+{:else if questionId === 'basic-syntax'}
+	<CssSyntaxDiagram {targetSlot} />
 {:else if questionId === 'body-element-tree'}
 	<div class="webpage-diagram mt-5">
 		<div class="webpage-invisible">

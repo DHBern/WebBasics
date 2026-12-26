@@ -71,29 +71,37 @@ h1 {
 		}),
 
 		'basic-syntax': dragAndDrop({
-			title: 'Basic Syntax',
-			question: 'CSS consists of a selector, atttributes and values. In newer versions of CSS selectors can be nested.',
+			title: 'CSS Syntax',
+			question: 'Place each label in the matching part of this nested CSS example.',
 			items: [
-				{ id: 'selector', text: 'selector' },
-				{ id: 'attribute-1', text: 'attribute-1' },
-				{ id: 'attribute-2', text: 'attribute-2' },
-				{ id: 'value-1', text: 'value-1' },
-				{ id: 'value-2', text: 'value-2' }
+				{ id: 'card-selector', text: 'Card selector' },
+				{ id: 'text-color', text: 'Text color: navy' },
+				{ id: 'card-padding', text: 'Card padding: 1rem' },
+				{ id: 'title-selector', text: 'Title nested selector' },
+				{ id: 'title-size', text: 'Title font size: 2rem' },
+				{ id: 'featured-selector', text: 'Featured nested selector' },
+				{ id: 'featured-background', text: 'Featured card background: lightyellow' }
 			],
 			targets: [
-				{ id: 'selector', label: 'selector', displayText: '' },
-				{ id: 'attribute-1', label: 'attribute-1', displayText: '' },
-				{ id: 'attribute-2', label: 'attribute-2', displayText: '' },
-				{ id: 'value-1', label: 'value-1', displayText: '' },
-				{ id: 'value-2', label: 'value-2', displayText: '' }
+				{ id: 'card-selector-slot', label: 'Card selector', displayText: '.card' },
+				{ id: 'text-color-slot', label: 'Text color: navy', displayText: 'color: navy;' },
+				{ id: 'card-padding-slot', label: 'Card padding: 1rem', displayText: 'padding: 1rem;' },
+				{ id: 'title-selector-slot', label: 'Title nested selector', displayText: '.title' },
+				{ id: 'title-size-slot', label: 'Title font size: 2rem', displayText: 'font-size: 2rem;' },
+				{ id: 'featured-selector-slot', label: 'Featured nested selector', displayText: '&.featured' },
+				{ id: 'featured-background-slot', label: 'Featured card background: lightyellow', displayText: 'background-color: lightyellow;' }
 			],
 			answerKey: {
-				selector: 'selector',
-				"attribute-1": 'attribute-1',
-				"attribute-2": 'attribute-2',
-				"value-1": 'value-1',
-				"value-2": 'value-2'
-			}
+				'card-selector': 'card-selector-slot',
+				'text-color': 'text-color-slot',
+				'card-padding': 'card-padding-slot',
+				'title-selector': 'title-selector-slot',
+				'title-size': 'title-size-slot',
+				'featured-selector': 'featured-selector-slot',
+				'featured-background': 'featured-background-slot'
+			},
+			feedback:
+				'A CSS rule starts with a selector and has a declaration block in braces. Each declaration pairs a property with a value. In this example, `&.featured` nests a selector that matches an element when it has both the outer `.card` context and the `.featured` class. `.title` is another nested selector that targets a title inside `.card`. The nesting selector `&` refers to the parent selector, so `&.featured` represents `.card.featured`.'
 		})
 	}
 };
