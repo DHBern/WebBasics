@@ -100,7 +100,7 @@ export const urlStructureSection: CourseSectionDefinition = {
 				'search-type': 'query-search-type'
 			},
 			feedback: [
-				'Each query parameter is a name/value pair. `q=Digital%20Humanities` encodes the search term, `df=d` requests results from the past day and `ia=web` selects web results.'
+				'Each query parameter is a name/value pair. `q=Digital%20Humanities` encodes the search term, `df=d` requests results from the past day and `ia=web` selects web results. The names `q`, `df`, and `ia` have been chosen by DuckDuckGo and don\'t have any deeper meaning.'
 			]
 		}),
 		'url-encoding': dragAndDrop({

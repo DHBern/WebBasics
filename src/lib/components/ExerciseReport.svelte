@@ -33,6 +33,9 @@
 	onclick={() => {
 		opened = true;
 		dialog.showModal();
+		requestAnimationFrame(() => {
+			dialog.querySelector<HTMLTextAreaElement>('textarea')?.focus();
+		});
 	}}
 >
 	<span aria-hidden="true">!</span>
@@ -63,6 +66,7 @@
 		<ReportEditor
 			saved={questionId ? $progress.exerciseComments[commentKey]?.text : ''}
 			{demo}
+			onSaved={() => dialog.close()}
 			save={(text) => {
 				if (!questionId) throw new Error('No target was specified for this comment.');
 				saveExerciseComment(questionId, text, targetTitle);

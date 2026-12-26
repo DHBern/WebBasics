@@ -46,8 +46,7 @@
 		</p>
 		<h1 class="mt-4 max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl">WebBasics</h1>
 		<p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">
-			Review concepts in short sections. Your answers are saved in this browser and can be exported
-			when a course is complete.
+			Review concepts in short sections.
 		</p>
 		<div class="mt-8 inline-flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
 			<label class="text-sm font-semibold text-slate-700" for="landing-background-color">

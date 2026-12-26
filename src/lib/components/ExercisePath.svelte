@@ -97,12 +97,16 @@
 			if (target.feedback) {
 				return { questionId: undefined, d: '' };
 			}
+			const firstBridgeToExercise =
+				source.bridgeBox && target.questionId && !target.bridgeBox;
 			const from = bounds(source);
 			const to = bounds(target);
 			const fromRatio = source.bridgeBox ? 0.5 : attachment(source.elements[0], 'bottom');
 			const toRatio = target.bridgeBox ? 0.5 : attachment(target.elements[0], 'top');
 			return {
-				questionId: source.questionId ?? target.questionId,
+				questionId: firstBridgeToExercise
+					? undefined
+					: source.questionId ?? target.questionId,
 				d: source.feedback || target.feedback
 					? feedbackCurve(
 							from.left + from.width * fromRatio - origin.left,
@@ -124,8 +128,12 @@
 		let frame = 0;
 		frame = requestAnimationFrame(updateLines);
 		const updateOnFeedbackDemo = () => {
-			cancelAnimationFrame(frame);
-			frame = requestAnimationFrame(updateLines);
+			for (const delay of [0, 340]) {
+				window.setTimeout(() => {
+					cancelAnimationFrame(frame);
+					frame = requestAnimationFrame(updateLines);
+				}, delay);
+			}
 		};
 		window.addEventListener('exercise-path-update', updateOnFeedbackDemo);
 		return () => {

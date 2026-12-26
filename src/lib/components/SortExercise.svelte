@@ -122,6 +122,7 @@
 			submitError = hasInvalidArea
 				? 'Place every heading in the order or invalid area before submitting.'
 				: 'Place every item in the order before submitting.';
+			window.dispatchEvent(new CustomEvent('exercise-path-update'));
 			return;
 		}
 		if (!hasInvalidArea && orderedItems.length > orderTargets.length) {

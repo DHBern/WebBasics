@@ -2,11 +2,13 @@
 	let {
 		saved = '',
 		save,
-		demo = false
+		demo = false,
+		onSaved
 	}: {
 		saved?: string;
 		save: (text: string) => void;
 		demo?: boolean;
+		onSaved?: () => void;
 	} = $props();
 	const id = $props.id();
 	let draft = $state('');
@@ -27,8 +29,17 @@
 			save(text);
 			editing = false;
 			status = text.trim() ? 'Comment saved in this browser.' : 'Comment removed.';
+			onSaved?.();
 		} catch (cause) {
 			error = cause instanceof Error ? cause.message : 'Your comment could not be saved.';
+		}
+	}
+
+	function handleKeydown(event: KeyboardEvent) {
+		if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+			event.preventDefault();
+			const form = (event.currentTarget as HTMLTextAreaElement).form;
+			form?.requestSubmit();
 		}
 	}
 </script>
@@ -44,7 +55,9 @@
 			draft = event.currentTarget.value;
 			editing = true;
 			status = '';
-		}}></textarea>
+		}}
+		onkeydown={handleKeydown}
+	></textarea>
 	<p class="mt-2 text-xs text-slate-600">
 		Saved comments stay in this browser and are included in your JSON export. You can edit them at
 		any time. Save an empty comment to remove a previously saved one.

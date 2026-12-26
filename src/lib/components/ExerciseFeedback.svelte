@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import type { Snippet } from 'svelte';
 	import { renderMarkdown } from '#lib/content/markdown.js';
 	import ExerciseCard from './ExerciseCard.svelte';
@@ -23,6 +24,14 @@
 		demo?: boolean;
 		noReporting?: boolean;
 	} = $props();
+
+	onMount(() => {
+		window.dispatchEvent(new CustomEvent('exercise-path-update'));
+		window.setTimeout(
+			() => window.dispatchEvent(new CustomEvent('exercise-path-update')),
+			340
+		);
+	});
 </script>
 
 <aside

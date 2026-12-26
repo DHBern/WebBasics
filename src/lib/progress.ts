@@ -356,14 +356,28 @@ export function resetCourseComments(courseId: string) {
 		...current,
 		exerciseComments: Object.fromEntries(
 			Object.entries(current.exerciseComments).filter(
-				([key, comment]) =>
-					(comment.courseId ?? (key.startsWith(`${courseId}:`) ? courseId : '')) !== courseId
+				([key, comment]) => {
+					const ownerCourse =
+						comment.courseId ??
+						courseByQuestionId.get(comment.targetId)?.id ??
+						(key.startsWith(`${courseId}:`) ? courseId : '');
+					return ownerCourse !== courseId;
+				}
 			)
 		),
 		sectionComments: Object.fromEntries(
 			Object.entries(current.sectionComments).filter(
-				([key, comment]) =>
-					(comment.courseId ?? (key.startsWith(`${courseId}:`) ? courseId : '')) !== courseId
+				([key, comment]) => {
+					const owner =
+						courses.find((course) =>
+							course.sections.some((candidate) => candidate.id === comment.targetId)
+						);
+					const ownerCourse =
+						comment.courseId ??
+						owner?.id ??
+						(key.startsWith(`${courseId}:`) ? courseId : '');
+					return ownerCourse !== courseId;
+				}
 			)
 		)
 	};

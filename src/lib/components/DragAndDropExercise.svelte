@@ -154,6 +154,7 @@
 		const complete = Object.keys(question.answerKey).every((itemId) => placements[itemId]);
 		if (!complete) {
 			submitError = 'Place every required item before submitting.';
+			window.dispatchEvent(new CustomEvent('exercise-path-update'));
 			return;
 		}
 		const isCorrect = question.items.every((item) =>
