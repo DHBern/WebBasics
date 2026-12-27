@@ -1,4 +1,4 @@
-# WebBasics
+# Web Basics I
 
 A static web app using SvelteKit 3, Svelte 5, TypeScript, Tailwind CSS 4,
 mdsvex, and `@sveltejs/adapter-static`. Dependencies are managed with npm and

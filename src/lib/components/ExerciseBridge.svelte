@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { onMount, type Snippet } from 'svelte';
+	import { getContext, onMount, type Snippet } from 'svelte';
 	import type { ContentBlock } from '#lib/content/types.js';
+	import { exerciseBridgeId } from '#lib/content/bridge-id.js';
 	import ContentBlockRenderer from './ContentBlockRenderer.svelte';
 	import ExerciseReport from './ExerciseReport.svelte';
 
@@ -26,14 +27,9 @@
 		noReporting?: boolean;
 	} = $props();
 	let alignment = $state(0.5);
-	let bridgeId = $derived(
-		id ??
-			(title
-				.toLowerCase()
-				.normalize('NFKD')
-				.replace(/[^a-z0-9]+/g, '-')
-				.replace(/^-|-$/g, '') || 'bridge')
-	);
+	const getSectionId = getContext<(() => string | undefined) | undefined>('exercise-bridge-section');
+	let sectionId = $derived(getSectionId?.());
+	let bridgeId = $derived(exerciseBridgeId(sectionId, title, id));
 
 	onMount(() => {
 		alignment = Math.random();
@@ -58,6 +54,7 @@
 			<ExerciseReport
 				questionId={bridgeId}
 				targetTitle={title}
+				{sectionId}
 				{demo}
 			/>
 		{/if}

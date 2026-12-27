@@ -183,7 +183,7 @@
 <aside class="course-sidebar" class:course-sidebar-collapsed={navigationCollapsed}>
 	<div class="flex items-center justify-between gap-3">
 		{#if !navigationCollapsed}
-			<a class="font-bold text-slate-950" href={resolve('/')}>WebBasics</a>
+			<a class="font-bold text-slate-950" href={resolve('/')}>Web Basics I</a>
 		{/if}
 		<button
 			class="desktop-nav-toggle"

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { onMount, type ComponentType, type SvelteComponent } from 'svelte';
+	import { onMount, setContext, type ComponentType, type SvelteComponent } from 'svelte';
 	import { createDebugMode } from '#lib/debug.svelte.js';
 	import CourseNavigation from '#lib/components/CourseNavigation.svelte';
 	import CourseCompletion from '#lib/components/CourseCompletion.svelte';
@@ -10,6 +10,7 @@
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
+	setContext('exercise-bridge-section', () => data.section.id);
 	const debug = createDebugMode();
 	let sectionComponents = $derived(
 		courseComponents[data.course.id as keyof typeof courseComponents].sections

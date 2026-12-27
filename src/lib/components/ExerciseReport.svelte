@@ -1,22 +1,27 @@
 <script lang="ts">
 	import { progress, saveExerciseComment } from '#lib/progress.js';
-	import { courseByQuestionId } from '#lib/content/course.js';
+	import { courseByQuestionId, courses } from '#lib/content/course.js';
 	import { exerciseCommentStorageKey } from '#lib/storage-keys.js';
 	import ReportEditor from './ReportEditor.svelte';
 
 	let {
 		questionId,
 		demo = false,
-		targetTitle
+		targetTitle,
+		sectionId
 	}: {
 		questionId?: string;
 		demo?: boolean;
 		targetTitle?: string;
+		sectionId?: string;
 	} = $props();
 	let dialog: HTMLDialogElement;
 	const id = $props.id();
 	let opened = $state(false);
-	const course = $derived(questionId ? courseByQuestionId.get(questionId) : undefined);
+	const course = $derived(
+		(questionId ? courseByQuestionId.get(questionId) : undefined) ??
+			courses.find((item) => item.sections.some((section) => section.id === sectionId))
+	);
 	const commentKey = $derived(
 		questionId && course ? exerciseCommentStorageKey(course.id, questionId) : (questionId ?? '')
 	);
@@ -38,7 +43,17 @@
 		});
 	}}
 >
-	<span aria-hidden="true">!</span>
+	<svg
+		aria-hidden="true"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		stroke-width="1.8"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+	>
+		<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" />
+	</svg>
 	{#if questionId && $progress.exerciseComments[commentKey]}<span
 			class="report-saved"
 			aria-hidden="true"
@@ -69,7 +84,7 @@
 			onSaved={() => dialog.close()}
 			save={(text) => {
 				if (!questionId) throw new Error('No target was specified for this comment.');
-				saveExerciseComment(questionId, text, targetTitle);
+				saveExerciseComment(questionId, text, targetTitle, sectionId);
 			}}
 		/>
 	{/if}
@@ -93,6 +108,10 @@
 		box-shadow: 0 2px 6px rgb(15 23 42 / 12%);
 		cursor: pointer;
 		z-index: 2;
+	}
+	.exercise-report-trigger svg {
+		width: 1.25rem;
+		height: 1.25rem;
 	}
 	.exercise-report-trigger:hover {
 		background: #f1f5f9;

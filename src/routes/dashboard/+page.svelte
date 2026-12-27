@@ -362,7 +362,7 @@
 </script>
 
 <svelte:head>
-	<title>Instructor analysis — WebBasics</title>
+	<title>Instructor analysis — Web Basics I</title>
 	<meta
 		name="description"
 		content="Analyze anonymized course submissions locally in your browser."
@@ -372,7 +372,7 @@
 <main class="min-h-screen bg-slate-50 text-slate-900">
 	<header class="border-b border-slate-200 bg-white">
 		<div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-			<a href={resolve('/')} class="text-lg font-bold tracking-tight">WebBasics</a>
+			<a href={resolve('/')} class="text-lg font-bold tracking-tight">Web Basics I</a>
 			<a
 				class="text-sm font-medium text-slate-600 underline underline-offset-4 hover:text-slate-950"
 				href={resolve('/')}
@@ -388,6 +388,14 @@
 			Upload multiple JSON submissions to compare question and option error rates. Files are read
 			and analyzed in this browser only; they are not sent to a server or saved by this dashboard.
 		</p>
+		<nav
+			class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-orange-800"
+			aria-label="Dashboard sections"
+		>
+			<a class="underline underline-offset-4" href="#section-comments">Section comments</a>
+			<a class="underline underline-offset-4" href="#exercise-comments">Exercise comments</a>
+			<a class="underline underline-offset-4" href="#exercise-results">Exercise results</a>
+		</nav>
 		<p
 			class="mt-3 max-w-3xl rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950"
 		>
@@ -440,14 +448,21 @@
 			</section>
 		{/if}
 
-		<section class="mt-8" aria-labelledby="section-comments-title">
+		<section id="section-comments" class="mt-8 scroll-mt-6" aria-labelledby="section-comments-title">
 			<h2 id="section-comments-title" class="text-2xl font-bold">Section comments</h2>
 			{#if sectionComments.length}
-				<div class="mt-3 space-y-5">
+				<div class="mt-3 space-y-3">
 					{#each sectionCommentGroups as [courseName, comments]}
-						<section>
-							<h3 class="text-lg font-bold">{courseName}</h3>
-							<ul class="mt-2 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white px-4">
+						<details class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+							<summary
+								class="flex cursor-pointer items-center justify-between gap-4 p-4 font-semibold"
+							>
+								<span>{courseName}</span>
+								<span class="text-sm font-normal text-slate-600"
+									>{comments.length} {comments.length === 1 ? 'comment' : 'comments'}</span
+								>
+							</summary>
+							<ul class="divide-y divide-slate-200 border-t border-slate-200 px-4">
 								{#each comments as comment, index (index)}
 									<li class="py-4">
 										<a
@@ -458,7 +473,7 @@
 										>
 											<div class="flex items-start justify-between gap-4">
 												<div class="min-w-0 flex-1">
-													<h4 class="font-semibold">{comment.title}</h4>
+													<h3 class="font-semibold">{comment.title}</h3>
 													<p class="mt-2 whitespace-pre-wrap break-words">{comment.text}</p>
 												</div>
 												<span
@@ -470,7 +485,7 @@
 									</li>
 								{/each}
 							</ul>
-						</section>
+						</details>
 					{/each}
 				</div>
 			{:else}
@@ -478,18 +493,41 @@
 			{/if}
 		</section>
 
-		<section class="mt-8" aria-labelledby="exercise-comments-title">
+		<section
+			id="exercise-comments"
+			class="mt-8 scroll-mt-6"
+			aria-labelledby="exercise-comments-title"
+		>
 			<h2 id="exercise-comments-title" class="text-2xl font-bold">Exercise comments</h2>
 			{#if exerciseComments.length}
-				<div class="mt-3 space-y-5">
+				<div class="mt-3 space-y-3">
 					{#each exerciseCommentGroups as [courseName, sections]}
-						<section>
-							<h3 class="text-lg font-bold">{courseName}</h3>
-							<div class="mt-2 space-y-4">
+						{@const count = [...sections.values()].reduce(
+							(total, comments) => total + comments.length,
+							0
+						)}
+						<details class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+							<summary
+								class="flex cursor-pointer items-center justify-between gap-4 p-4 font-semibold"
+							>
+								<span>{courseName}</span>
+								<span class="text-sm font-normal text-slate-600"
+									>{count} {count === 1 ? 'comment' : 'comments'}</span
+								>
+							</summary>
+							<div class="space-y-3 border-t border-slate-200 p-3">
 								{#each sections as [sectionName, comments]}
-									<section>
-										<h4 class="text-sm font-semibold text-slate-700">{sectionName}</h4>
-										<ul class="mt-2 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white px-4">
+									<details class="overflow-hidden rounded-lg border border-slate-200 bg-white">
+										<summary
+											class="flex cursor-pointer items-center justify-between gap-4 p-3 text-sm font-semibold"
+										>
+											<span>{sectionName}</span>
+											<span class="font-normal text-slate-600"
+												>{comments.length}
+												{comments.length === 1 ? 'comment' : 'comments'}</span
+											>
+										</summary>
+										<ul class="divide-y divide-slate-200 border-t border-slate-200 px-4">
 											{#each comments as comment, index (index)}
 												<li class="py-4">
 													<a
@@ -514,10 +552,10 @@
 												</li>
 											{/each}
 										</ul>
-									</section>
+									</details>
 								{/each}
 							</div>
-						</section>
+						</details>
 					{/each}
 				</div>
 			{:else}
@@ -525,10 +563,10 @@
 			{/if}
 		</section>
 
-		<section class="mt-8">
+		<section id="exercise-results" class="mt-8 scroll-mt-6" aria-labelledby="exercise-results-title">
 			<div class="flex flex-wrap items-end justify-between gap-3">
 				<div>
-					<h2 class="text-2xl font-bold">Exercise results</h2>
+					<h2 id="exercise-results-title" class="text-2xl font-bold">Exercise results</h2>
 					<p class="mt-1 text-sm text-slate-600">
 						Results are grouped by question ID within each course, with separate revision
 						breakdowns. Each revision keeps its original grading, options, and any submitted Bonus

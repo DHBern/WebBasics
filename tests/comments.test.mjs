@@ -6,6 +6,7 @@ import {
 	restoreComments,
 	updateComment
 } from '../src/lib/content/comments.ts';
+import { exerciseBridgeId } from '../src/lib/content/bridge-id.ts';
 import { renderDashboardMarkdown } from '../src/lib/content/markdown.ts';
 
 const comment = {
@@ -51,6 +52,15 @@ test('editing replaces a saved comment and clearing removes it from the exported
 	assert.equal(original.example.text, 'The instructions are confusing.');
 	assert.equal(Object.values(edited).length, 1);
 	assert.deepEqual(updateComment(edited, { ...comment, text: ' \n ' }), {});
+});
+
+test('exercise bridge comments use section-specific slugs', () => {
+	assert.equal(exerciseBridgeId('url-structure', 'Next up:'), 'url-structure-next-up');
+	assert.equal(exerciseBridgeId('comments', 'Next up:'), 'comments-next-up');
+	assert.notEqual(
+		exerciseBridgeId('url-structure', 'Next up:'),
+		exerciseBridgeId('comments', 'Next up:')
+	);
 });
 
 test('dashboard renders highlighted HTML fences while escaping uploaded raw HTML', () => {

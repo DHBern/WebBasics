@@ -144,14 +144,19 @@ export function hydrateProgress() {
 			const questionId = storedKey.includes(':')
 				? storedKey.slice(storedKey.indexOf(':') + 1)
 				: comment.targetId;
-			const course = courseByQuestionId.get(questionId);
-			const section = questionSection(questionId);
+			const course =
+				courseByQuestionId.get(questionId) ??
+				courses.find((item) => item.sections.some((section) => section.id === comment.sectionId));
+			const section =
+				questionSection(questionId) ??
+				course?.sections.find((item) => item.id === comment.sectionId);
 			const key = course ? exerciseCommentStorageKey(course.id, questionId) : storedKey;
 			exerciseComments[key] = {
 				...comment,
 				targetId: questionId,
-				courseId: course?.id,
-				sectionId: section?.id ?? ''
+				courseId: course?.id ?? comment.courseId,
+				sectionId: section?.id ?? comment.sectionId,
+				sectionTitle: section?.title ?? comment.sectionTitle
 			};
 		}
 		restored.exerciseComments = exerciseComments;
@@ -259,11 +264,15 @@ export function hydrateProgress() {
 			);
 			for (const [key, comment] of Object.entries(courseExerciseComments)) {
 				const questionId = key.includes(':') ? key.slice(key.indexOf(':') + 1) : comment.targetId;
+				const section =
+					questionSection(questionId) ??
+					course.sections.find((item) => item.id === comment.sectionId);
 				restored.exerciseComments[exerciseCommentStorageKey(course.id, questionId)] = {
 					...comment,
 					targetId: questionId,
 					courseId: course.id,
-					sectionId: questionSection(questionId)?.id ?? ''
+					sectionId: section?.id ?? comment.sectionId,
+					sectionTitle: section?.title ?? comment.sectionTitle
 				};
 			}
 			const courseSectionComments = restoreComments(
@@ -386,46 +395,33 @@ export function resetCourseComments(courseId: string) {
 	progressError.set('');
 }
 
-export function saveExerciseComment(questionId: string, text: string, targetTitle?: string) {
+export function saveExerciseComment(
+	questionId: string,
+	text: string,
+	targetTitle?: string,
+	targetSectionId?: string
+) {
 	const question = getQuestion(questionId);
-	const section = questionSection(questionId);
-	const course = courseByQuestionId.get(questionId);
 	if (!question && !targetTitle) {
 		throw new Error('The exercise for this comment could not be found.');
 	}
+	const course =
+		courseByQuestionId.get(questionId) ??
+		courses.find((item) => item.sections.some((section) => section.id === targetSectionId));
+	const section =
+		questionSection(questionId) ?? course?.sections.find((item) => item.id === targetSectionId);
 	const current = get(progress);
 	const key = course ? exerciseCommentStorageKey(course.id, questionId) : questionId;
-	if (!question || !section) {
-		const next = {
-			...current,
-			exerciseComments: updateComment(
-				current.exerciseComments,
-				{
-					targetId: questionId,
-					title: targetTitle ?? questionId,
-					sectionId: '',
-					sectionTitle: '',
-					revision: '',
-					text,
-					updatedAt: new Date().toISOString()
-				},
-				key
-			)
-		};
-		persist(next);
-		progress.set(next);
-		return;
-	}
 	const next = {
 		...current,
 		exerciseComments: updateComment(
 			current.exerciseComments,
 			{
-				targetId: question.id,
-				title: question.prompt,
-				sectionId: section.id,
-				sectionTitle: section.title,
-				revision: questionRevision(question),
+				targetId: question?.id ?? questionId,
+				title: question?.prompt ?? targetTitle ?? questionId,
+				sectionId: section?.id ?? targetSectionId ?? '',
+				sectionTitle: section?.title ?? '',
+				revision: question ? questionRevision(question) : '',
 				text,
 				updatedAt: new Date().toISOString(),
 				courseId: course?.id

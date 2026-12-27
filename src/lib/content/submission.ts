@@ -4,7 +4,9 @@ import {
 	questionRevision,
 	questionSection,
 	getCourse,
-	getCourseQuestionList
+	getCourseQuestionList,
+	courses,
+	courseByQuestionId
 } from './course.js';
 import { bonusQuestionIds } from './course-flow.js';
 import { progress } from '#lib/progress.js';
@@ -111,8 +113,16 @@ export async function makeSubmission(courseId = 'html'): Promise<SubmissionFile>
 		courseId: course.id,
 		courseTitle: course.title,
 		createdAt: new Date().toISOString(),
-		exerciseComments: Object.values(saved.exerciseComments),
-		sectionComments: Object.values(saved.sectionComments),
+		exerciseComments: Object.values(saved.exerciseComments).filter(
+			(comment) =>
+				(comment.courseId ?? courseByQuestionId.get(comment.targetId)?.id) === course.id
+		),
+		sectionComments: Object.values(saved.sectionComments).filter((comment) => {
+			const owner = courses.find((item) =>
+				item.sections.some((section) => section.id === comment.targetId)
+			);
+			return (comment.courseId ?? owner?.id) === course.id;
+		}),
 		answers: courseQuestions
 			.filter((question) => answers[answerStorageKey(courseId, question.id)])
 			.map((question) => serializeQuestionAnswer(courseId, question, answers))
