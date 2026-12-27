@@ -3,6 +3,7 @@
 	import { courseByQuestionId, courses } from '#lib/content/course.js';
 	import { exerciseCommentStorageKey } from '#lib/storage-keys.js';
 	import ReportEditor from './ReportEditor.svelte';
+	import Button from './Button.svelte';
 
 	let {
 		questionId,
@@ -65,11 +66,11 @@
 		<h2 id={`${id}-title`} class="text-lg font-bold">
 			Help improve this block
 		</h2>
-		<button
+		<Button
 			type="button"
-			class="button-secondary"
+			variant="secondary"
 			aria-label="Close comment dialog"
-			onclick={() => dialog.close()}>Close</button
+			onclick={() => dialog.close()}>Close</Button
 		>
 	</div>
 	<p class="mt-3 text-sm text-slate-600">
@@ -117,7 +118,7 @@
 		background: #f1f5f9;
 	}
 	.exercise-report-trigger:focus-visible {
-		outline: 2px solid #c2410c;
+		outline: 2px solid var(--color-brand);
 		outline-offset: 3px;
 	}
 	.report-saved {

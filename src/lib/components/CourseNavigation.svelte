@@ -7,6 +7,7 @@
 	import { bonusQuestionIds } from '#lib/content/course-flow.js';
 	import { answerStorageKey } from '#lib/storage-keys.js';
 	import type { Question } from '#lib/content/types.js';
+	import CourseNavLink from './CourseNavLink.svelte';
 
 	let {
 		activeCourse = 'html',
@@ -180,13 +181,16 @@
 	}
 </script>
 
-<aside class="course-sidebar" class:course-sidebar-collapsed={navigationCollapsed}>
-	<div class="flex items-center justify-between gap-3">
+<aside
+	class="course-sidebar sticky top-0 h-screen overflow-y-auto border-r border-r-surface-border bg-white px-4 py-6"
+	class:course-sidebar-collapsed={navigationCollapsed}
+>
+	<div class="course-nav-header flex items-center justify-between gap-3">
 		{#if !navigationCollapsed}
 			<a class="font-bold text-slate-950" href={resolve('/')}>Web Basics I</a>
 		{/if}
 		<button
-			class="desktop-nav-toggle"
+			class="desktop-nav-toggle inline-grid h-8 w-8 flex-none cursor-pointer place-items-center rounded-lg border border-control-border bg-white [font-size:1.25rem] font-bold text-ink-muted"
 			type="button"
 			aria-expanded={!navigationCollapsed}
 			aria-controls="course-navigation-panel"
@@ -199,7 +203,7 @@
 			>
 		</button>
 		<button
-			class="mobile-nav-toggle"
+			class="mobile-nav-toggle rounded-lg border border-control-border bg-white px-[0.65rem] py-[0.45rem] [font-size:0.75rem] font-[650] text-ink-muted"
 			type="button"
 			aria-expanded={navigationOpen}
 			aria-controls="course-navigation-panel"
@@ -208,7 +212,7 @@
 			{navigationOpen ? 'Close menu' : 'Course menu'}
 		</button>
 	</div>
-	<div class="mt-5 flex items-center justify-between gap-2">
+	<div class="course-nav-summary mt-5 flex items-center justify-between gap-2">
 		<a class="text-sm font-semibold text-slate-700 hover:text-orange-700" href={courseWelcome}>
 			{courseTitle}
 		</a>
@@ -223,27 +227,20 @@
 		class:course-nav-panel-open={navigationOpen}
 	>
 		<nav class="mt-3 space-y-1" aria-label={`${courseTitle} sections`}>
-			<a
-				class="section-link"
-				class:section-link-active={activeSection === ''}
-				href={courseWelcome}
-				aria-current={activeSection === '' ? 'page' : undefined}
-			>
+			<CourseNavLink active={activeSection === ''} href={courseWelcome}>
 				<span>Welcome</span>
-			</a>
+			</CourseNavLink>
 			{#each courseSections as section (section.id)}
 				{@const questions = sectionQuestions(section.id)}
 				{@const answered = questions.filter(
 					(question) => $progress.answers[answerKey(question)]
 				).length}
-				<a
-					class="section-link"
-					class:section-link-active={activeSection === section.id}
+				<CourseNavLink
+					active={activeSection === section.id}
 					href={`${resolve('/courses/[course]/[section]', {
 						course: activeCourse,
 						section: section.id
 					})}/${debug.query}`}
-					aria-current={activeSection === section.id ? 'page' : undefined}
 				>
 					<span class="min-w-0 flex-1">
 						<span class="block">{section.title}</span>
@@ -251,7 +248,7 @@
 							>{answered}/{questions.length} answered</span
 						>
 					</span>
-				</a>
+				</CourseNavLink>
 				{#if activeSection === section.id}
 					<div class="section-toc">
 						<div bind:this={sectionTocLineElement} class="section-toc-list">

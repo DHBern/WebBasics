@@ -2,10 +2,11 @@
 	import { resolve } from '$app/paths';
 	import { onMount, setContext, type ComponentType, type SvelteComponent } from 'svelte';
 	import { createDebugMode } from '#lib/debug.svelte.js';
-	import CourseNavigation from '#lib/components/CourseNavigation.svelte';
+	import CourseLayout from '#lib/components/CourseLayout.svelte';
 	import CourseCompletion from '#lib/components/CourseCompletion.svelte';
 	import ExercisePath from '#lib/components/ExercisePath.svelte';
 	import SectionReport from '#lib/components/SectionReport.svelte';
+	import ButtonLink from '#lib/components/ButtonLink.svelte';
 	import { courseComponents } from '#lib/content/course-components.js';
 	import type { PageData } from './$types';
 
@@ -55,12 +56,7 @@
 	<title>{data.section.title} — {data.course.title}</title>
 </svelte:head>
 
-<div class="course-page-layout">
-	<CourseNavigation
-		activeCourse={data.course.id as 'html' | 'css' | 'advanced-concepts'}
-		activeSection={data.section.id}
-	/>
-	<main class="course-content">
+<CourseLayout course={data.course.id as 'html' | 'css' | 'advanced-concepts'} section={data.section.id}>
 		{#key data.section.id}
 			{#if data.section.id === 'course-completion'}
 				<ExercisePath plain>
@@ -85,20 +81,19 @@
 				</ExercisePath>
 			{/if}
 		{/key}
-	</main>
-</div>
+</CourseLayout>
 
 {#snippet sectionNavigation()}
 	{#if nextSection}
-		<a
-			class="mt-4 button-primary"
+		<ButtonLink
+			class="mt-4"
 			href={`${resolve('/courses/[course]/[section]', {
 				course: data.course.id,
 				section: nextSection.id
 			})}/${debug.query}`}
 		>
 			{nextSection.id === 'course-completion' ? 'Course completion →' : 'Next section →'}
-		</a
+		</ButtonLink
 		>
 	{:else if data.course.id === 'html'}
 			<p>Course completion options are available in the final section.</p>

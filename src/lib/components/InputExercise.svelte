@@ -10,6 +10,8 @@
 	import ExerciseDebug from './ExerciseDebug.svelte';
 	import ExerciseChangeAlert from './ExerciseChangeAlert.svelte';
 	import ContentBlockRenderer from './ContentBlockRenderer.svelte';
+	import ExerciseShell from './ExerciseShell.svelte';
+	import Button from './Button.svelte';
 
 	let { question, bonusId }: { question: InputQuestion; bonusId?: string } = $props();
 	let storageKey = $derived(
@@ -68,13 +70,7 @@
 	}
 </script>
 
-<section
-	id={question.id}
-	class="exercise-card"
-	class:exercise-submitted={Boolean(firstAttempt)}
-	data-question-id={question.id}
-	aria-labelledby={`${question.id}-prompt`}
->
+<ExerciseShell id={question.id} submitted={Boolean(firstAttempt)}>
 	<ExercisePrompt id={question.id} prompt={question.prompt} />
 	<ExerciseReport questionId={question.id} />
 	<ExerciseDebug
@@ -116,7 +112,7 @@
 		{:else}
 			<p class="mt-3 whitespace-pre-wrap" role="status">Submitted response: {saved.textResponse}</p>
 		{/if}
-		<button class="button-secondary mt-2" onclick={edit}>Edit answer</button>
+		<Button variant="secondary" class="mt-2" onclick={edit}>Edit answer</Button>
 	{:else}
 		{#if question.fields?.length}
 			{#each question.fields as field (field.id)}
@@ -130,13 +126,14 @@
 					bind:value={fieldDraft[field.id]}
 				></textarea>
 			{/each}
-			<button
-				class="button-secondary mt-2"
+			<Button
+				variant="secondary"
+				class="mt-2"
 				disabled={!question.fields.every((field) => fieldDraft[field.id]?.trim())}
 				onclick={submit}
 			>
 				{editing ? 'Save answer' : 'Submit response'}
-			</button>
+			</Button>
 		{:else}
 			<label class="mt-3 block text-sm font-semibold" for={`${question.id}-response`}
 				>Your response</label
@@ -147,13 +144,13 @@
 				rows="4"
 				bind:value={draft}
 			></textarea>
-			<button class="button-secondary mt-2" disabled={!draft.trim()} onclick={submit}
-				>{editing ? 'Save answer' : 'Submit response'}</button
+			<Button variant="secondary" class="mt-2" disabled={!draft.trim()} onclick={submit}
+				>{editing ? 'Save answer' : 'Submit response'}</Button
 			>
 		{/if}
 	{/if}
 	{#if submitError}<p class="mt-2 text-sm text-rose-800" role="alert">{submitError}</p>{/if}
-</section>
+</ExerciseShell>
 
 {#if firstAttempt && (question.feedback || bonusId)}
 	<ExerciseFeedback feedback={question.feedback} id={question.id} {bonusId} />

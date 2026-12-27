@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Button from './Button.svelte';
+
 	let {
 		saved = '',
 		save,
@@ -62,8 +64,8 @@
 		Saved comments stay in this browser and are included in your JSON export. You can edit them at
 		any time. Save an empty comment to remove a previously saved one.
 	</p>
-	<button type="submit" class="button-secondary mt-3"
-		>{saved ? 'Save changes' : 'Save comment'}</button
+	<Button type="submit" variant="secondary" class="mt-3"
+		>{saved ? 'Save changes' : 'Save comment'}</Button
 	>
 	{#if status}<p class="mt-2 text-sm text-slate-600" role="status">{status}</p>{/if}
 	{#if error}<p class="mt-2 text-sm text-rose-800" role="alert">{error}</p>{/if}

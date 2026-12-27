@@ -87,7 +87,7 @@
 	}
 
 	.help-trigger:focus-visible {
-		outline: 2px solid #c2410c;
+		outline: 2px solid var(--color-brand);
 		outline-offset: 2px;
 	}
 

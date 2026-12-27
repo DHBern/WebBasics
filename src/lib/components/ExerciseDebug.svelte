@@ -1,12 +1,13 @@
 <script lang="ts">
 	import { createDebugMode } from '#lib/debug.svelte.js';
+	import Button from './Button.svelte';
 
 	let { fill, disabled = false }: { fill: () => void; disabled?: boolean } = $props();
 	const debug = createDebugMode();
 </script>
 
 {#if debug.enabled}
-	<button class="button-secondary bg-blue-100" type="button" onclick={fill} {disabled}
-		>Debug: fill randomly</button
+	<Button variant="secondary" type="button" onclick={fill} {disabled}
+		>Debug: fill randomly</Button
 	>
 {/if}

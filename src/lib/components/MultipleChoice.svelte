@@ -9,6 +9,8 @@
 	import ExerciseChangeAlert from './ExerciseChangeAlert.svelte';
 	import ExerciseReport from './ExerciseReport.svelte';
 	import ContentBlockRenderer from './ContentBlockRenderer.svelte';
+	import ExerciseShell from './ExerciseShell.svelte';
+	import Button from './Button.svelte';
 
 	let {
 		question,
@@ -80,14 +82,7 @@
 	}
 </script>
 
-<section
-	id={question.id}
-	class="exercise-card"
-	class:exercise-card-wide={targetWidth === 'wide'}
-	class:exercise-submitted={Boolean(firstAttempt)}
-	data-question-id={question.id}
-	aria-labelledby={`${question.id}-prompt`}
->
+<ExerciseShell id={question.id} wide={targetWidth === 'wide'} submitted={Boolean(firstAttempt)}>
 	<ExercisePrompt id={question.id} prompt={question.prompt} />
 	<ExerciseReport questionId={question.id} />
 
@@ -143,7 +138,7 @@
 	</fieldset>
 
 	{#if !saved}
-		<button class="button-primary mt-4" onclick={submit}>Submit answer</button>
+		<Button class="mt-4" onclick={submit}>Submit answer</Button>
 	{:else}
 		<div class="mt-3 flex items-center gap-3">
 			<p
@@ -153,7 +148,7 @@
 			>
 				{saved.isCorrect ? 'Correct' : 'Not quite'}
 			</p>
-			<button class="button-secondary" onclick={tryAgain}>Try again</button>
+			<Button variant="secondary" onclick={tryAgain}>Try again</Button>
 		</div>
 	{/if}
 
@@ -167,7 +162,7 @@
 	{#if submitError}
 		<p class="mt-3 text-sm text-rose-800" role="alert">{submitError}</p>
 	{/if}
-</section>
+</ExerciseShell>
 
 {#if firstAttempt && (question.feedback || bonusId)}
 	<ExerciseFeedback feedback={question.feedback} id={question.id} {bonusId} />

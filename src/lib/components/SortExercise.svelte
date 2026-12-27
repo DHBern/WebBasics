@@ -13,6 +13,8 @@
 	import ExerciseDebug from './ExerciseDebug.svelte';
 	import ExerciseChangeAlert from './ExerciseChangeAlert.svelte';
 	import ContentBlockRenderer from './ContentBlockRenderer.svelte';
+	import ExerciseShell from './ExerciseShell.svelte';
+	import Button from './Button.svelte';
 	import { initializeDndDragGhost } from '#lib/dnd-drag-ghost.js';
 
 	let { question, bonusId }: { question: SortQuestion; bonusId?: string } = $props();
@@ -186,13 +188,7 @@
 	}
 </script>
 
-<section
-	id={question.id}
-	class="exercise-card"
-	class:exercise-submitted={Boolean(firstAttempt)}
-	data-question-id={question.id}
-	aria-labelledby={`${question.id}-prompt`}
->
+<ExerciseShell id={question.id} submitted={Boolean(firstAttempt)}>
 	<ExerciseReport questionId={question.id} />
 	<div class="flex items-start justify-between gap-3">
 		<div class="min-w-0">
@@ -306,15 +302,15 @@
 
 	<div class="mt-5 flex flex-wrap gap-2">
 		{#if saved}
-			<button class="button-secondary" disabled={dragging} onclick={tryAgain}>Try again</button>
+			<Button variant="secondary" disabled={dragging} onclick={tryAgain}>Try again</Button>
 		{/if}
 		{#if hasInvalidArea && question.id !== 'heading-order'}
-			<button class="button-secondary" disabled={dragging} onclick={removeAll}>Remove all</button>
+			<Button variant="secondary" disabled={dragging} onclick={removeAll}>Remove all</Button>
 		{/if}
 	</div>
 
 	{#if !saved}
-		<button class="button-primary mt-5" disabled={dragging} onclick={submit}>Submit answer</button>
+		<Button class="mt-5" disabled={dragging} onclick={submit}>Submit answer</Button>
 	{:else}
 		<p
 			class="mt-3 text-sm font-semibold"
@@ -335,7 +331,7 @@
 	{#if submitError}
 		<p class="mt-3 text-sm text-rose-800" role="alert">{submitError}</p>
 	{/if}
-</section>
+</ExerciseShell>
 {#if firstAttempt && (question.feedback || bonusId)}
 	<ExerciseFeedback feedback={question.feedback} id={question.id} {bonusId}>
 		{#if question.id === 'box-model-layers'}

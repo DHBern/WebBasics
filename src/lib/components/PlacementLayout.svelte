@@ -4,6 +4,7 @@
 	import { renderHighlightedInline, renderMarkdown } from '#lib/content/markdown.js';
 	import HtmlSyntaxDiagram from './HtmlSyntaxDiagram.svelte';
 	import CssSyntaxDiagram from './CssSyntaxDiagram.svelte';
+	import PlacementSurface from './PlacementSurface.svelte';
 
 	let {
 		questionId,
@@ -23,13 +24,13 @@
 		{#each ['external-target', 'internal-target', 'inline-target']
 			.map((id) => targets.find((target) => target.id === id))
 			.filter((target): target is SortTarget => Boolean(target)) as target (target.id)}
-			<div class="placement-code-card">
+			<PlacementSurface class="placement-code-card">
 				<div class="placement-code">
 					{@html renderMarkdown(`\`\`\`html\n${codeExamples[target.id]}\n\`\`\``)}
 				</div>
 				<span class="dropzone-label">{target.label}</span>
 				{@render targetSlot(target.id)}
-			</div>
+			</PlacementSurface>
 		{/each}
 	</div>
 {:else if questionId === 'paragraph-selector-matching'}
@@ -115,7 +116,7 @@
 {:else if questionId === 'text-spacing'}
 	<div class="text-property-grid mt-5" aria-label="Text property targets">
 		{#each targets as target (target.id)}
-			<div class="text-property-card">
+			<PlacementSurface class="text-property-card">
 				<div class="text-property-row">
 					<div
 						class={`text-reference text-reference-${target.id}`}
@@ -125,25 +126,25 @@
 					</div>
 					{@render targetSlot(target.id)}
 				</div>
-			</div>
+			</PlacementSurface>
 		{/each}
 	</div>
 {:else if questionId === 'cascading-origin' || questionId === 'selector-specificity'}
 	<div class="vertical-placement-grid mt-5" aria-label="Priority levels">
 		{#each targets as target (target.id)}
-			<div class="dropzone-card">
+			<PlacementSurface class="dropzone-card">
 				<span class="dropzone-label">{target.label}</span>
 				{@render targetSlot(target.id)}
-			</div>
+			</PlacementSurface>
 		{/each}
 	</div>
 {:else}
 	<div class="dropzone-grid mt-5" aria-label="Dropzones">
 		{#each targets.filter((target) => target.id !== 'document') as target (target.id)}
-			<div class="dropzone-card">
+			<PlacementSurface class="dropzone-card">
 				<span class="dropzone-label">{target.label}</span>
 				{@render targetSlot(target.id)}
-			</div>
+			</PlacementSurface>
 		{/each}
 	</div>
 {/if}

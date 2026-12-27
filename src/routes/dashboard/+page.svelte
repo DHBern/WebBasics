@@ -3,6 +3,8 @@
 	import { courses, questionRevision } from '#lib/content/course.js';
 	import { analyzeSubmissions } from '#lib/content/analysis.js';
 	import PlacementSubmission from '#lib/components/PlacementSubmission.svelte';
+	import SiteHeader from '#lib/components/SiteHeader.svelte';
+	import SummaryCard from '#lib/components/SummaryCard.svelte';
 	import { isExerciseComment, isLearnerComment } from '#lib/content/comments.js';
 	import { renderDashboardMarkdown } from '#lib/content/markdown.js';
 	import type { SubmissionFile, SubmissionPayload } from '#lib/content/types.js';
@@ -370,17 +372,7 @@
 </svelte:head>
 
 <main class="min-h-screen bg-slate-50 text-slate-900">
-	<header class="border-b border-slate-200 bg-white">
-		<div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-			<a href={resolve('/')} class="text-lg font-bold tracking-tight">Web Basics I</a>
-			<a
-				class="text-sm font-medium text-slate-600 underline underline-offset-4 hover:text-slate-950"
-				href={resolve('/')}
-			>
-				← Courses
-			</a>
-		</div>
-	</header>
+	<SiteHeader href="/" label="← Courses" wide />
 	<div class="mx-auto max-w-7xl px-6 py-10">
 		<p class="text-sm font-semibold tracking-widest text-orange-700 uppercase">Instructor tools</p>
 		<h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Submission analysis</h1>
@@ -422,9 +414,9 @@
 		</section>
 
 		<div class="mt-6 grid gap-4 sm:grid-cols-3">
-			<div class="summary-card"><span>Valid submissions</span><strong>{validCount}</strong></div>
-			<div class="summary-card"><span>Invalid checksums</span><strong>{invalidCount}</strong></div>
-			<div class="summary-card"><span>Duplicates</span><strong>{duplicateCount}</strong></div>
+			<SummaryCard label="Valid submissions" value={validCount} />
+			<SummaryCard label="Invalid checksums" value={invalidCount} />
+			<SummaryCard label="Duplicates" value={duplicateCount} />
 		</div>
 
 		{#if files.some((file) => !file.checksumValid || file.duplicate)}

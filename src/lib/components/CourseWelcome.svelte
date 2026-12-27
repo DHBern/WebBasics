@@ -4,6 +4,8 @@
 	import { getCourse } from '#lib/content/course.js';
 	import ExerciseBridge from './ExerciseBridge.svelte';
 	import ExerciseFeedback from './ExerciseFeedback.svelte';
+	import Button from './Button.svelte';
+	import ButtonLink from './ButtonLink.svelte';
 
 	let {
 		courseId,
@@ -65,14 +67,14 @@
 	<p>
 		After you submit an exercise a feedback block will pop up with explanations and further material you are expected to learn.
 	</p>
-	<button
+	<Button
 		type="button"
-		class="button-primary feedback-demo-submit"
+		class="feedback-demo-submit"
 		aria-expanded={feedbackVisible}
 		onclick={toggleFeedbackDemo}
 	>
 		Submit
-	</button>
+	</Button>
 </ExerciseBridge>
 {#if feedbackVisible}
 	<ExerciseFeedback
@@ -130,11 +132,10 @@
 
 <ExerciseBridge title="Ready?" compact noReporting>
 	<h2 class="pb-2">Ready?</h2>
-<a
-		class="button-primary"
+<ButtonLink
 		href={`${resolve('/courses/[course]/[section]', {
 			course: courseId,
 			section: firstSectionId
 		})}/`}
-	>Start the course</a>
+	>Start the course</ButtonLink>
 </ExerciseBridge>

@@ -13,6 +13,17 @@ npm ci
 npm run dev
 ```
 
+### Styling
+
+Use the shared `Button` and `ButtonLink` components for actions, `ExerciseShell`
+for exercise containers, and `CourseLayout` for course pages. Their Tailwind
+classes and shared color tokens in `src/routes/layout.css` are the primary
+places to adjust their appearance. Keep the semantic classes and data
+attributes on these elements: navigation, progress paths, background color, and
+drag-and-drop use them as DOM hooks. Global CSS still contains Markdown/Prism,
+third-party drag-and-drop, path geometry, and exercise-specific rules that
+cannot be applied directly to component markup.
+
 Edit `src/routes/+page.svelte` to change the course picker. The HTML welcome
 page and section content are mdsvex files under `src/lib/content/html/`; fenced
 code is syntax-highlighted by mdsvex. Exercise Markdown uses Prism for supported

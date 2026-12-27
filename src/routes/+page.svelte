@@ -1,10 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { resolve } from '$app/paths';
 	import { courses } from '#lib/content/course.js';
 	import { bonusQuestionIds } from '#lib/content/course-flow.js';
 	import { progress } from '#lib/progress.js';
 	import { answerStorageKey } from '#lib/storage-keys.js';
+	import SiteHeader from '#lib/components/SiteHeader.svelte';
+	import CourseCard from '#lib/components/CourseCard.svelte';
 	import {
 		defaultBackgroundColor,
 		getBackgroundColor,
@@ -73,17 +74,7 @@
 </svelte:head>
 
 <main class="min-h-screen text-slate-900">
-	<header class="border-b border-slate-200 bg-white">
-		<div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
-			<a href={resolve('/')} class="text-lg font-bold tracking-tight">Web Basics I</a>
-			<a
-				class="text-sm font-medium text-slate-600 underline underline-offset-4 hover:text-slate-950"
-				href={resolve('dashboard/')}
-			>
-				Instructor analysis
-			</a>
-		</div>
-	</header>
+	<SiteHeader href="dashboard/" label="Instructor analysis" />
 	<section class="mx-auto max-w-5xl px-6 py-16 sm:py-24">
 		<p class="text-sm font-semibold tracking-widest text-orange-700 uppercase">
 			Master Digital Humanities | Uni Bern
@@ -120,38 +111,7 @@
 				{@const solvedCount = courseQuestions.filter(
 					(question) => $progress.answers[answerStorageKey(course.id, question.id)]
 				).length}
-				<article class="course-card">
-					{#if courseQuestions.length}
-						<p class="text-sm font-semibold text-orange-700">
-							{solvedCount}/{courseQuestions.length} exercises solved
-						</p>
-					{/if}
-					<h2 class="mt-3 text-xl font-bold">{course.title}</h2>
-					<p class="course-card-description mt-3 text-sm leading-relaxed text-slate-600">{course.description}</p>
-					{#if course.id === 'html'}
-						<a
-							class="button-primary mt-6 inline-flex"
-							href={`${resolve('/courses/[course]/welcome', { course: course.id })}/`}
-							>Open course</a
-						>
-					{:else if course.id === 'css'}
-						<a
-							class="button-primary mt-6 inline-flex"
-							href={`${resolve('/courses/[course]/welcome', { course: course.id })}/`}
-							>Open course</a
-						>
-					{:else if course.id === 'advanced-concepts'}
-						<a
-							class="button-primary mt-6 inline-flex"
-							href={`${resolve('/courses/[course]/welcome', { course: course.id })}/`}
-							>Open course</a
-						>
-					{:else}
-						<span class="mt-6 inline-block text-sm font-medium text-slate-500"
-							>Not available yet</span
-						>
-					{/if}
-				</article>
+				<CourseCard {course} solved={solvedCount} total={courseQuestions.length} />
 			{/each}
 		</div>
 	</section>

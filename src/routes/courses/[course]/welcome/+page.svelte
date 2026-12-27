@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { ComponentType, SvelteComponent } from 'svelte';
-	import CourseNavigation from '#lib/components/CourseNavigation.svelte';
+	import CourseLayout from '#lib/components/CourseLayout.svelte';
 	import ExercisePath from '#lib/components/ExercisePath.svelte';
 	import { courseComponents } from '#lib/content/course-components.js';
 	import type { PageData } from './$types';
@@ -16,14 +16,8 @@
 	<title>{data.course.title} — Welcome</title>
 </svelte:head>
 
-<div class="course-page-layout">
-	<CourseNavigation
-		activeCourse={data.course.id as 'html' | 'css' | 'advanced-concepts'}
-		activeSection=""
-	/>
-	<main class="course-content">
+<CourseLayout course={data.course.id as 'html' | 'css' | 'advanced-concepts'} section="">
 		<ExercisePath>
 			<Welcome />
 		</ExercisePath>
-	</main>
-</div>
+</CourseLayout>
