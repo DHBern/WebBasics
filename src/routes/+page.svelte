@@ -14,6 +14,7 @@
 
 	let backgroundColor = $state(defaultBackgroundColor);
 	let coursePath: HTMLDivElement;
+	let welcomeCard: HTMLDivElement;
 	let courseLines = $state<string[]>([]);
 
 	onMount(() => {
@@ -32,11 +33,16 @@
 
 			const first = cards[0].getBoundingClientRect();
 			const pickerBounds = picker?.getBoundingClientRect();
+			const welcomeBounds = welcomeCard?.getBoundingClientRect();
 			const wide = origin.width >= 800;
 			const incomingX =
 				(pickerBounds?.left ?? first.left) + (pickerBounds?.width ?? first.width) / 2 - origin.left;
 			const incomingY = (pickerBounds?.top ?? first.top) - origin.top;
-			const incoming = `M ${incomingX} ${incomingY - 40} C ${incomingX} ${incomingY - 12}, ${incomingX} ${incomingY - 32}, ${incomingX} ${incomingY}`;
+			const welcomeX = welcomeBounds
+				? welcomeBounds.left + welcomeBounds.width / 2 - origin.left
+				: incomingX;
+			const welcomeY = welcomeBounds ? welcomeBounds.bottom - origin.top : incomingY - 40;
+			const incoming = `M ${welcomeX} ${welcomeY} C ${welcomeX} ${welcomeY + 24}, ${incomingX} ${incomingY - 24}, ${incomingX} ${incomingY}`;
 			const nodes = [picker, ...cards].filter(
 				(node): node is HTMLElement => node instanceof HTMLElement
 			);
@@ -56,6 +62,7 @@
 
 		const observer = new ResizeObserver(updateCourseLines);
 		observer.observe(coursePath);
+		if (welcomeCard) observer.observe(welcomeCard);
 		requestAnimationFrame(updateCourseLines);
 
 		return () => observer.disconnect();
@@ -74,13 +81,18 @@
 <main class="min-h-screen text-slate-900">
 	<SiteHeader href="dashboard/" label="Instructor analysis" />
 	<section class="mx-auto max-w-5xl px-6 py-16 sm:py-24">
-		<p class="text-sm font-semibold tracking-widest text-orange-700 uppercase">
-			Master Digital Humanities | Uni Bern
-		</p>
-		<h1 class="mt-4 max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl">Web Basics I</h1>
-		<p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">
-			This course provides interactive exercises for learning basic HTML, CSS, and web concepts.
-		</p>
+		<div
+			bind:this={welcomeCard}
+			class="max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+		>
+			<p class="text-sm font-semibold tracking-widest text-orange-700 uppercase">
+				Master Digital Humanities | Uni Bern
+			</p>
+			<h1 class="mt-4 max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl">Web Basics I</h1>
+			<p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">
+				Interactive exercises for learning basic HTML, CSS, and web concepts.
+			</p>
+		</div>
 		<div bind:this={coursePath} class="course-trail mt-20">
 			<svg class="course-trail-lines" width="100%" height="100%" aria-hidden="true">
 				{#each courseLines as line, index}
@@ -93,7 +105,7 @@
 				{/each}
 			</svg>
 			<div
-				class="course-color-node inline-flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+				class="course-color-node inline-flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm lg:ml-[30%]"
 			>
 				<label class="text-sm font-semibold text-slate-700" for="landing-background-color">
 					Page background
@@ -143,10 +155,10 @@
 	}
 
 	.course-trail-lines :global(path) {
-		stroke: #334155;
+		stroke: var(--path-line-color, #334155);
 	}
 	.course-trail-lines :global(.course-trail-line-active) {
-		stroke: #334155;
+		stroke: var(--path-line-color, #334155);
 	}
 
 	.course-color-node {

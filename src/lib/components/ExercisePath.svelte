@@ -152,7 +152,7 @@
 				data-question-id={line.questionId}
 				d={line.d}
 				fill="none"
-				stroke={pending ? '#94a3b8' : 'black'}
+				stroke="var(--path-line-color, #111827)"
 				stroke-dasharray={pending ? '7 7' : 'none'}
 				stroke-width="2"
 			/>

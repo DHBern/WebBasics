@@ -1,4 +1,7 @@
 import { backgroundColorStorageKey } from './storage-keys.js';
+import { getContrastLineColor } from './contrast-line-color.js';
+
+export { getContrastLineColor } from './contrast-line-color.js';
 
 export const defaultBackgroundColor = '#d0dfd7';
 
@@ -39,6 +42,9 @@ export function applyBackgroundColor(color: string): void {
 
 	const backgroundClass = registerBackgroundRule(color);
 	if (!backgroundClass) return;
+	const lineColor = getContrastLineColor(color);
+	document.documentElement.style.setProperty('--path-line-color', lineColor);
+	document.body.style.setProperty('--path-line-color', lineColor);
 
 	document.body.classList.forEach((className) => {
 		if (className.startsWith('background-color-') && className !== backgroundClass) {
@@ -50,6 +56,7 @@ export function applyBackgroundColor(color: string): void {
 	}
 
 	document.querySelectorAll<HTMLElement>('.course-page-layout').forEach((layout) => {
+		layout.style.setProperty('--path-line-color', lineColor);
 		layout.classList.forEach((className) => {
 			if (className.startsWith('background-color-') && className !== backgroundClass) {
 				layout.classList.remove(className);

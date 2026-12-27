@@ -255,7 +255,12 @@
 								height={sectionTocHeight}
 								aria-hidden="true"
 							>
-								<path d={tocCurve()} fill="none" stroke="#94a3b8" stroke-width="2" />
+								<path
+									d={tocCurve()}
+									fill="none"
+									stroke="var(--path-line-color, #111827)"
+									stroke-width="2"
+								/>
 								{#each sectionToc as entry}
 									<circle
 										cx="14"
@@ -264,13 +269,13 @@
 										fill={entry.kind === 'exercise'
 											? entry.solved
 												? '#9a3412'
-												: '#ffffff'
+												: 'var(--path-line-color, #111827)'
 											: '#cbd5e1'}
 										stroke={entry.kind === 'exercise'
 											? entry.solved
 												? '#9a3412'
-												: '#94a3b8'
-											: '#94a3b8'}
+												: 'var(--path-line-color, #111827)'
+											: 'var(--path-line-color, #111827)'}
 										stroke-width="2"
 									/>
 								{/each}
