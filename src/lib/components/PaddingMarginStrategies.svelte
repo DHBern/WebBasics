@@ -4,11 +4,14 @@
 
 <div class="not-prose">
 	<div class="padding-margin-code">
-		{@html renderCodeBlock(`<section>
+		{@html renderCodeBlock(
+			`<section>
   <p>First paragraph</p>
   <p>Second paragraph</p>
   <p>Third paragraph</p>
-</section>`, 'html')}
+</section>`,
+			'html'
+		)}
 	</div>
 
 	<style>
@@ -32,19 +35,35 @@
 		}
 
 		.padding-margin-code :global(.token.tag),
-		.padding-margin-code :global(.token.selector) { color: #fb7185; }
+		.padding-margin-code :global(.token.selector) {
+			color: #fb7185;
+		}
 		.padding-margin-code :global(.token.attr-name),
-		.padding-margin-code :global(.token.property) { color: #c4b5fd; }
+		.padding-margin-code :global(.token.property) {
+			color: #c4b5fd;
+		}
 		.padding-margin-code :global(.token.attr-value),
-		.padding-margin-code :global(.token.string) { color: #6ee7b7; }
+		.padding-margin-code :global(.token.string) {
+			color: #6ee7b7;
+		}
 		.padding-margin-code :global(.token.punctuation),
-		.padding-margin-code :global(.token.operator) { color: #cbd5e1; }
+		.padding-margin-code :global(.token.operator) {
+			color: #cbd5e1;
+		}
 	</style>
-	<p class="mt-3">In the visualisations padding is shown in <strong>purple</strong> and margin in <strong>yellow</strong>.</p>
-	<div class="mt-3 grid grid-cols-1 gap-3 min-[1100px]:grid-cols-3" aria-label="Three padding and margin strategies">
+	<p class="mt-3">
+		In the visualisations padding is shown in <strong>purple</strong> and margin in
+		<strong>yellow</strong>.
+	</p>
+	<div
+		class="mt-3 grid grid-cols-1 gap-3 min-[1100px]:grid-cols-3"
+		aria-label="Three padding and margin strategies"
+	>
 		<div class="min-w-0">
 			<div class="mb-2 font-bold">Strategy 1</div>
-			<div class="min-h-[18rem] overflow-hidden border border-slate-500 text-[0.72rem] leading-[1.35] text-slate-700">
+			<div
+				class="min-h-[18rem] overflow-hidden border border-slate-500 text-[0.72rem] leading-[1.35] text-slate-700"
+			>
 				<div class="border-t-[16px] border-b-[16px] border-yellow-200">
 					<div class="bg-purple-300 px-[48px] py-[32px] outline outline-1 outline-blue-600">
 						{#each ['First', 'Second', 'Third'] as name, index}
@@ -57,7 +76,8 @@
 				</div>
 			</div>
 			<div class="padding-margin-code">
-				{@html renderCodeBlock(`section {
+				{@html renderCodeBlock(
+					`section {
   padding: 2rem 3rem;
   margin-block: 1rem;
 }
@@ -68,12 +88,16 @@ section p {
 
 section p + p {
   margin-top: 1rem;
-}`, 'css')}
+}`,
+					'css'
+				)}
 			</div>
 		</div>
 		<div class="min-w-0">
 			<div class="mb-2 font-bold">Strategy 2</div>
-			<div class="min-h-[18rem] overflow-hidden border border-slate-500 text-[0.72rem] leading-[1.35] text-slate-700">
+			<div
+				class="min-h-[18rem] overflow-hidden border border-slate-500 text-[0.72rem] leading-[1.35] text-slate-700"
+			>
 				<div class="border-t-[16px] border-b-[16px] border-yellow-200">
 					<div class="bg-purple-300 px-[48px] py-[16px] outline outline-1 outline-blue-600">
 						{#each ['First', 'Second', 'Third'] as name}
@@ -87,29 +111,38 @@ section p + p {
 				</div>
 			</div>
 			<div class="padding-margin-code">
-				{@html renderCodeBlock(`section {
+				{@html renderCodeBlock(
+					`section {
   padding: 1rem 3rem;
   margin-block: 1rem;
 }
 
 section p {
   margin: 1rem 0rem;
-}`, 'css')}
+}`,
+					'css'
+				)}
 			</div>
 		</div>
 		<div class="min-w-0">
 			<div class="mb-2 font-bold">Strategy 3</div>
-			<div class="min-h-[18rem] overflow-hidden border border-slate-500 text-[0.72rem] leading-[1.35] text-slate-700">
+			<div
+				class="min-h-[18rem] overflow-hidden border border-slate-500 text-[0.72rem] leading-[1.35] text-slate-700"
+			>
 				<div class="border-t-[16px] border-b-[16px] border-yellow-200">
 					<div class="bg-purple-300 px-[48px] py-[32px] outline outline-1 outline-blue-600">
 						{#each ['First', 'Second', 'Third'] as name, index}
 							<div class="bg-white outline outline-1 outline-blue-600">
 								<div
-									class="bg-purple-300"
-									class:pt-0={index === 0}
-									class:pt-[8px]={index > 0}
-									class:pb-0={index === 2}
-									class:pb-[8px]={index < 2}
+									class={[
+										'bg-purple-300',
+										{
+											'pt-0': index === 0,
+											'pt-[8px]': index > 0,
+											'pb-0': index === 2,
+											'pb-[8px]': index < 2
+										}
+									]}
 								>
 									<div class="bg-white">
 										{name} paragraph with enough text to show the paragraph box and its line breaks.
@@ -121,7 +154,8 @@ section p {
 				</div>
 			</div>
 			<div class="padding-margin-code">
-				{@html renderCodeBlock(`section {
+				{@html renderCodeBlock(
+					`section {
   padding: 2rem 3rem;
   margin-block: 1rem;
 }
@@ -137,7 +171,9 @@ section p:first-child {
 
 section p:last-child {
   padding-bottom: 0;
-}`, 'css')}
+}`,
+					'css'
+				)}
 			</div>
 		</div>
 	</div>

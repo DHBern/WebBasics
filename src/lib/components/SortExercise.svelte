@@ -37,8 +37,12 @@
 	let saved = $derived(firstAttempt ? (practicing ? practiceAnswer : firstAttempt) : undefined);
 	let dragging = $state(false);
 	let changed = $derived($progress.changeNotices.includes(storageKey));
-	let hasInvalidArea = $derived(question.targets.some((target) => target.id === 'invalid-headings'));
-	let orderTargets = $derived(question.targets.filter((target) => target.id !== 'invalid-headings'));
+	let hasInvalidArea = $derived(
+		question.targets.some((target) => target.id === 'invalid-headings')
+	);
+	let orderTargets = $derived(
+		question.targets.filter((target) => target.id !== 'invalid-headings')
+	);
 
 	$effect(() => {
 		if (!firstAttempt) {
@@ -60,9 +64,7 @@
 	function restoreSavedOrder(placements: Record<string, string>) {
 		orderedItems = question.items
 			.filter((item) => orderIndex(placements[item.id]) !== -1)
-			.sort(
-				(a, b) => orderIndex(placements[a.id]) - orderIndex(placements[b.id])
-			);
+			.sort((a, b) => orderIndex(placements[a.id]) - orderIndex(placements[b.id]));
 		invalidItems = question.items.filter((item) => placements[item.id] === 'invalid-headings');
 	}
 
@@ -215,7 +217,12 @@
 	</div>
 	<ExerciseChangeAlert {changed} />
 
-	<div class:sort-exercise-layout={hasInvalidArea} class:mt-5={!hasInvalidArea}>
+	<div
+		class={{
+			'sort-exercise-layout': hasInvalidArea,
+			'mt-5': !hasInvalidArea
+		}}
+	>
 		<div>
 			<h4 class="mb-2 text-sm font-semibold text-slate-700">
 				{hasInvalidArea ? 'Order from smallest to largest' : 'Order from innermost to outermost'}
@@ -262,41 +269,41 @@
 		</div>
 
 		{#if hasInvalidArea}
-		<div class="sort-invalid-target">
-			<h4 class="text-sm font-semibold text-slate-700">Not valid HTML headings</h4>
-			<p class="mt-1 text-xs text-slate-500">Move elements that do not exist in HTML here.</p>
-			<div
-				class="exercise-dnd-zone mt-3 flex flex-wrap gap-2"
-				aria-label="Not valid HTML headings"
-				use:dndzone={{
-					items: invalidItems,
-					type: question.id,
-					dragDisabled: Boolean(saved),
-					morphDisabled: true,
-					centreDraggedOnCursor: true,
-					useCursorForDetection: true,
-					delayTouchStart: true
-				}}
-				onconsider={(event) => {
-					invalidItems = event.detail.items;
-					dragging = event.detail.info.trigger !== TRIGGERS.DRAG_STOPPED;
-				}}
-				onfinalize={(event) => finalize(event, 'invalid')}
-			>
-				{#each invalidItems as item (item.id)}
-					{@const itemCorrect =
-						saved && saved.placements?.[item.id] === question.answerKey[item.id]}
-					<SortChip
-						tag="div"
-						correct={Boolean(saved) && itemCorrect}
-						incorrect={Boolean(saved) && !itemCorrect}
-					>
-						{#if saved}<span aria-hidden="true">{itemCorrect ? '✓' : '✗'}</span>{/if}
-						{item.text}
-					</SortChip>
-				{/each}
+			<div class="sort-invalid-target">
+				<h4 class="text-sm font-semibold text-slate-700">Not valid HTML headings</h4>
+				<p class="mt-1 text-xs text-slate-500">Move elements that do not exist in HTML here.</p>
+				<div
+					class="exercise-dnd-zone mt-3 flex flex-wrap gap-2"
+					aria-label="Not valid HTML headings"
+					use:dndzone={{
+						items: invalidItems,
+						type: question.id,
+						dragDisabled: Boolean(saved),
+						morphDisabled: true,
+						centreDraggedOnCursor: true,
+						useCursorForDetection: true,
+						delayTouchStart: true
+					}}
+					onconsider={(event) => {
+						invalidItems = event.detail.items;
+						dragging = event.detail.info.trigger !== TRIGGERS.DRAG_STOPPED;
+					}}
+					onfinalize={(event) => finalize(event, 'invalid')}
+				>
+					{#each invalidItems as item (item.id)}
+						{@const itemCorrect =
+							saved && saved.placements?.[item.id] === question.answerKey[item.id]}
+						<SortChip
+							tag="div"
+							correct={Boolean(saved) && itemCorrect}
+							incorrect={Boolean(saved) && !itemCorrect}
+						>
+							{#if saved}<span aria-hidden="true">{itemCorrect ? '✓' : '✗'}</span>{/if}
+							{item.text}
+						</SortChip>
+					{/each}
+				</div>
 			</div>
-		</div>
 		{/if}
 	</div>
 
@@ -313,9 +320,13 @@
 		<Button class="mt-5" disabled={dragging} onclick={submit}>Submit answer</Button>
 	{:else}
 		<p
-			class="mt-3 text-sm font-semibold"
-			class:text-emerald-800={saved.isCorrect}
-			class:text-rose-800={!saved.isCorrect}
+			class={[
+				'mt-3 text-sm font-semibold',
+				{
+					'text-emerald-800': saved.isCorrect,
+					'text-rose-800': !saved.isCorrect
+				}
+			]}
 		>
 			{saved.isCorrect ? 'Correct' : 'Not quite'}
 		</p>
@@ -408,6 +419,8 @@
 	}
 
 	@media (max-width: 760px) {
-		.sort-exercise-layout { grid-template-columns: 1fr; }
+		.sort-exercise-layout {
+			grid-template-columns: 1fr;
+		}
 	}
 </style>

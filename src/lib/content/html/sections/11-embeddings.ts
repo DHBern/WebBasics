@@ -3,7 +3,7 @@ import { mcq } from '../../exercise-normalization.ts';
 
 export const embeddingsSection: CourseSectionDefinition = {
 	id: 'embeddings',
-	title: 'Embeddings (iframe)',
+	title: 'Embeddings',
 	questions: {
 		'iframe-css-and-tracking': mcq({
 			title: '`<iframe>`',

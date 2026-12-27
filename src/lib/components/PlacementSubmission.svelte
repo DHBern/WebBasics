@@ -66,7 +66,7 @@
 
 {#snippet targetSlot(targetId: string)}
 	{@const placed = items.filter((item) => item.selectedTargetId === targetId)}
-	<div class="sort-target" class:sort-target-short={answer.questionId === 'body-element-tree'}>
+	<div class={['sort-target', { 'sort-target-short': answer.questionId === 'body-element-tree' }]}>
 		<div class="exercise-dnd-zone flex flex-wrap gap-2">
 			{#each placed as item (item.id)}
 				{@render chip(item)}
@@ -78,7 +78,7 @@
 
 <div class="submission-preview">
 	{#if answer.type === 'sort'}
-		<div class:sort-exercise-layout={hasInvalidArea}>
+		<div class={{ 'sort-exercise-layout': hasInvalidArea }}>
 			<div>
 				<h5 class="text-sm font-semibold">
 					{hasInvalidArea ? 'Order from smallest to largest' : 'Order from innermost to outermost'}
@@ -137,9 +137,20 @@
 		padding: 0.45rem;
 		margin-left: calc(var(--target-depth, 0) * 1.15rem);
 	}
-	.sort-target-short { width: max-content; }
-	.exercise-dnd-zone { min-height: 2.25rem; min-width: 3rem; }
-	.sort-order-list { display: grid; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+	.sort-target-short {
+		width: max-content;
+	}
+	.exercise-dnd-zone {
+		min-height: 2.25rem;
+		min-width: 3rem;
+	}
+	.sort-order-list {
+		display: grid;
+		gap: 0.45rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
 	.sort-order-row {
 		display: flex;
 		flex-wrap: wrap;

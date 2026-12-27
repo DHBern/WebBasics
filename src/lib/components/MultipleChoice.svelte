@@ -116,7 +116,12 @@
 					saved && !matches && '!border-rose-300 !bg-rose-50 !text-rose-900'
 				]}
 			>
-				<input class="mt-1 accent-brand" type="checkbox" checked={selected} onchange={() => toggle(option.id)} />
+				<input
+					class="mt-1 accent-brand"
+					type="checkbox"
+					checked={selected}
+					onchange={() => toggle(option.id)}
+				/>
 				{#if saved}
 					<span class="answer-icon" aria-hidden="true">{matches ? '✓' : '✗'}</span>
 				{/if}
@@ -144,9 +149,13 @@
 	{:else}
 		<div class="mt-3 flex items-center gap-3">
 			<p
-				class="text-sm font-semibold"
-				class:text-emerald-800={saved.isCorrect}
-				class:text-rose-800={!saved.isCorrect}
+				class={[
+					'text-sm font-semibold',
+					{
+						'text-emerald-800': saved.isCorrect,
+						'text-rose-800': !saved.isCorrect
+					}
+				]}
 			>
 				{saved.isCorrect ? 'Correct' : 'Not quite'}
 			</p>
@@ -205,8 +214,16 @@
 		font-weight: 800;
 	}
 
-	.answer-option-content :global(code .token.tag) { color: #fb7185; }
-	.answer-option-content :global(code .token.attr-name) { color: #c4b5fd; }
-	.answer-option-content :global(code .token.attr-value) { color: #6ee7b7; }
-	.answer-option-content :global(code .token.punctuation) { color: #cbd5e1; }
+	.answer-option-content :global(code .token.tag) {
+		color: #fb7185;
+	}
+	.answer-option-content :global(code .token.attr-name) {
+		color: #c4b5fd;
+	}
+	.answer-option-content :global(code .token.attr-value) {
+		color: #6ee7b7;
+	}
+	.answer-option-content :global(code .token.punctuation) {
+		color: #cbd5e1;
+	}
 </style>

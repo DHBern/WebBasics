@@ -80,8 +80,7 @@
 				const card = element as HTMLElement;
 				const exerciseTitle = card.querySelector('h3')?.textContent?.trim();
 				const bridgeTitle =
-					card.dataset.tocTitle?.trim() ||
-					card.querySelector('h4')?.textContent?.trim();
+					card.dataset.tocTitle?.trim() || card.querySelector('h4')?.textContent?.trim();
 				const questionId = card.dataset.questionId;
 				const baseId =
 					card.id ||
@@ -109,10 +108,10 @@
 					label: exerciseTitle ?? bridgeTitle ?? '',
 					kind: exerciseTitle ? ('exercise' as const) : ('bridge' as const),
 					questionId,
-						id,
+					id,
 					solved,
-						correct,
-						y: index * 36 + 18
+					correct,
+					y: index * 36 + 18
 				};
 			})
 			.filter((entry) => entry.label);
@@ -167,10 +166,7 @@
 			const previous = sectionToc[index - 1].y;
 			const current = sectionToc[index].y;
 			const middle = (previous + current) / 2;
-			const firstSide =
-				index === 1
-					? (Math.random() < 0.5 ? -1 : 1)
-					: -previousSecondSide;
+			const firstSide = index === 1 ? (Math.random() < 0.5 ? -1 : 1) : -previousSecondSide;
 			const secondSide = Math.random() < 0.5 ? -1 : 1;
 			const firstX = 14 + firstSide * (4 + Math.random() * 10);
 			const secondX = 14 + secondSide * (4 + Math.random() * 10);
@@ -182,8 +178,10 @@
 </script>
 
 <aside
-	class="course-sidebar sticky top-0 h-screen overflow-y-auto border-r border-r-surface-border bg-white px-4 py-6"
-	class:course-sidebar-collapsed={navigationCollapsed}
+	class={[
+		'course-sidebar sticky top-0 h-screen overflow-y-auto border-r border-r-surface-border bg-white px-4 py-6',
+		{ 'course-sidebar-collapsed': navigationCollapsed }
+	]}
 >
 	<div class="course-nav-header flex items-center justify-between gap-3">
 		{#if !navigationCollapsed}
@@ -223,8 +221,7 @@
 	</div>
 	<div
 		id="course-navigation-panel"
-		class="course-nav-panel"
-		class:course-nav-panel-open={navigationOpen}
+		class={['course-nav-panel', { 'course-nav-panel-open': navigationOpen }]}
 	>
 		<nav class="mt-3 space-y-1" aria-label={`${courseTitle} sections`}>
 			<CourseNavLink active={activeSection === ''} href={courseWelcome}>
@@ -280,11 +277,14 @@
 							</svg>
 							<ol>
 								{#each sectionToc as entry}
-									<li class:section-toc-exercise={entry.kind === 'exercise'}>
-										<a
-											href={tocHref(entry)}
-											onclick={(event) => navigateToTocEntry(event, entry)}
-										>{entry.label}</a>
+									<li
+										class={{
+											'section-toc-exercise': entry.kind === 'exercise'
+										}}
+									>
+										<a href={tocHref(entry)} onclick={(event) => navigateToTocEntry(event, entry)}
+											>{entry.label}</a
+										>
 									</li>
 								{/each}
 							</ol>
@@ -308,7 +308,9 @@
 		overflow: visible;
 	}
 
-	.course-sidebar-collapsed > :global(:not(.course-nav-header)) { display: none; }
+	.course-sidebar-collapsed > :global(:not(.course-nav-header)) {
+		display: none;
+	}
 	.course-sidebar-collapsed > .course-nav-header {
 		position: fixed;
 		top: 1.5rem;
@@ -317,12 +319,21 @@
 	}
 	.course-sidebar-collapsed :global(.mobile-nav-toggle),
 	.course-sidebar-collapsed :global(.course-nav-summary),
-	.course-sidebar-collapsed :global(.course-nav-panel) { display: none; }
+	.course-sidebar-collapsed :global(.course-nav-panel) {
+		display: none;
+	}
 
-	.mobile-nav-toggle { display: none; }
-	.course-nav-panel { display: block; }
+	.mobile-nav-toggle {
+		display: none;
+	}
+	.course-nav-panel {
+		display: block;
+	}
 
-	.section-toc-list { position: relative; min-height: 2rem; }
+	.section-toc-list {
+		position: relative;
+		min-height: 2rem;
+	}
 	.section-toc-lines {
 		position: absolute;
 		left: 0;
@@ -348,8 +359,13 @@
 		line-height: 1.25;
 	}
 
-	.section-toc-list li.section-toc-exercise { color: #334155; }
-	.section-toc-list li a { color: inherit; text-decoration: none; }
+	.section-toc-list li.section-toc-exercise {
+		color: #334155;
+	}
+	.section-toc-list li a {
+		color: inherit;
+		text-decoration: none;
+	}
 	.section-toc-list li a:hover,
 	.section-toc-list li a:focus-visible {
 		color: #9a3412;
@@ -358,15 +374,21 @@
 	}
 
 	@media (max-width: 800px) {
-		.desktop-nav-toggle { display: none; }
+		.desktop-nav-toggle {
+			display: none;
+		}
 		.course-sidebar {
 			position: relative;
 			height: auto;
 			border-right: 0;
 			border-bottom: 1px solid #e2e8f0;
 		}
-		.mobile-nav-toggle { display: inline-flex; }
-		.course-nav-panel { display: none; }
+		.mobile-nav-toggle {
+			display: inline-flex;
+		}
+		.course-nav-panel {
+			display: none;
+		}
 		.course-nav-panel-open {
 			display: block;
 			max-height: 50vh;

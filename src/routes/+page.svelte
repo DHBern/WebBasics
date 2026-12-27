@@ -34,9 +34,7 @@
 			const pickerBounds = picker?.getBoundingClientRect();
 			const wide = origin.width >= 800;
 			const incomingX =
-				(pickerBounds?.left ?? first.left) +
-				(pickerBounds?.width ?? first.width) / 2 -
-				origin.left;
+				(pickerBounds?.left ?? first.left) + (pickerBounds?.width ?? first.width) / 2 - origin.left;
 			const incomingY = (pickerBounds?.top ?? first.top) - origin.top;
 			const incoming = `M ${incomingX} ${incomingY - 40} C ${incomingX} ${incomingY - 12}, ${incomingX} ${incomingY - 32}, ${incomingX} ${incomingY}`;
 			const nodes = [picker, ...cards].filter(
@@ -86,10 +84,17 @@
 		<div bind:this={coursePath} class="course-trail mt-20">
 			<svg class="course-trail-lines" width="100%" height="100%" aria-hidden="true">
 				{#each courseLines as line, index}
-					<path d={line} fill="none" stroke-width="2" class:course-trail-line-active={index === 0} />
+					<path
+						d={line}
+						fill="none"
+						stroke-width="2"
+						class={{ 'course-trail-line-active': index === 0 }}
+					/>
 				{/each}
 			</svg>
-			<div class="course-color-node inline-flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+			<div
+				class="course-color-node inline-flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+			>
 				<label class="text-sm font-semibold text-slate-700" for="landing-background-color">
 					Page background
 				</label>
@@ -137,8 +142,12 @@
 		pointer-events: none;
 	}
 
-	.course-trail-lines :global(path) { stroke: #334155; }
-	.course-trail-lines :global(.course-trail-line-active) { stroke: #334155; }
+	.course-trail-lines :global(path) {
+		stroke: #334155;
+	}
+	.course-trail-lines :global(.course-trail-line-active) {
+		stroke: #334155;
+	}
 
 	.course-color-node {
 		position: relative;
@@ -153,7 +162,9 @@
 		width: min(64%, 30rem);
 	}
 
-	:global(.course-card-description) { flex: 1; }
+	:global(.course-card-description) {
+		flex: 1;
+	}
 
 	:global(.course-trail > .course-card > :is(.button-primary, .mt-6)) {
 		margin-top: 1.5rem;
@@ -193,6 +204,8 @@
 	}
 
 	@media (min-width: 1100px) {
-		.course-trail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.course-trail {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 	}
 </style>

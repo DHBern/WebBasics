@@ -1,5 +1,9 @@
 <script lang="ts">
-	import { renderHighlightedInline, renderMarkdown, renderMixedInline } from '#lib/content/markdown.js';
+	import {
+		renderHighlightedInline,
+		renderMarkdown,
+		renderMixedInline
+	} from '#lib/content/markdown.js';
 	import type { DragAndDropQuestion, SortItem, SubmittedAnswer } from '#lib/content/types.js';
 	import { dndzone, SOURCES, TRIGGERS, type DndEvent } from 'svelte-dnd-action';
 	import { courseByQuestionId, isPlacementCorrect, questionRevision } from '#lib/content/course.js';
@@ -23,7 +27,11 @@
 		question,
 		targetWidth = 'full',
 		bonusId
-	}: { question: DragAndDropQuestion; targetWidth?: 'short' | 'full' | 'wide'; bonusId?: string } = $props();
+	}: {
+		question: DragAndDropQuestion;
+		targetWidth?: 'short' | 'full' | 'wide';
+		bonusId?: string;
+	} = $props();
 	let storageKey = $derived(
 		courseByQuestionId.get(question.id)
 			? answerStorageKey(courseByQuestionId.get(question.id)!.id, question.id)
@@ -260,15 +268,17 @@
 		{#if !targetOccupied}
 			<button
 				type="button"
-				class="drop-placeholder dnd-placeholder"
-				class:url-placeholder={question.id === 'url-parts'}
+				class={[
+					'drop-placeholder dnd-placeholder',
+					{ 'url-placeholder': question.id === 'url-parts' }
+				]}
 				aria-label={`Drop ${target?.label ?? 'item'} here`}
 				disabled={Boolean(saved)}
 				onclick={() => selectedItemId && placeItem(selectedItemId, targetId)}
 			>
-					{#if question.id === 'paragraph-selector-matching' || question.id === 'text-spacing'}
-						<span aria-hidden="true"></span>
-					{:else if target?.displayText}
+				{#if question.id === 'paragraph-selector-matching' || question.id === 'text-spacing'}
+					<span aria-hidden="true"></span>
+				{:else if target?.displayText}
 					{@html renderHighlightedInline(target.displayText)}
 				{:else}
 					{question.id === 'url-parts' ? '   ' : 'Drop here'}
@@ -361,9 +371,13 @@
 		<Button class="mt-5" disabled={dragging} onclick={submit}>Submit answer</Button>
 	{:else}
 		<p
-			class="mt-3 text-sm font-semibold"
-			class:text-emerald-800={saved.isCorrect}
-			class:text-rose-800={!saved.isCorrect}
+			class={[
+				'mt-3 text-sm font-semibold',
+				{
+					'text-emerald-800': saved.isCorrect,
+					'text-rose-800': !saved.isCorrect
+				}
+			]}
 		>
 			{saved.isCorrect ? 'Correct' : 'Not quite'}
 		</p>
@@ -392,11 +406,20 @@
 		margin-left: calc(var(--target-depth, 0) * 1.15rem);
 	}
 
-	:global(.sort-target-short) { width: max-content; }
-	:global(.sort-target-child) { border-left: 3px solid #fed7aa; }
-	.exercise-dnd-zone { min-height: 2.25rem; min-width: 3rem; }
+	:global(.sort-target-short) {
+		width: max-content;
+	}
+	:global(.sort-target-child) {
+		border-left: 3px solid #fed7aa;
+	}
+	.exercise-dnd-zone {
+		min-height: 2.25rem;
+		min-width: 3rem;
+	}
 	:global(.sort-order-list.exercise-dnd-zone),
-	:global(.sort-invalid-target .exercise-dnd-zone) { min-height: 7rem; }
+	:global(.sort-invalid-target .exercise-dnd-zone) {
+		min-height: 7rem;
+	}
 	:global(.dropzone-label) {
 		display: block;
 		margin-bottom: 0.4rem;
@@ -443,7 +466,9 @@
 		font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 	}
 
-	.drop-placeholder:disabled { cursor: default; }
+	.drop-placeholder:disabled {
+		cursor: default;
+	}
 
 	:global(.url-string) {
 		display: flex;
@@ -455,9 +480,16 @@
 		line-height: 1.5;
 	}
 
-	:global(.url-literal) { white-space: pre; }
-	:global(.url-drop-slot) { min-width: 3.75rem; }
-	:global(.url-drop-slot .sort-target) { display: grid; min-height: 2.5rem; }
+	:global(.url-literal) {
+		white-space: pre;
+	}
+	:global(.url-drop-slot) {
+		min-width: 3.75rem;
+	}
+	:global(.url-drop-slot .sort-target) {
+		display: grid;
+		min-height: 2.5rem;
+	}
 	:global(.url-drop-slot .exercise-dnd-zone) {
 		grid-area: 1 / 1;
 		align-self: stretch;
@@ -467,7 +499,10 @@
 		min-width: 3rem;
 		z-index: 1;
 	}
-	:global(.url-drop-slot .sort-chip) { padding: 0.25rem 0.35rem; font: inherit; }
+	:global(.url-drop-slot .sort-chip) {
+		padding: 0.25rem 0.35rem;
+		font: inherit;
+	}
 	:global(.url-drop-slot .drop-placeholder) {
 		grid-area: 1 / 1;
 		position: static;

@@ -37,8 +37,6 @@
 		tag === 'button' && !disabled && 'cursor-grab',
 		disabled && 'cursor-default'
 	]}
-	class:cursor-grab={tag === 'button' && !disabled}
-	class:cursor-default={disabled}
 >
 	{@render children()}
 </svelte:element>
@@ -55,17 +53,25 @@
 	.sort-chip :global(code .token.tag),
 	.sort-chip :global(code .token.selector),
 	.sort-chip :global(.drop-placeholder code .token.tag),
-	.sort-chip :global(.drop-placeholder code .token.selector) { color: #be123c; }
+	.sort-chip :global(.drop-placeholder code .token.selector) {
+		color: #be123c;
+	}
 	.sort-chip :global(code .token.attr-name),
 	.sort-chip :global(code .token.property),
 	.sort-chip :global(.drop-placeholder code .token.attr-name),
-	.sort-chip :global(.drop-placeholder code .token.property) { color: #7c3aed; }
+	.sort-chip :global(.drop-placeholder code .token.property) {
+		color: #7c3aed;
+	}
 	.sort-chip :global(code .token.attr-value),
 	.sort-chip :global(code .token.string),
 	.sort-chip :global(.drop-placeholder code .token.attr-value),
-	.sort-chip :global(.drop-placeholder code .token.string) { color: #047857; }
+	.sort-chip :global(.drop-placeholder code .token.string) {
+		color: #047857;
+	}
 	.sort-chip :global(code .token.punctuation),
 	.sort-chip :global(code .token.operator),
 	.sort-chip :global(.drop-placeholder code .token.punctuation),
-	.sort-chip :global(.drop-placeholder code .token.operator) { color: #475569; }
+	.sort-chip :global(.drop-placeholder code .token.operator) {
+		color: #475569;
+	}
 </style>

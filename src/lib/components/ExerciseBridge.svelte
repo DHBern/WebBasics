@@ -49,9 +49,7 @@
 	style:--alignment={alignment}
 >
 	<div
-		class="bridge-box"
-		class:bridge-box-wide={size === 'wide'}
-		class:bridge-box-compact={compact}
+		class={['bridge-box', { 'bridge-box-wide': size === 'wide', 'bridge-box-compact': compact }]}
 	>
 		{#if blocks?.length}<ContentBlockRenderer {blocks} />{/if}
 		{#if children}{@render children()}{/if}
@@ -115,7 +113,6 @@
 	.bridge-box :global(h2) {
 		margin-bottom: 0;
 	}
-
 
 	.bridge-box :global(a.button-primary) {
 		display: inline-block;

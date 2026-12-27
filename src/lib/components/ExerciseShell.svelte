@@ -18,11 +18,16 @@
 
 <section
 	{id}
-	class="exercise-card relative mt-6 rounded-[1rem] border border-card-border bg-white p-[clamp(1rem,3vw,1.5rem)] shadow-[0_2px_6px_rgb(15_23_42_/_4%)]"
-	class:exercise-card-wide={wide}
-	class:drag-and-drop-card={dragAndDrop}
-	class:exercise-submitted={submitted}
-	class:min-[801px]:w-[max(100%,min(74rem,calc(100vw-18rem-clamp(1.25rem,4vw,4rem)-1.25rem)))]={wide || dragAndDrop}
+	class={[
+		'exercise-card relative mt-6 rounded-[1rem] border border-card-border bg-white p-[clamp(1rem,3vw,1.5rem)] shadow-[0_2px_6px_rgb(15_23_42_/_4%)]',
+		{
+			'exercise-card-wide': wide,
+			'drag-and-drop-card': dragAndDrop,
+			'exercise-submitted': submitted,
+			'min-[801px]:w-[max(100%,min(74rem,calc(100vw-18rem-clamp(1.25rem,4vw,4rem)-1.25rem)))]':
+				wide || dragAndDrop
+		}
+	]}
 	data-question-id={id}
 	aria-labelledby={`${id}-prompt`}
 >

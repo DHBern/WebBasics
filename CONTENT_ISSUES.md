@@ -14,7 +14,7 @@ No image files need to be located or added. The original embeds were diagram-sha
 - **URL Structure → “URL Encoding”** says “Link a URI-Converter” but provides no link or answer. It is shown as lesson text, not an interactive question.
 - **Basic Syntax → “Closing Tags and Self-closing Elements ==TODO==”** contains placeholder choices (`==...==`) and an unfinished answer. It is omitted from the student exercises.
 - **Images → “Image dimensions” → Further Reading** has an empty image-formats link (`[here]()`); the surrounding explanation and other links are retained.
-- **Embeddings (iframe) → Answer** cites an unfinished `[SRF article](TODO)` reference. It remains identified as TODO in the feedback.
+- **Embeddings → Answer** cites an unfinished `[SRF article](TODO)` reference. It remains identified as TODO in the feedback.
 - **Comments → “Visibility of Comments” → Report your findings** contains only `[...]`; no Wikipedia findings were supplied.
 - **Forms and Buttons → “Submitting a form 2”** ends with the incomplete option “If a form contains multiple buttons inside form, the submit button”. The app uses a complete, corrected explanation of default submit-button behavior instead.
 
@@ -24,7 +24,7 @@ No image files need to be located or added. The original embeds were diagram-sha
 - **Basic Syntax → “Closing Tags and Self-closing Elements”**: the source recommends `<img ... />` as the “correct” syntax. HTML `img` is a void element and has no end tag; the trailing slash is optional and does not close it. The feedback now says this explicitly.
 - **Forms and Buttons → “Sort Elements inside body”**: the second label example has an extra `</label>` and uses `for="pwd"` without an input with `id="pwd"`. Its original answer says both examples work. The app corrects the key to “Only the first snippet works as written” and explains the label association issue.
 - **Forms and Buttons → “Submitting a form 2”**: buttons inside forms default to submit buttons unless another type is specified; an explicit `type="submit"` is not required for every submit button.
-- **Embeddings (iframe) → “Information exchange (CSS and trackers)”**: iframe documents have separate styles, but an iframe is not “completely sandboxed” by default. The `sandbox` attribute adds restrictions; third-party embeds can track visitors.
+- **Embeddings → “Information exchange (CSS and trackers)”**: iframe documents have separate styles, but an iframe is not “completely sandboxed” by default. The `sandbox` attribute adds restrictions; third-party embeds can track visitors.
 - **URL Structure → “Learn and sort URL parts”**: the template contains two path blanks, while the provided element list names “subroute” once. The replacement supplies two subroute items; confirm whether that was intended.
 - **Webpage Structure → “Sort Elements inside body”**: many DOM trees are valid. The supplied source references a missing diagram and does not specify all parent/child relationships. The replacement tree is an instructional example, not the only valid structure.
 - **Formatting Text → “Sort the headings from small size to large size”**: the implementation interprets this as heading-level order (`h6` smallest to `h1` largest); visual size can be changed with CSS.

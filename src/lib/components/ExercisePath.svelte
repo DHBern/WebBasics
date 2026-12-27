@@ -97,29 +97,27 @@
 			if (target.feedback) {
 				return { questionId: undefined, d: '' };
 			}
-			const firstBridgeToExercise =
-				source.bridgeBox && target.questionId && !target.bridgeBox;
+			const firstBridgeToExercise = source.bridgeBox && target.questionId && !target.bridgeBox;
 			const from = bounds(source);
 			const to = bounds(target);
 			const fromRatio = source.bridgeBox ? 0.5 : attachment(source.elements[0], 'bottom');
 			const toRatio = target.bridgeBox ? 0.5 : attachment(target.elements[0], 'top');
 			return {
-				questionId: firstBridgeToExercise
-					? undefined
-					: source.questionId ?? target.questionId,
-				d: source.feedback || target.feedback
-					? feedbackCurve(
-							from.left + from.width * fromRatio - origin.left,
-							from.bottom - origin.top,
-							to.left + to.width * toRatio - origin.left,
-							to.top - origin.top
-						)
-					: curve(
-							from.left + from.width * fromRatio - origin.left,
-							from.bottom - origin.top,
-							to.left + to.width * toRatio - origin.left,
-							to.top - origin.top
-						)
+				questionId: firstBridgeToExercise ? undefined : (source.questionId ?? target.questionId),
+				d:
+					source.feedback || target.feedback
+						? feedbackCurve(
+								from.left + from.width * fromRatio - origin.left,
+								from.bottom - origin.top,
+								to.left + to.width * toRatio - origin.left,
+								to.top - origin.top
+							)
+						: curve(
+								from.left + from.width * fromRatio - origin.left,
+								from.bottom - origin.top,
+								to.left + to.width * toRatio - origin.left,
+								to.top - origin.top
+							)
 			};
 		});
 	}
@@ -143,13 +141,8 @@
 	});
 </script>
 
-<div bind:this={root} class="exercise-path" class:exercise-path-plain={plain}>
-	<svg
-		class="exercise-path-lines"
-		width="100%"
-		height="100%"
-		aria-hidden="true"
-	>
+<div bind:this={root} class={['exercise-path', { 'exercise-path-plain': plain }]}>
+	<svg class="exercise-path-lines" width="100%" height="100%" aria-hidden="true">
 		{#each lines as line}
 			{@const course = line.questionId ? courseByQuestionId.get(line.questionId) : undefined}
 			{@const answerKey =
@@ -189,10 +182,15 @@
 		pointer-events: none;
 	}
 
-	.exercise-path-plain .exercise-path-lines { display: none; }
+	.exercise-path-plain .exercise-path-lines {
+		display: none;
+	}
 
-	:global(.exercise-path-plain .exercise-path-content
-		> :is(.exercise-card, .exercise-feedback, .exercise-bridge)) {
+	:global(
+		.exercise-path-plain
+			.exercise-path-content
+			> :is(.exercise-card, .exercise-feedback, .exercise-bridge)
+	) {
 		margin-top: 1.25rem;
 		margin-inline: 0;
 	}
@@ -207,13 +205,17 @@
 		text-align: left;
 	}
 
-	:global(.exercise-path-content
-		> :is(.exercise-card, .exercise-feedback, .exercise-bridge)
-		+ :not(.exercise-feedback)),
-	:global(.exercise-path-content
-		> .exercise-card
-		~ :not(.exercise-card, .exercise-feedback, .exercise-bridge)
-		+ :is(.exercise-card, .exercise-bridge)) {
+	:global(
+		.exercise-path-content
+			> :is(.exercise-card, .exercise-feedback, .exercise-bridge)
+			+ :not(.exercise-feedback)
+	),
+	:global(
+		.exercise-path-content
+			> .exercise-card
+			~ :not(.exercise-card, .exercise-feedback, .exercise-bridge)
+			+ :is(.exercise-card, .exercise-bridge)
+	) {
 		margin-top: var(--exercise-path-gap);
 	}
 </style>
