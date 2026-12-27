@@ -44,24 +44,7 @@
 			const connected = nodes.slice(0, -1).map((node, index) => {
 				const source = node.getBoundingClientRect();
 				const target = nodes[index + 1].getBoundingClientRect();
-				if (wide) {
-					if (index === 1) {
-						const x1 = source.right - origin.left;
-						const y1 = source.top + source.height / 2 - origin.top;
-						const x2 = target.left + target.width / 2 - origin.left;
-						const y2 = target.top - origin.top;
-						const middle = (x1 + x2) / 2;
-						return `M ${x1} ${y1} C ${middle} ${y1}, ${x2} ${y1}, ${x2} ${y2}`;
-					}
-					if (index === 2) {
-						const x1 = source.left + source.width / 2 - origin.left;
-						const y1 = source.bottom - origin.top;
-						const x2 = target.right - origin.left;
-						const y2 = target.top + target.height / 2 - origin.top;
-						const middle = (y1 + y2) / 2;
-						return `M ${x1} ${y1} C ${x1} ${middle}, ${x2} ${middle}, ${x2} ${y2}`;
-					}
-				}
+				if (wide && index > 0) return '';
 				const x1 = source.left + source.width / 2 - origin.left;
 				const y1 = source.bottom - origin.top;
 				const x2 = target.left + target.width / 2 - origin.left;
@@ -69,7 +52,7 @@
 				const middle = (y1 + y2) / 2;
 				return `M ${x1} ${y1} C ${x1} ${middle}, ${x2} ${middle}, ${x2} ${y2}`;
 			});
-			courseLines = [incoming, ...connected];
+			courseLines = wide ? [incoming, connected[0]].filter(Boolean) : [incoming, ...connected];
 		};
 
 		const observer = new ResizeObserver(updateCourseLines);
@@ -144,7 +127,7 @@
 						</p>
 					{/if}
 					<h2 class="mt-3 text-xl font-bold">{course.title}</h2>
-					<p class="mt-3 text-sm leading-relaxed text-slate-600">{course.description}</p>
+					<p class="course-card-description mt-3 text-sm leading-relaxed text-slate-600">{course.description}</p>
 					{#if course.id === 'html'}
 						<a
 							class="button-primary mt-6 inline-flex"

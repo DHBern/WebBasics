@@ -108,8 +108,23 @@
 	too difficult. Your feedback helps us improve the course for future students.
 </p>
 <p>
-	Use the <strong class="inline-grid aspect-square h-7 place-items-center rounded-full border px-1 leading-none">!</strong>
-	button at the bottom of exercise and text blocks or the form at the end of each section. Saved comments stay in the browser and are included in your JSON export.
+	Use the
+	<strong class="inline-block align-middle">
+		<svg
+			aria-hidden="true"
+			class="h-7 w-7 rounded-full border p-1"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.8"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+		>
+			<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" />
+		</svg>
+	</strong>
+	button at the bottom of exercise and text blocks or the form at the end of each section. Saved
+	comments stay in the browser and are included in your JSON export.
 </p>
 </ExerciseBridge>
 

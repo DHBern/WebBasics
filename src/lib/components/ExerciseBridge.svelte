@@ -27,9 +27,14 @@
 		noReporting?: boolean;
 	} = $props();
 	let alignment = $state(0.5);
-	const getSectionId = getContext<(() => string | undefined) | undefined>('exercise-bridge-section');
-	let sectionId = $derived(getSectionId?.());
-	let bridgeId = $derived(exerciseBridgeId(sectionId, title, id));
+	const getSectionContext = getContext<
+		(() => { courseId: string; sectionId: string } | undefined) | undefined
+	>('exercise-bridge-section');
+	let sectionContext = $derived(getSectionContext?.());
+	let bridgeScope = $derived(
+		sectionContext ? `${sectionContext.courseId}-${sectionContext.sectionId}` : undefined
+	);
+	let bridgeId = $derived(exerciseBridgeId(bridgeScope, title, id));
 
 	onMount(() => {
 		alignment = Math.random();
@@ -54,7 +59,7 @@
 			<ExerciseReport
 				questionId={bridgeId}
 				targetTitle={title}
-				{sectionId}
+				sectionId={sectionContext?.sectionId}
 				{demo}
 			/>
 		{/if}

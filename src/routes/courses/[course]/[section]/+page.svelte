@@ -10,7 +10,10 @@
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
-	setContext('exercise-bridge-section', () => data.section.id);
+	setContext('exercise-bridge-section', () => ({
+		courseId: data.course.id,
+		sectionId: data.section.id
+	}));
 	const debug = createDebugMode();
 	let sectionComponents = $derived(
 		courseComponents[data.course.id as keyof typeof courseComponents].sections

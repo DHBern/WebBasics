@@ -1463,7 +1463,7 @@ summary::-webkit-details-marker {
 	grid-template-columns: 1fr;
 	align-items: start;
 	gap: 5.5rem;
-	min-height: 42rem;
+	min-height: 36rem;
 	overflow: visible;
 }
 
@@ -1495,6 +1495,8 @@ summary::-webkit-details-marker {
 .course-trail > .course-card {
 	position: relative;
 	z-index: 1;
+	display: flex;
+	flex-direction: column;
 	min-height: 8rem;
 	width: min(64%, 30rem);
 	margin: 0;
@@ -1503,6 +1505,15 @@ summary::-webkit-details-marker {
 	background: white;
 	padding: clamp(1rem, 2.5vw, 1.5rem);
 	box-shadow: 0 2px 6px rgb(15 23 42 / 4%);
+}
+
+.course-card-description {
+	flex: 1;
+}
+
+.course-trail > .course-card > :is(.button-primary, .mt-6) {
+	margin-top: 1.5rem;
+	align-self: flex-start;
 }
 
 .course-trail > .course-card:nth-of-type(1) {
@@ -1518,6 +1529,33 @@ summary::-webkit-details-marker {
 .course-trail > .course-card:nth-of-type(3) {
 	justify-self: start;
 	transform: translate(3rem, 0);
+}
+
+@media (min-width: 801px) {
+	.course-trail {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 4.5rem 1.5rem;
+		min-height: 20rem;
+	}
+
+	.course-trail > .course-card {
+		width: 100%;
+		height: 100%;
+		min-height: 8rem;
+	}
+
+	.course-trail > .course-card:nth-of-type(1),
+	.course-trail > .course-card:nth-of-type(2),
+	.course-trail > .course-card:nth-of-type(3) {
+		justify-self: stretch;
+		transform: none;
+	}
+}
+
+@media (min-width: 1100px) {
+	.course-trail {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
 }
 
 @media (max-width: 800px) {
