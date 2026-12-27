@@ -298,3 +298,79 @@
 		{/if}
 	</div>
 </aside>
+
+<style>
+	.course-sidebar-collapsed {
+		width: 0;
+		padding: 0;
+		border-right: 0;
+		background: transparent;
+		overflow: visible;
+	}
+
+	.course-sidebar-collapsed > :global(:not(.course-nav-header)) { display: none; }
+	.course-sidebar-collapsed > .course-nav-header {
+		position: fixed;
+		top: 1.5rem;
+		left: 0.75rem;
+		z-index: 20;
+	}
+	.course-sidebar-collapsed :global(.mobile-nav-toggle),
+	.course-sidebar-collapsed :global(.course-nav-summary),
+	.course-sidebar-collapsed :global(.course-nav-panel) { display: none; }
+
+	.mobile-nav-toggle { display: none; }
+	.course-nav-panel { display: block; }
+
+	.section-toc-list { position: relative; min-height: 2rem; }
+	.section-toc-lines {
+		position: absolute;
+		left: 0;
+		top: 0;
+		overflow: visible;
+		pointer-events: none;
+	}
+
+	.section-toc-list ol {
+		margin: 0;
+		padding: 0 0 0 1.85rem;
+		list-style: none;
+	}
+
+	.section-toc-list li {
+		position: relative;
+		height: 2.25rem;
+		display: flex;
+		align-items: center;
+		padding: 0;
+		color: #64748b;
+		font-size: 0.72rem;
+		line-height: 1.25;
+	}
+
+	.section-toc-list li.section-toc-exercise { color: #334155; }
+	.section-toc-list li a { color: inherit; text-decoration: none; }
+	.section-toc-list li a:hover,
+	.section-toc-list li a:focus-visible {
+		color: #9a3412;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	@media (max-width: 800px) {
+		.desktop-nav-toggle { display: none; }
+		.course-sidebar {
+			position: relative;
+			height: auto;
+			border-right: 0;
+			border-bottom: 1px solid #e2e8f0;
+		}
+		.mobile-nav-toggle { display: inline-flex; }
+		.course-nav-panel { display: none; }
+		.course-nav-panel-open {
+			display: block;
+			max-height: 50vh;
+			overflow-y: auto;
+		}
+	}
+</style>

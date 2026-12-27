@@ -17,7 +17,7 @@ npm run dev
 
 Use the shared `Button` and `ButtonLink` components for actions, `ExerciseShell`
 for exercise containers, and `CourseLayout` for course pages. Their Tailwind
-classes and shared color tokens in `src/routes/layout.css` are the primary
+classes and shared color tokens in `src/routes/styles/base.css` are the primary
 places to adjust their appearance. Keep the semantic classes and data
 attributes on these elements: navigation, progress paths, background color, and
 drag-and-drop use them as DOM hooks. Global CSS still contains Markdown/Prism,

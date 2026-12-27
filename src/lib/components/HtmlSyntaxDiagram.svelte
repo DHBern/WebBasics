@@ -190,4 +190,30 @@
 		display: block;
 		max-width: none;
 	}
+
+	.syntax-diagram {
+		contain: inline-size;
+		overflow-x: auto;
+		border: 1px solid #e2e8f0;
+		border-radius: 0.85rem;
+		background: white;
+		padding: clamp(0.75rem, 2.5vw, 1.25rem);
+	}
+
+	:global(.syntax-diagram foreignObject .sort-target),
+	:global(.syntax-diagram foreignObject .exercise-dnd-zone) {
+		display: flex;
+		width: 100%;
+		height: 80px;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		margin: 0;
+	}
+
+	:global(.syntax-diagram foreignObject .sort-chip),
+	:global(.syntax-diagram foreignObject .dnd-placeholder) {
+		margin-inline: auto;
+		text-align: center;
+	}
 </style>

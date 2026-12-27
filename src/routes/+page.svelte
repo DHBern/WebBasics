@@ -116,3 +116,83 @@
 		</div>
 	</section>
 </main>
+
+<style>
+	.course-trail {
+		position: relative;
+		isolation: isolate;
+		display: grid;
+		grid-template-columns: 1fr;
+		align-items: start;
+		gap: 5.5rem;
+		min-height: 36rem;
+		overflow: visible;
+	}
+
+	.course-trail-lines {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		overflow: visible;
+		pointer-events: none;
+	}
+
+	.course-trail-lines :global(path) { stroke: #334155; }
+	.course-trail-lines :global(.course-trail-line-active) { stroke: #334155; }
+
+	.course-color-node {
+		position: relative;
+		z-index: 1;
+		grid-column: 1 / -1;
+		justify-self: start;
+		width: fit-content;
+		margin-bottom: 3.5rem;
+	}
+
+	:global(.course-trail > .course-card) {
+		width: min(64%, 30rem);
+	}
+
+	:global(.course-card-description) { flex: 1; }
+
+	:global(.course-trail > .course-card > :is(.button-primary, .mt-6)) {
+		margin-top: 1.5rem;
+		align-self: flex-start;
+	}
+
+	:global(.course-trail > .course-card:nth-of-type(1)) {
+		justify-self: start;
+		transform: translate(0, 0);
+	}
+	:global(.course-trail > .course-card:nth-of-type(2)) {
+		justify-self: end;
+		transform: translate(-0.5rem, 0);
+	}
+	:global(.course-trail > .course-card:nth-of-type(3)) {
+		justify-self: start;
+		transform: translate(3rem, 0);
+	}
+
+	@media (min-width: 801px) {
+		.course-trail {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 4.5rem 1.5rem;
+			min-height: 20rem;
+		}
+		:global(.course-trail > .course-card) {
+			width: 100%;
+			height: 100%;
+			min-height: 8rem;
+		}
+		:global(.course-trail > .course-card:nth-of-type(1)),
+		:global(.course-trail > .course-card:nth-of-type(2)),
+		:global(.course-trail > .course-card:nth-of-type(3)) {
+			justify-self: stretch;
+			transform: none;
+		}
+	}
+
+	@media (min-width: 1100px) {
+		.course-trail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	}
+</style>

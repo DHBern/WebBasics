@@ -19,3 +19,12 @@
 		{@render children()}
 	</main>
 </div>
+
+<style>
+	:global(.course-page-layout-collapsed) { grid-template-columns: 0 minmax(0, 1fr); }
+
+	@media (max-width: 800px) {
+		.course-page-layout { grid-template-columns: 1fr; }
+		.course-content { margin: 0 auto; }
+	}
+</style>

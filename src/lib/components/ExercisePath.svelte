@@ -175,3 +175,45 @@
 		{/if}
 	</div>
 </div>
+
+<style>
+	.exercise-path {
+		--exercise-path-gap: clamp(9rem, 18vw, 15rem);
+		position: relative;
+	}
+
+	.exercise-path-lines {
+		position: absolute;
+		inset: 0;
+		overflow: visible;
+		pointer-events: none;
+	}
+
+	.exercise-path-plain .exercise-path-lines { display: none; }
+
+	:global(.exercise-path-plain .exercise-path-content
+		> :is(.exercise-card, .exercise-feedback, .exercise-bridge)) {
+		margin-top: 1.25rem;
+		margin-inline: 0;
+	}
+
+	:global(.exercise-path-plain .exercise-path-content > .exercise-bridge .bridge-box),
+	:global(.exercise-path-plain .exercise-path-content > .exercise-bridge .bridge-box-wide) {
+		--bridge-width: 70%;
+		width: var(--bridge-width);
+		max-width: 100%;
+		margin-left: 0;
+		margin-right: auto;
+		text-align: left;
+	}
+
+	:global(.exercise-path-content
+		> :is(.exercise-card, .exercise-feedback, .exercise-bridge)
+		+ :not(.exercise-feedback)),
+	:global(.exercise-path-content
+		> .exercise-card
+		~ :not(.exercise-card, .exercise-feedback, .exercise-bridge)
+		+ :is(.exercise-card, .exercise-bridge)) {
+		margin-top: var(--exercise-path-gap);
+	}
+</style>

@@ -68,3 +68,76 @@
 		/>
 	{/if}
 </aside>
+
+<style>
+	.exercise-feedback {
+		position: relative;
+		width: 100%;
+		margin: 2.75rem 0 1.5rem;
+		border: 1px solid #a5f3fc;
+		border-radius: 0.9rem;
+		background: #ecfeff;
+		padding: clamp(0.9rem, 2.5vw, 1.25rem);
+		box-shadow: 0 2px 6px rgb(8 145 178 / 8%);
+		animation: feedback-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+		transform-origin: var(--feedback-origin-x, 50%) var(--feedback-origin-y, 0%);
+	}
+
+	.feedback-content {
+		color: #164e63;
+	}
+
+	.feedback-content :global(p) {
+		margin: 0.75rem 0;
+	}
+
+	.feedback-content :global(ul),
+	.feedback-content :global(ol) {
+		margin: 0.75rem 0;
+		padding-left: 1.5rem;
+	}
+
+	.feedback-content :global(ul) {
+		list-style: disc;
+	}
+
+	.feedback-content :global(a) {
+		color: #9a3412;
+		text-decoration: underline;
+	}
+
+	.feedback-bonus {
+		border: 1px solid #fcd34d;
+		border-left: 4px solid #f59e0b;
+		border-radius: 0.65rem;
+		background: #fffbeb;
+		padding: 0.9rem;
+		color: #78350f;
+	}
+
+	.feedback-bonus :global(p) {
+		margin: 0.5rem 0;
+	}
+
+	.feedback-bonus :global(a) {
+		color: #9a3412;
+		text-decoration: underline;
+	}
+
+	@keyframes feedback-enter {
+		from {
+			opacity: 0;
+			transform: scale(0.96);
+		}
+		to {
+			opacity: 1;
+			transform: scale(1);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.exercise-feedback {
+			animation: none;
+		}
+	}
+</style>

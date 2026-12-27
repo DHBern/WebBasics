@@ -16,6 +16,7 @@
 	import ExerciseShell from './ExerciseShell.svelte';
 	import Button from './Button.svelte';
 	import { initializeDndDragGhost } from '#lib/dnd-drag-ghost.js';
+	import SortChip from './SortChip.svelte';
 
 	let { question, bonusId }: { question: SortQuestion; bonusId?: string } = $props();
 	let storageKey = $derived(
@@ -245,14 +246,13 @@
 						saved && saved.placements?.[item.id] === question.answerKey[item.id]}
 					<li class="sort-order-row">
 						<span class="sort-position">{index + 1}</span>
-						<span
-							class="sort-chip"
-							class:answer-correct={Boolean(saved) && itemCorrect}
-							class:answer-incorrect={Boolean(saved) && !itemCorrect}
+						<SortChip
+							correct={Boolean(saved) && itemCorrect}
+							incorrect={Boolean(saved) && !itemCorrect}
 						>
 							{#if saved}<span aria-hidden="true">{itemCorrect ? '✓' : '✗'}</span>{/if}
 							{item.text}
-						</span>
+						</SortChip>
 					</li>
 				{/each}
 			</ol>
@@ -286,14 +286,14 @@
 				{#each invalidItems as item (item.id)}
 					{@const itemCorrect =
 						saved && saved.placements?.[item.id] === question.answerKey[item.id]}
-					<div
-						class="sort-chip"
-						class:answer-correct={Boolean(saved) && itemCorrect}
-						class:answer-incorrect={Boolean(saved) && !itemCorrect}
+					<SortChip
+						tag="div"
+						correct={Boolean(saved) && itemCorrect}
+						incorrect={Boolean(saved) && !itemCorrect}
 					>
 						{#if saved}<span aria-hidden="true">{itemCorrect ? '✓' : '✗'}</span>{/if}
 						{item.text}
-					</div>
+					</SortChip>
 				{/each}
 			</div>
 		</div>
@@ -353,3 +353,61 @@
 		{/if}
 	</ExerciseFeedback>
 {/if}
+
+<style>
+	.sort-exercise-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1.5fr) minmax(14rem, 0.8fr);
+		gap: 1.25rem;
+		margin-top: 1.25rem;
+	}
+
+	.sort-order-list {
+		display: grid;
+		gap: 0.45rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.sort-order-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		border: 1px solid #e2e8f0;
+		border-radius: 0.7rem;
+		background: #f8fafc;
+		padding: 0.45rem;
+	}
+
+	.sort-position {
+		display: inline-grid;
+		width: 1.75rem;
+		height: 1.75rem;
+		flex: none;
+		place-items: center;
+		border-radius: 50%;
+		background: #e2e8f0;
+		color: #334155;
+		font-size: 0.75rem;
+		font-weight: 700;
+	}
+
+	.sort-invalid-target {
+		min-height: 7rem;
+		border: 1px dashed #94a3b8;
+		border-radius: 0.75rem;
+		background: #f8fafc;
+		padding: 0.8rem;
+		text-align: left;
+	}
+
+	.sort-invalid-target :global(.exercise-dnd-zone) {
+		min-height: 7rem;
+	}
+
+	@media (max-width: 760px) {
+		.sort-exercise-layout { grid-template-columns: 1fr; }
+	}
+</style>

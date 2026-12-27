@@ -10,6 +10,36 @@
   <p>Third paragraph</p>
 </section>`, 'html')}
 	</div>
+
+	<style>
+		.padding-margin-code {
+			margin-top: 0.75rem;
+		}
+
+		.padding-margin-code :global(pre) {
+			overflow-x: auto;
+			margin: 0;
+			border-radius: 0.5rem;
+			background: #0f172a;
+			padding: 1rem;
+			color: #f8fafc;
+			font-size: 0.875rem;
+		}
+
+		.padding-margin-code :global(pre code) {
+			background: transparent;
+			color: inherit;
+		}
+
+		.padding-margin-code :global(.token.tag),
+		.padding-margin-code :global(.token.selector) { color: #fb7185; }
+		.padding-margin-code :global(.token.attr-name),
+		.padding-margin-code :global(.token.property) { color: #c4b5fd; }
+		.padding-margin-code :global(.token.attr-value),
+		.padding-margin-code :global(.token.string) { color: #6ee7b7; }
+		.padding-margin-code :global(.token.punctuation),
+		.padding-margin-code :global(.token.operator) { color: #cbd5e1; }
+	</style>
 	<p class="mt-3">In the visualisations padding is shown in <strong>purple</strong> and margin in <strong>yellow</strong>.</p>
 	<div class="mt-3 grid grid-cols-1 gap-3 min-[1100px]:grid-cols-3" aria-label="Three padding and margin strategies">
 		<div class="min-w-0">

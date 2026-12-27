@@ -110,11 +110,13 @@
 			{@const selected = selectedIds.includes(option.id)}
 			{@const matches = saved ? selected === option.correct : false}
 			<label
-				class="answer-option"
-				class:answer-correct={Boolean(saved) && matches}
-				class:answer-incorrect={Boolean(saved) && !matches}
+				class={[
+					'answer-option flex items-start gap-3 rounded-[0.7rem] border border-[#dbe3ec] px-[0.85rem] py-3 leading-[1.55] text-[#334155]',
+					saved && matches && '!border-green-300 !bg-green-50 !text-green-900',
+					saved && !matches && '!border-rose-300 !bg-rose-50 !text-rose-900'
+				]}
 			>
-				<input type="checkbox" checked={selected} onchange={() => toggle(option.id)} />
+				<input class="mt-1 accent-brand" type="checkbox" checked={selected} onchange={() => toggle(option.id)} />
 				{#if saved}
 					<span class="answer-icon" aria-hidden="true">{matches ? '✓' : '✗'}</span>
 				{/if}
@@ -167,3 +169,44 @@
 {#if firstAttempt && (question.feedback || bonusId)}
 	<ExerciseFeedback feedback={question.feedback} id={question.id} {bonusId} />
 {/if}
+
+<style>
+	.answer-code-block {
+		display: block;
+		min-width: 0;
+	}
+
+	.answer-code-block :global(pre) {
+		margin: 0;
+		border-radius: 0.5rem;
+		padding: 0.65rem 0.75rem;
+		white-space: pre;
+	}
+
+	.answer-option :global(code) {
+		white-space: pre-wrap;
+	}
+
+	.answer-option-content {
+		display: block;
+		min-width: 0;
+	}
+
+	.answer-option-content :global(p) {
+		margin: 0;
+	}
+
+	.answer-option-content :global(pre) {
+		margin: 16px 0 0;
+	}
+
+	.answer-icon {
+		flex: none;
+		font-weight: 800;
+	}
+
+	.answer-option-content :global(code .token.tag) { color: #fb7185; }
+	.answer-option-content :global(code .token.attr-name) { color: #c4b5fd; }
+	.answer-option-content :global(code .token.attr-value) { color: #6ee7b7; }
+	.answer-option-content :global(code .token.punctuation) { color: #cbd5e1; }
+</style>

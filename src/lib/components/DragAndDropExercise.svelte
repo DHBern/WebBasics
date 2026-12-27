@@ -17,6 +17,7 @@
 	import ExerciseShell from './ExerciseShell.svelte';
 	import Button from './Button.svelte';
 	import { initializeDndDragGhost } from '#lib/dnd-drag-ghost.js';
+	import SortChip from './SortChip.svelte';
 
 	let {
 		question,
@@ -241,11 +242,10 @@
 			{#each placedItems as item (item.id)}
 				{@const itemCorrect =
 					saved && isPlacementCorrect(question, item.id, saved.placements?.[item.id] ?? '')}
-				<button
-					type="button"
-					class="sort-chip"
-					class:answer-correct={Boolean(saved) && itemCorrect}
-					class:answer-incorrect={Boolean(saved) && !itemCorrect}
+				<SortChip
+					tag="button"
+					correct={Boolean(saved) && itemCorrect}
+					incorrect={Boolean(saved) && !itemCorrect}
 					disabled={Boolean(saved)}
 					onclick={() => {
 						if (selectedItemId && selectedItemId !== item.id) placeItem(selectedItemId, targetId);
@@ -254,7 +254,7 @@
 				>
 					{#if saved}<span aria-hidden="true">{itemCorrect ? '✓' : '✗'}</span>{/if}
 					<span class="drag-label">{@html renderMixedInline(item.text)}</span>
-				</button>
+				</SortChip>
 			{/each}
 		</div>
 		{#if !targetOccupied}
@@ -323,16 +323,15 @@
 				onfinalize={(event) => finalize(event, 'pool')}
 			>
 				{#each zones.pool ?? [] as item (item.id)}
-					<button
-						type="button"
-						class="sort-chip"
-						class:sort-chip-selected={selectedItemId === item.id}
+					<SortChip
+						tag="button"
+						selected={selectedItemId === item.id}
 						disabled={Boolean(saved)}
-						aria-pressed={selectedItemId === item.id}
+						pressed={selectedItemId === item.id}
 						onclick={() => (selectedItemId = selectedItemId === item.id ? '' : item.id)}
 					>
 						<span class="drag-label">{@html renderMixedInline(item.text)}</span>
-					</button>
+					</SortChip>
 				{/each}
 			</div>
 		</div>
@@ -384,3 +383,138 @@
 {#if firstAttempt && (question.feedback || bonusId)}
 	<ExerciseFeedback feedback={question.feedback} id={question.id} {bonusId} />
 {/if}
+
+<style>
+	.sort-target {
+		position: relative;
+		border-radius: 0.7rem;
+		padding: 0.45rem;
+		margin-left: calc(var(--target-depth, 0) * 1.15rem);
+	}
+
+	:global(.sort-target-short) { width: max-content; }
+	:global(.sort-target-child) { border-left: 3px solid #fed7aa; }
+	.exercise-dnd-zone { min-height: 2.25rem; min-width: 3rem; }
+	:global(.sort-order-list.exercise-dnd-zone),
+	:global(.sort-invalid-target .exercise-dnd-zone) { min-height: 7rem; }
+	:global(.dropzone-label) {
+		display: block;
+		margin-bottom: 0.4rem;
+		color: #475569;
+		font-size: 0.75rem;
+		font-weight: 650;
+	}
+
+	.drag-label {
+		display: block;
+		max-width: none;
+		overflow: visible;
+		text-overflow: clip;
+		white-space: normal;
+	}
+
+	.exercise-dnd-zone > :global(*) {
+		touch-action: none;
+	}
+
+	.dnd-placeholder {
+		position: absolute;
+		inset: 0.45rem;
+		width: calc(100% - 0.9rem);
+	}
+
+	.drop-placeholder {
+		min-height: 2.25rem;
+		width: 100%;
+		border: 1px dashed #cbd5e1;
+		border-radius: 0.5rem;
+		background: white;
+		padding: 0.4rem 0.55rem;
+		color: #64748b;
+		font-size: 0.75rem;
+		text-align: left;
+	}
+
+	.drop-placeholder :global(code) {
+		border-radius: 0.25rem;
+		background: #e8eef6;
+		color: #b45309;
+		padding: 0.12em 0.3em;
+		font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	}
+
+	.drop-placeholder:disabled { cursor: default; }
+
+	:global(.url-string) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.1rem 0;
+		font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+		font-size: 0.875rem;
+		line-height: 1.5;
+	}
+
+	:global(.url-literal) { white-space: pre; }
+	:global(.url-drop-slot) { min-width: 3.75rem; }
+	:global(.url-drop-slot .sort-target) { display: grid; min-height: 2.5rem; }
+	:global(.url-drop-slot .exercise-dnd-zone) {
+		grid-area: 1 / 1;
+		align-self: stretch;
+		justify-self: stretch;
+		align-items: center;
+		justify-content: center;
+		min-width: 3rem;
+		z-index: 1;
+	}
+	:global(.url-drop-slot .sort-chip) { padding: 0.25rem 0.35rem; font: inherit; }
+	:global(.url-drop-slot .drop-placeholder) {
+		grid-area: 1 / 1;
+		position: static;
+		inset: auto;
+		width: auto;
+		min-width: 0;
+		border: 0;
+		background: transparent;
+		padding: 0 0.2rem;
+		font: inherit;
+		text-align: center;
+		white-space: nowrap;
+		z-index: 2;
+	}
+
+	:global(.exercise-dnd-zone.exercise-dropzone-hover) {
+		border-color: #ea580c !important;
+		background: #fff7ed;
+		box-shadow: 0 0 0 3px rgb(234 88 12 / 14%);
+	}
+
+	:global(#dnd-action-dragged-el),
+	:global(#dnd-action-dragged-el code) {
+		opacity: 1 !important;
+	}
+	:global(#dnd-action-dragged-el) {
+		height: auto !important;
+		min-height: 3.25rem;
+		box-sizing: border-box;
+		display: inline-flex;
+		align-items: center;
+		overflow: visible;
+		padding: 0.65rem 0.85rem;
+		white-space: normal;
+		overflow-wrap: anywhere;
+		word-break: normal;
+		line-height: 1.35;
+		transition: none !important;
+	}
+	:global(#dnd-action-dragged-el code) {
+		background: #e8eef6 !important;
+		background-color: #e8eef6 !important;
+	}
+	:global(#dnd-action-dragged-el .drag-label) {
+		max-width: none;
+		overflow: visible;
+		text-overflow: clip;
+		white-space: normal;
+	}
+</style>

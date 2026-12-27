@@ -2,6 +2,7 @@
 	import type { PlacementQuestion, SortTarget, SubmissionPayload } from '#lib/content/types.js';
 	import { questionRevision } from '#lib/content/course.js';
 	import PlacementLayout from './PlacementLayout.svelte';
+	import SortChip from './SortChip.svelte';
 
 	let {
 		answer,
@@ -56,15 +57,11 @@
 </script>
 
 {#snippet chip(item: NonNullable<SubmissionPayload['answers'][number]['items']>[number])}
-	<span
-		class="sort-chip"
-		class:answer-correct={item.correct}
-		class:answer-incorrect={!item.correct}
-	>
+	<SortChip correct={item.correct} incorrect={!item.correct}>
 		<span aria-hidden="true">{item.correct ? '✓' : '✗'}</span>
 		{item.text}
 		<span class="sr-only">{item.correct ? 'Correct placement' : 'Incorrect placement'}</span>
-	</span>
+	</SortChip>
 {/snippet}
 
 {#snippet targetSlot(targetId: string)}
@@ -133,6 +130,45 @@
 <style>
 	.submission-preview {
 		zoom: 0.65;
+	}
+	.sort-target {
+		position: relative;
+		border-radius: 0.7rem;
+		padding: 0.45rem;
+		margin-left: calc(var(--target-depth, 0) * 1.15rem);
+	}
+	.sort-target-short { width: max-content; }
+	.exercise-dnd-zone { min-height: 2.25rem; min-width: 3rem; }
+	.sort-order-list { display: grid; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+	.sort-order-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		border: 1px solid #e2e8f0;
+		border-radius: 0.7rem;
+		background: #f8fafc;
+		padding: 0.45rem;
+	}
+	.sort-position {
+		display: inline-grid;
+		width: 1.75rem;
+		height: 1.75rem;
+		flex: none;
+		place-items: center;
+		border-radius: 50%;
+		background: #e2e8f0;
+		color: #334155;
+		font-size: 0.75rem;
+		font-weight: 700;
+	}
+	.sort-invalid-target {
+		min-height: 7rem;
+		border: 1px dashed #94a3b8;
+		border-radius: 0.75rem;
+		background: #f8fafc;
+		padding: 0.8rem;
+		text-align: left;
 	}
 	.submission-preview :global(.sort-chip) {
 		cursor: default;

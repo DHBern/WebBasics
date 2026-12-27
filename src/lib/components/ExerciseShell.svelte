@@ -22,8 +22,27 @@
 	class:exercise-card-wide={wide}
 	class:drag-and-drop-card={dragAndDrop}
 	class:exercise-submitted={submitted}
+	class:min-[801px]:w-[max(100%,min(74rem,calc(100vw-18rem-clamp(1.25rem,4vw,4rem)-1.25rem)))]={wide || dragAndDrop}
 	data-question-id={id}
 	aria-labelledby={`${id}-prompt`}
 >
 	{@render children()}
 </section>
+
+<style>
+	.exercise-card {
+		scroll-margin-top: 2rem;
+	}
+
+	.exercise-card.exercise-submitted::after {
+		content: '\2713' / 'Submitted';
+		position: absolute;
+		top: -1.75rem;
+		left: -1rem;
+		color: black;
+		font-size: 4rem;
+		font-weight: 700;
+		line-height: 1;
+		pointer-events: none;
+	}
+</style>

@@ -67,6 +67,10 @@
 </div>
 
 <style>
+	.exercise-bridge {
+		scroll-margin-top: 2rem;
+	}
+
 	.bridge-box {
 		position: relative;
 		display: flex;
