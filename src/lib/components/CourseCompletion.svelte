@@ -148,7 +148,7 @@
 			<p class="font-bold text-slate-700">Answer every exercise before downloading your JSON.</p>
 			<Button
 				variant="secondary"
-				class="mt-3"
+				class="mt-3 w-max"
 				disabled={downloadingComments}
 				onclick={exportComments}
 			>

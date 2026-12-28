@@ -69,7 +69,7 @@
 	</p>
 	<Button
 		type="button"
-		class="feedback-demo-submit"
+		class="feedback-demo-submit w-max mt-2"
 		aria-expanded={feedbackVisible}
 		onclick={toggleFeedbackDemo}
 	>
@@ -130,9 +130,10 @@
 </p>
 </ExerciseBridge>
 
-<ExerciseBridge title="Ready?" compact noReporting>
+<ExerciseBridge title="Ready?" noReporting>
 	<h2 class="pb-2">Ready?</h2>
 <ButtonLink
+class="w-max mt-2"
 		href={`${resolve('/courses/[course]/[section]', {
 			course: courseId,
 			section: firstSectionId
