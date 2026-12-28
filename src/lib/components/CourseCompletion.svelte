@@ -79,8 +79,9 @@
 	}
 
 	function randomlySolveCourse() {
+		resetCourseExercises(courseId);
 		const submittedAt = new Date().toISOString();
-		const randomized = <T>(items: T[]) => {
+		const randomized = <T,>(items: T[]) => {
 			const result = [...items];
 			for (let index = result.length - 1; index > 0; index--) {
 				const swapIndex = Math.floor(Math.random() * (index + 1));
@@ -95,16 +96,20 @@
 			let answer: SubmittedAnswer;
 
 			if (question.type === 'multiple-choice') {
-				const correctIds = question.options
-					.filter((option) => option.correct)
+				const selectedOptionIds = randomized(question.options)
+					.slice(0, Math.floor(Math.random() * (question.options.length + 1)))
 					.map((option) => option.id);
+				const selected = new Set(selectedOptionIds);
+				const isCorrect = question.options.every(
+					(option) => selected.has(option.id) === option.correct
+				);
 				answer = {
 					questionId: question.id,
 					revision: questionRevision(question),
 					submittedAt,
 					type: question.type,
-					selectedOptionIds: randomized(correctIds),
-					isCorrect: true
+					selectedOptionIds,
+					isCorrect
 				};
 			} else if (question.type === 'input') {
 				answer = {
@@ -116,8 +121,21 @@
 					isCorrect: null
 				};
 			} else {
+				const targetIds =
+					question.type === 'drag-n-drop'
+						? question.targets.map((target) => target.id)
+						: [
+								...question.targets.map((target) => target.id),
+								...(question.targets.some((target) => target.id === 'invalid-headings')
+									? []
+									: ['invalid-headings'])
+							];
 				const placements = Object.fromEntries(
-					randomized(question.items).map((item) => [item.id, question.answerKey[item.id]])
+					randomized(question.items).map((item) => {
+						const targetId =
+							targetIds[Math.floor(Math.random() * targetIds.length)] ?? targetIds[0] ?? '';
+						return [item.id, targetId];
+					})
 				);
 				answer = {
 					questionId: question.id,
@@ -125,7 +143,9 @@
 					submittedAt,
 					type: question.type,
 					placements,
-					isCorrect: true
+					isCorrect: question.items.every(
+						(item) => placements[item.id] === question.answerKey[item.id]
+					)
 				};
 			}
 
@@ -141,11 +161,11 @@
 	{#if courseId === 'html'}
 		{#if answered}
 			<p>You've completed all exercises. Download your answers JSON and upload it on Ilias.</p>
-			<Button disabled={downloading} onclick={exportResults}>
+			<Button class="w-max" disabled={downloading} onclick={exportResults}>
 				{downloading ? 'Preparing JSON…' : 'Download answers JSON'}
 			</Button>
 		{:else}
-			<p class="font-bold text-slate-700">Answer every exercise before downloading your JSON.</p>
+			<p class="text-slate-700">Answer every exercise before downloading your JSON.</p>
 			<Button
 				variant="secondary"
 				class="mt-3 w-max"
@@ -159,12 +179,10 @@
 		{#if answered}
 			<p class="font-bold text-slate-700">You have completed all exercises in this course.</p>
 		{:else}
-			<p class="font-bold text-brand">
-				To finish the course, you must first solve all exercises.
-			</p>
+			<p class="font-bold text-brand">To finish the course, you must first solve all exercises.</p>
 			<Button
 				variant="secondary"
-				class="mt-3"
+				class="mt-3 w-max"
 				disabled={downloadingComments}
 				onclick={exportComments}
 			>
@@ -173,6 +191,11 @@
 		{/if}
 	{/if}
 
+	{#if debug.enabled}
+		<Button variant="secondary" class="w-max mt-3" onclick={randomlySolveCourse}>
+			Randomly solve course
+		</Button>
+	{/if}
 	{#if downloadError}<p class="mt-3 text-sm text-rose-800" role="alert">{downloadError}</p>{/if}
 </ExerciseBridge>
 
@@ -180,13 +203,8 @@
 	<h2>Reset course data</h2>
 	<p>If you want to start over, you can reset exercises or comments separately for this course.</p>
 	<div class="flex flex-wrap gap-2">
-		<Button variant="secondary" onclick={resetExercises}>Reset exercises</Button>
-		<Button variant="secondary" onclick={resetComments}>Reset comments</Button>
-		{#if debug.enabled}
-			<Button variant="secondary" onclick={randomlySolveCourse}>
-				Randomly solve course
-			</Button>
-		{/if}
+		<Button class="w-max" variant="secondary" onclick={resetExercises}>Reset exercises</Button>
+		<Button class="w-max" variant="secondary" onclick={resetComments}>Reset comments</Button>
 	</div>
 	{#if $progressError}<p class="mt-3 text-sm text-rose-800" role="alert">{$progressError}</p>{/if}
 </ExerciseBridge>
