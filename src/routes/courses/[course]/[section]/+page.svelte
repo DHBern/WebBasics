@@ -92,7 +92,7 @@
 				section: nextSection.id
 			})}/${debug.query}`}
 		>
-			{nextSection.id === 'course-completion' ? 'Course completion →' : 'Next section →'}
+			{nextSection.id === 'course-completion' ? 'Course completion' : 'Next section'}
 		</ButtonLink
 		>
 	{:else if data.course.id === 'html'}
