@@ -130,7 +130,7 @@
 				class="course-intro-card relative z-[1] rounded-[1rem] border border-card-border bg-white p-[clamp(1.25rem,3vw,2rem)] shadow-[0_2px_6px_rgb(15_23_42_/_4%)]"
 			>
 				<h2 class="mt-3 text-2xl font-bold">Quick start</h2>
-				<div class="mt-4 space-y-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+				<div class="mt-4 space-y-4 text-sm leading-relaxed sm:text-base">
 					<p>
 						If you are completely new to HTML and CSS, we recommend watching some introductory videos first. 
 						There is already excellent learning content available, so this course does not aim to duplicate
@@ -163,7 +163,7 @@
 			<article
 				class="course-intro-card relative z-[1] rounded-[1rem] border border-card-border bg-white p-[clamp(1.25rem,3vw,2rem)] shadow-[0_2px_6px_rgb(15_23_42_/_4%)]"
 			>
-				<div class="mt-4 space-y-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+				<div class="mt-4 space-y-4 text-sm leading-relaxed sm:text-base">
 				<h2 class="mt-3 text-2xl font-bold">Focus of this course</h2>
 					<p>
 						When learning a new programming language, you constantly have to decide what to learn and what to skip. These are difficult decisions and 
