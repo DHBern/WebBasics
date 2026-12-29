@@ -109,7 +109,7 @@ h1 {
 			feedback: [
 				'A CSS rule starts with a selector and has a declaration block in braces. Each declaration pairs a property with a value.',
 				'A `.title` selector matches every element with the `title` class, not only titles inside cards. If only card titles should match, you can write `.card .title` as a descendant selector:\n\n```css\n.card .title {\n  font-size: 2rem;\n}\n```\n\nThe same match can be expressed by nesting `.title` inside `.card`:\n\n```css\n.card {\n  /* other declarations */\n\n  .title {\n    font-size: 2rem;\n  }\n}\n```',
-				'The `.card.featured` rule targets elements that have both the `card` and `featured` classes. Alternatively you could also place the featured rule inside the `.card` :\n\n```css\n.card {\n  /* other declarations */\n\n  &.featured {\n    background-color: lightyellow;\n  }\n}\n```\n\nHere `&.featured` is equivalent to `.card.featured`. The nesting selector `&` refers to the parent `.card` selector.',
+				'The `.card.featured` rule targets elements that have both the `card` and `featured` classes. Alternatively you could also place the featured rule inside the `.card`, using the `&` nesting selector:\n\n```css\n.card {\n  /* other declarations */\n\n  &.featured {\n    background-color: lightyellow;\n  }\n}\n```',
 				'The next section covers CSS selectors in more detail.'
 			]
 		})

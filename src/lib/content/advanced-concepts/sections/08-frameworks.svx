@@ -8,6 +8,6 @@
 
 # Frameworks
 
-Frameworks add structure and reusable patterns to applications. Recall the names of common frameworks and focus on Svelte: components, reactivity and routing are useful concepts to understand as you move beyond static HTML and CSS.
+Frameworks add structure and reusable patterns to applications. Recall the names of common frameworks and focus on Svelte. Explain components, reactivity and routing. And pros/cons of opinionated frameworks.
 
 </ExerciseBridge>

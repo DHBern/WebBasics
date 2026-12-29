@@ -8,6 +8,8 @@
 
 # Advanced CSS Selectors
 
-Learn and practise selectors such as `>`, `+`, `:nth-child()`, `:not()` and more. [CSS Diner](https://flukeout.github.io/) is useful for practice, starting at the higher levels.
+Learn and practise selectors such as `>`, `+`, `:nth-child()`, `:not()` and more.
+
+Play higher levels of [CSS Diner](https://flukeout.github.io/).
 
 </ExerciseBridge>

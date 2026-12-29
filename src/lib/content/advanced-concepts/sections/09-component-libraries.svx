@@ -8,6 +8,11 @@
 
 # Component Libraries (or: Don't re-invent the wheel)
 
-Coding is repetitive, so established components can save effort and improve consistency. Bootstrap is an early, widely known example, but modern projects may use libraries such as daisyUI, Skeleton or shadcn.
+Coding is repetitive, so established components can save effort and improve consistency.
+
+- Coding is repetitive
+- Don't re-invent the wheel. 
+- History: bootstrap (don't use it!)
+- Common UI-libraries: bits-ui, daisy-ui, shadcn,
 
 </ExerciseBridge>

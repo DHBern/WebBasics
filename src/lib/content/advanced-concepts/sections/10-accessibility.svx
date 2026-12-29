@@ -12,21 +12,6 @@ Accessibility is broader than screen-reader support. It also includes reduced mo
 
 - **Bonus:** [Mozilla Developer by Jen Simmons: Firefox Accessibility Inspector](https://www.youtube.com/watch?v=7mqqgIxX_NU&list=PLgjjGlfBflIRRWuCXnSTU1-35EcDc5Jwf&index=8)
 - **Bonus:** [Mozilla Developer Youri Wims: Test for Text Label Issues using the Firefox Accessibility Inspector](https://www.youtube.com/watch?v=YhlAVlfH0rQ)
-- **Bonus:** [a11yphant coding challenges](https://a11yphant.com/challenges)
-- Try the "Buttons vs. Links" challenge.
-
-Semantic HTML means using meaningful elements instead of `<div>` elements with only class names to describe their purpose.
-
-Responsive design adapts layout to viewport size rather than simply scaling everything down. Media queries, flexible units (`rem`, `%`, `vw`) and mobile-first strategies allow content to rearrange. Touch targets and readability also need redesign, not only resizing.
-
-```css
-@media (max-width: 768px) {
-  .container {
-    flex-direction: column;
-  }
-}
-```
-
-Running HTML does not always require an internet connection. Local HTML, CSS and JavaScript files can work offline, while web fonts, iframes and external stylesheets or scripts may require network access.
+- **Bonus:** [a11yphant coding challenges](https://a11yphant.com/challenges) --> Try the "Buttons vs. Links" challenge.
 
 </ExerciseBridge>

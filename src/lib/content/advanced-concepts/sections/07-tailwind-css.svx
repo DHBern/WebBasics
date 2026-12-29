@@ -8,6 +8,6 @@
 
 # TailwindCSS
 
-TailwindCSS provides utility classes for applying styles directly in HTML. Its utilities can help teams build consistent interfaces, but the generated markup should remain readable and maintainable.
+With some examples and pros and cons
 
 </ExerciseBridge>

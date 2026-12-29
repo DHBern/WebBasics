@@ -9,9 +9,10 @@
 
 # Flow, Grid and Flexbox
 
-Normal flow is the default for document content. Positioning, Flexbox and Grid add layout control for different kinds of interfaces.
+Normal flow is the default for document content. For more elaborate layouts, you should know the ways to position elements and know which types of interfaces can be obtained with either CSS Flexbox and CSS Grid.
 
 </ExerciseBridge>
 
 <ExerciseCard question="flow-position-use-cases" />
 <ExerciseCard question="layout-axis" />
+ to use

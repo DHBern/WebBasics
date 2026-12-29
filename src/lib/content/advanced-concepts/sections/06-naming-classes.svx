@@ -8,6 +8,18 @@
 
 # Naming Classes
 
-Class names should communicate meaning consistently. Consider the language used by the project, conventions such as snake_case, and component-oriented naming systems such as BEM.
+### Of snakes and camels
+
+Know about `snake_case`, `kebab-case`, `camelCase`, `PascalCase` and how to convert between them in VSCodium.
+
+### BEM
+
+Blocks, Elements, Modifiers
+
+### Language
+While it's common to use English for class-names and comments, you technically are allowed to use any language you want (and if you digg a bit on online forums you'll find large communities who annotate their code in other languages than English). 
+
+For your projects, always consider who should be able to review and understand your code—including your future self. So even more important than the actual language you will choose, make sure your comments and class names are as precise as they can be.
+
 
 </ExerciseBridge>

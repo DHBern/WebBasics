@@ -10,7 +10,7 @@
 
 It is good practice to be compatible with all major browsers like Firefox and Chrome. If you also need to support older browsers, use [Caniuse.com](https://caniuse.com) to check browser compatibility.
 
-This is important not only for HTML elements and CSS features but also for image formats:
+Some examples:
 
 - [HTML elements](https://caniuse.com/mdn-html_elements_form)
 - [CSS properties](https://caniuse.com/mdn-css_properties_row-gap)

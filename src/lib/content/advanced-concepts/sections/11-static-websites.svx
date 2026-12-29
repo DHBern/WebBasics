@@ -10,4 +10,7 @@
 
 A static website is served as fixed HTML, CSS and JavaScript files. It does not require an application server to generate each page at request time, although hosting and build tools may still be used to prepare or publish the files.
 
+Importantly, static does not mean the pages are non-interactive! Unfortunatley, this is a very common misconception.
+
+In Digital Humanities we use backend-servers typically to host writable databases (e.g. for dynamic search functionality) or to serve so called IIIF-images.
 </ExerciseBridge>
