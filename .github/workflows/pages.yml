@@ -18,14 +18,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.6
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-      - run: npm ci --include=dev
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
       - uses: actions/configure-pages@v5
-      - run: npm run check
-      - run: npm run build
+      - run: pnpm check
+      - run: pnpm build
         env:
           GITHUB_PAGES: 'true'
       - uses: actions/upload-pages-artifact@v3
